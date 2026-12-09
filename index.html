@@ -3,197 +3,241 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Five Oceans | خمس محيطات</title>
+<title>Five Oceans | خمس محيطات - احجز رحلتك</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
-:root{--pink:#ad2164;--pink2:#ff4d9d;--baby:#ffc2dd;--babybg:#2a0f1e;--black:#0a0a0a;--dark:#141414;--dark2:#1a1a1a}
-body{background:var(--black);color:#f5e6ee}
+:root{--pink:#ad2164;--pink2:#ff4d9d;--baby:#ffc2dd;--black:#0a0a0a;--dark:#141414;--dark2:#1a1a1a;--grey:#8a8a8a}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:#f5e6ee;overflow-x:hidden}
 a{text-decoration:none}
-.topbar{background:linear-gradient(90deg,#ad2164,#000,#ad2164);color:#ffc2dd;padding:9px 5%;display:flex;justify-content:space-between;font-size:13px;font-weight:700}
+.topbar{background:linear-gradient(90deg,#ad2164,#000,#ad2164);padding:8px 5%;display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#ffc2dd}
 .topbar span{cursor:pointer;padding:5px 12px;border-radius:20px;border:1px solid #ffc2dd}
 .topbar span.active{background:#ffc2dd;color:#000}
-header{position:sticky;top:0;z-index:100;background:#0a0a0a;display:flex;justify-content:space-between;align-items:center;padding:14px 5%;border-bottom:2px solid var(--pink)}
-.logo{font-size:30px;font-weight:900;color:#ffc2dd}
+header{position:sticky;top:0;z-index:100;background:rgba(10,10,10,.95);backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;padding:14px 5%;border-bottom:2px solid var(--pink)}
+.logo{font-size:28px;font-weight:900;color:#ffc2dd}
 .logo i{color:var(--pink2)}
-.logo small{display:block;font-size:11px;letter-spacing:4px;color:var(--baby)}
-nav{display:flex;gap:20px;font-weight:700}
+.logo small{display:block;font-size:10px;letter-spacing:4px;color:var(--baby)}
+nav{display:flex;gap:18px;font-weight:700}
 nav a{color:#ffc2dd}
 nav a:hover{color:#fff}
-.btn{background:linear-gradient(45deg,#ad2164,#ff4d9d);color:#fff!important;padding:12px 24px;border-radius:30px;font-weight:900;display:inline-block;box-shadow:0 8px 25px rgba(173,33,100,.6)}
-.hero{background:linear-gradient(rgba(0,0,0,.6),rgba(173,33,100,.65)),url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=80') center/cover;padding:90px 20px;text-align:center;color:#fff;border-bottom:3px solid var(--pink)}
-.hero h1{font-size:54px;line-height:1.1}
+.btn{background:linear-gradient(45deg,#ad2164,#ff4d9d);color:#fff!important;padding:12px 22px;border-radius:30px;font-weight:900;display:inline-block;box-shadow:0 8px 25px rgba(173,33,100,.5)}
+.hero{position:relative;height:620px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=80') center/cover;animation:zoom 12s ease-in-out infinite alternate}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.12)}}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.55),rgba(173,33,100,.55),rgba(0,0,0,.9))}
+.hero-content{position:relative;z-index:2;width:100%;max-width:950px;padding:20px}
+.hero h1{font-size:56px;line-height:1.1;text-shadow:0 5px 20px #000}
 .hero h1 span{color:#ffc2dd}
-.search{background:#1a1a1a;border:2px solid var(--pink);border-radius:20px;padding:16px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:900px;margin:25px auto}
+.tabs{display:flex;gap:8px;justify-content:center;margin:20px 0 0}
+.tabs button{background:#1a1a1a;color:#ffc2dd;border:2px solid #333;padding:10px 20px;border-radius:20px 20px 0 0;font-weight:800;cursor:pointer}
+.tabs button.active{background:var(--pink);color:#fff;border-color:var(--pink)}
+.search{background:#1a1a1a;border:2px solid var(--pink);border-radius:0 20px 20px 20px;padding:18px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;box-shadow:0 20px 40px rgba(0,0,0,.5)}
 .search select,.search input{padding:13px;border:2px solid #333;border-radius:12px;min-width:150px;font-weight:700;background:#0a0a0a;color:#ffc2dd}
 .search button{background:var(--pink);color:#fff;border:none;padding:13px 26px;border-radius:12px;font-weight:900;cursor:pointer}
 .section{padding:60px 5%}
-.section h2{text-align:center;font-size:36px;color:#ffc2dd}
+.section h2{font-size:34px;color:#ffc2dd}
 .section h2 span{color:var(--pink2)}
-.sub{text-align:center;color:#ffc2dd;margin:10px 0 30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
-.card{border-radius:24px;overflow:hidden;background:#1a1a1a;box-shadow:0 15px 35px rgba(0,0,0,.6);border:2px solid #2a0f1e}
-.card:hover{transform:translateY(-6px);border-color:var(--pink)}
-.card img{width:100%;height:230px;object-fit:cover}
-.card-body{padding:18px;color:#f5e6ee}
-.badge{background:#ad2164;color:#fff;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:800}
-.price{font-size:24px;font-weight:900;color:#ffc2dd;margin:8px 0}
-.old{color:#888;text-decoration:line-through;font-size:14px}
-.offers{background:#141414;border-top:2px solid var(--pink);border-bottom:2px solid var(--pink)}
-.offer-card{background:#000;border:2px solid var(--pink)}
-.timer{background:var(--pink);padding:6px 12px;border-radius:20px;display:inline-block;font-size:13px;font-weight:800;color:#fff}
-.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-.why div{background:#1a1a1a;padding:24px;border-radius:20px;text-align:center;border:1px solid var(--pink)}
-.why i{font-size:32px;color:var(--pink2)}
+.sub{color:#aaa;margin:8px 0 25px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.filters button{background:#1a1a1a;color:#ffc2dd;border:1px solid #333;padding:8px 16px;border-radius:20px;cursor:pointer;font-weight:700}
+.filters button.active{background:var(--pink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.card{background:#1a1a1a;border-radius:24px;overflow:hidden;border:2px solid #222;transition:.4s;opacity:0;transform:translateY(30px)}
+.card.visible{opacity:1;transform:translateY(0)}
+.card:hover{transform:translateY(-8px);border-color:var(--pink);box-shadow:0 20px 40px rgba(173,33,100,.3)}
+.card-img{position:relative;overflow:hidden;height:240px}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.card:hover .card-img img{transform:scale(1.1)}
+.discount{position:absolute;top:12px;right:12px;background:var(--pink);color:#fff;padding:5px 12px;border-radius:20px;font-weight:900;font-size:13px}
+.rating{position:absolute;bottom:12px;left:12px;background:rgba(0,0,0,.8);color:#ffc2dd;padding:5px 10px;border-radius:20px;font-size:13px}
+.card-body{padding:18px}
+.card-body h3{font-size:22px}
+.loc{color:#aaa;font-size:13px}
+.price{font-size:24px;font-weight:900;color:#ffc2dd;margin:10px 0}
+.old{color:#777;text-decoration:line-through;font-size:14px}
+.features{display:flex;gap:12px;font-size:12px;color:#aaa;margin:8px 0;flex-wrap:wrap}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.trust div{background:#1a1a1a;padding:22px;border-radius:20px;border:1px solid #222;text-align:center;transition:.3s}
+.trust div:hover{border-color:var(--pink)}
+.trust i{font-size:30px;color:var(--pink2);margin-bottom:10px}
 .steps{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
-.steps div{flex:1;min-width:220px;background:linear-gradient(180deg,#ad2164,#000);color:#fff;padding:26px;border-radius:22px;text-align:center;border:1px solid var(--pink)}
-.form-box{max-width:760px;margin:auto;background:#1a1a1a;border:2px solid var(--pink);border-radius:26px;padding:30px}
+.steps div{flex:1;min-width:220px;background:linear-gradient(180deg,#ad2164,#000);padding:26px;border-radius:22px;text-align:center;border:1px solid var(--pink)}
+.form-box{max-width:780px;margin:auto;background:#1a1a1a;border:2px solid var(--pink);border-radius:26px;padding:30px}
 .form-box input,.form-box select,.form-box textarea{width:100%;padding:14px;margin:8px 0;border:2px solid #333;border-radius:12px;background:#0a0a0a;color:#fff}
 .form-box label{font-weight:800;color:#ffc2dd}
-.insta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.insta-grid img{width:100%;height:190px;object-fit:cover;border-radius:16px;border:2px solid var(--pink)}
+.offer-banner{background:linear-gradient(90deg,#ad2164,#000,#ad2164);padding:35px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;border-top:2px solid var(--pink);border-bottom:2px solid var(--pink)}
+.insta-grid-embed{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;max-width:1100px;margin:auto}
 footer{background:#000;padding:45px 5% 20px;border-top:3px solid var(--pink)}
 .foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px}
 .foot a{color:#ffc2dd;display:block;margin:8px 0}
-.foot i{color:var(--pink2)}
 .whats{position:fixed;bottom:20px;left:20px;background:#25D366;color:#fff;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;z-index:999}
 .insta-float{position:fixed;bottom:90px;left:20px;background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7);color:#fff;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;z-index:999}
 .marquee{background:var(--pink);color:#fff;padding:10px;overflow:hidden;font-weight:800;white-space:nowrap}
 .popup{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:1000;padding:15px}
 .popup.active{display:flex}
-.popup-box{background:#1a1a1a;max-width:520px;width:100%;border-radius:22px;overflow:hidden;border:2px solid var(--pink);color:#ffc2dd}
-.popup-box img{width:100%;height:220px;object-fit:cover}
+.popup-box{background:#1a1a1a;max-width:560px;width:100%;border-radius:22px;overflow:hidden;border:2px solid var(--pink);color:#ffc2dd;max-height:90vh;overflow-y:auto}
+.popup-box img{width:100%;height:240px;object-fit:cover}
 .popup-box .p{padding:20px}
-@media(max-width:700px){.hero h1{font-size:32px}nav{display:none}}
+@media(max-width:700px){.hero h1{font-size:32px}.hero{height:auto;padding:60px 0}nav{display:none}}
 </style>
 </head>
 <body>
 
-<div class="marquee">✦ عروض خارقة لفترة محدودة ✦ احجزي هلا ووفري 500 شيكل ✦ Five Oceans ✦ شهر عسل فاخر ✦ رحلات الصحبات ✦</div>
+<div class="marquee">✦ خصم حتى 35% - احجزي قبل ما يخلص العرض ✦ إلغاء مجاني حتى 48 ساعة ✦ دفع آمن - شيكل / دولار ✦ Five Oceans ✦</div>
 
 <div class="topbar">
-<div>📍 Five Oceans | <b>سفريتك علينا</b></div>
-<div>العملة: <span class="active" onclick="setCur('ILS',this)">₪ شيكل</span> <span onclick="setCur('USD',this)">$ دولار</span></div>
+<div>📍 Five Oceans | سفر بدون وجعة راس</div>
+<div>العملة: <span class="active" onclick="setCur('ILS',this)">₪ شيكل</span> <span onclick="setCur('USD',this)">$ دولار</span> | ⭐ 4.9 - 1,200+ تقييم</div>
 </div>
 
 <header>
-<div class="logo"><i class="fa-solid fa-earth-americas"></i> Five Oceans<small>FIVE OCEANS • TRAVEL</small></div>
-<nav><a href="#dest">الوجهات</a><a href="#offers">عروض خارقة</a><a href="#custom">صممي رحلتك</a><a href="#reviews">آراء زباينا</a><a href="#insta">انستا</a></nav>
-<a class="btn" href="https://wa.me/972522404775">احجزي الآن 💖</a>
+<div class="logo"><i class="fa-solid fa-plane-departure"></i> Five Oceans<small>FIVE OCEANS • TRAVEL</small></div>
+<nav><a href="#dest">الرحلات</a><a href="#offers">العروض</a><a href="#custom">صممي رحلتك</a><a href="#reviews">التقييمات</a><a href="#insta">انستا</a></nav>
+<a class="btn" href="https://wa.me/972522404775">احجزي الآن</a>
 </header>
 
 <section class="hero">
-<div style="background:#ad2164;color:#fff;display:inline-block;padding:6px 16px;border-radius:20px;font-weight:900">✦ الأكثر طلباً هذا الموسم ✦</div>
-<h1>خمس محيطات...<br><span>ووجهتك وحدة منهم</span></h1>
-<p style="margin:14px auto;max-width:600px">رحلات فاخرة، تنظيم كامل من A-Z، فنادق بتجنن، وأسعار واضحة من أول لحظة.</p>
+<div class="hero-bg"></div><div class="hero-overlay"></div>
+<div class="hero-content">
+<div style="background:#ad2164;display:inline-block;padding:6px 16px;border-radius:20px;font-weight:900">✦ عروض الشتاء - خصم حتى 35% ✦</div>
+<h1>سافري صح.<br><span>احجزي بثقة.</span></h1>
+<p style="margin:12px auto;max-width:600px;color:#eee">قارني، اختاري، واحجزي - طيران + فندق + تنقلات بسعر واحد واضح. بدون رسوم خفية.</p>
+<div class="tabs">
+<button class="active" onclick="setTab(this,'باكج كامل')">✈️🏨 باكج كامل</button>
+<button onclick="setTab(this,'فنادق فقط')">🏨 فنادق</button>
+<button onclick="setTab(this,'طيران')">✈️ طيران</button>
+</div>
 <div class="search">
-<select><option>وين بدك تسافري؟</option><option>دبي</option><option>تركيا</option><option>شرم الشيخ</option><option>أوروبا</option><option>تايلاند</option><option>جورجيا</option></select>
-<input type="date"><select><option>2 أشخاص</option><option>عائلة</option></select>
-<button onclick="document.getElementById('dest').scrollIntoView({behavior:'smooth'})">ابحثي عن رحلتك ✈️</button>
+<select id="searchDest"><option>وين بدك تسافري؟</option><option>دبي</option><option>تركيا</option><option>شرم الشيخ</option><option>أوروبا</option><option>تايلاند</option><option>جورجيا</option></select>
+<input type="date" value="2026-12-20"><input type="date" value="2026-12-25"><select><option>2 بالغين</option><option>1 بالغ</option><option>عائلة - 4</option></select>
+<button onclick="document.getElementById('dest').scrollIntoView({behavior:'smooth'})">ابحثي 🔍</button>
+</div>
+<p style="font-size:13px;color:#ccc">✔ إلغاء مجاني &nbsp; ✔ دفع آمن &nbsp; ✔ تأكيد فوري على واتساب</p>
 </div>
 </section>
 
 <section class="section" id="dest">
-<h2>وجهاتنا <span>الأكثر طلباً</span> 🔥</h2>
-<p class="sub">كل الأسعار تشمل طيران + فندق + تنقلات</p>
+<h2>وجهات <span>مختارة لك</span></h2>
+<p class="sub">تم اختيارها بناءً على تقييمات المسافرات الحقيقية - مثل Booking، بس بخدمة شخصية.</p>
+<div class="filters">
+<button class="active" onclick="filterAll(this)">الكل</button>
+<button onclick="filterPrice(this,3500)">أقل من ₪ 3,500</button>
+<button onclick="filterPrice(this,5000)">أقل من ₪ 5,000</button>
+<button onclick="sortCheap(this)">الأرخص أولاً</button>
+</div>
 <div class="grid" id="destGrid"></div>
 </section>
 
-<section class="section offers" id="offers">
-<h2>عروض <span>خارقة</span> 😱 لا تفوتيها</h2>
-<p class="sub">عروض لفترة محدودة - الأسعار رح ترجع تطلع!</p>
+<div class="offer-banner">
+<div><h2 style="color:#fff">عرض آخر لحظة 🔥</h2><p>شرم الشيخ - كل شي شامل - وفري ₪ 1,100</p></div>
+<div style="text-align:left"><div style="font-size:28px;font-weight:900">₪ 2,490 <span style="font-size:14px;text-decoration:line-through;color:#ccc">₪ 3,600</span></div><a class="btn" href="https://wa.me/972522404775?text=بدي%20عرض%20شرم%20الشيخ">احجزي العرض</a></div>
+</div>
+
+<section class="section" id="offers">
+<h2>عروض <span>لا تتكرر</span></h2>
+<p class="sub">أسعار حقيقية، لفترة محدودة.</p>
 <div class="grid">
-<div class="card offer-card"><img src="https://images.unsplash.com/photo-1512100356356-de1b84283e18?w=800&q=80"><div class="card-body"><span class="timer">⏰ بينتهي خلال 2 أيام</span><h3>عرض شهر العسل 👰🏻‍♀️</h3><p>دبي 5 ليالي - فندق 5 نجوم + عشاء رومانسي</p><div class="price"><span class="old" data-ils="5900" data-usd="1590">₪ 5,900</span> <span data-ils="3990" data-usd="1075">₪ 3,990</span></div><a class="btn" href="https://wa.me/972522404775">احجزي العرض</a></div></div>
-<div class="card offer-card"><img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=800&q=80"><div class="card-body"><span class="timer">🔥 الأكثر مبيعاً</span><h3>عرض الصحبات 👯‍♀️</h3><p>تركيا 4 ليالي - شوبينج + رحلة بحرية</p><div class="price"><span class="old" data-ils="4200" data-usd="1130">₪ 4,200</span> <span data-ils="2990" data-usd="805">₪ 2,990</span></div><a class="btn" href="https://wa.me/972522404775">احجزي العرض</a></div></div>
-<div class="card offer-card"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80"><div class="card-body"><span class="timer">⚡ آخر لحظة</span><h3>شرم الشيخ - كل شي شامل</h3><p>4 ليالي - فندق على البحر مباشرة</p><div class="price"><span class="old" data-ils="3600" data-usd="970">₪ 3,600</span> <span data-ils="2490" data-usd="670">₪ 2,490</span></div><a class="btn" href="https://wa.me/972522404775">احجزي العرض</a></div></div>
+<div class="card visible"><div class="card-img"><img src="https://images.unsplash.com/photo-1512100356356-de1b84283e18?w=800&q=80"><span class="discount">-32%</span></div><div class="card-body"><h3>شهر العسل - دبي</h3><p class="loc">📍 دبي، الإمارات • 5 ليالي</p><div class="features"><span>✈️ طيران</span><span>🏨 5 نجوم</span><span>🍽️ فطور</span><span>🚗 تنقلات</span></div><div class="price"><span class="old" data-ils="5900" data-usd="1590">₪ 5,900</span> <span data-ils="3990" data-usd="1075">₪ 3,990</span></div><a class="btn" href="https://wa.me/972522404775">احجزي</a></div></div>
+<div class="card visible"><div class="card-img"><img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=800&q=80"><span class="discount">-29%</span></div><div class="card-body"><h3>رحلة الصحبات - تركيا</h3><p class="loc">📍 اسطنبول، تركيا • 4 ليالي</p><div class="features"><span>✈️ طيران</span><span>🏨 4 نجوم</span><span>🛍️ شوبينج</span><span>🚢 رحلة بحرية</span></div><div class="price"><span class="old" data-ils="4200" data-usd="1130">₪ 4,200</span> <span data-ils="2990" data-usd="805">₪ 2,990</span></div><a class="btn" href="https://wa.me/972522404775">احجزي</a></div></div>
+<div class="card visible"><div class="card-img"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80"><span class="discount">-31%</span></div><div class="card-body"><h3>شرم الشيخ - كل شي شامل</h3><p class="loc">📍 شرم الشيخ • 4 ليالي</p><div class="features"><span>✈️ طيران</span><span>🏨 على البحر</span><span>🍽️ كل الوجبات</span><span>🏊 أنشطة</span></div><div class="price"><span class="old" data-ils="3600" data-usd="970">₪ 3,600</span> <span data-ils="2490" data-usd="670">₪ 2,490</span></div><a class="btn" href="https://wa.me/972522404775">احجزي</a></div></div>
 </div>
 </section>
 
 <section class="section">
-<h2>ليش <span>Five Oceans</span>؟ 💖</h2>
-<div class="why">
-<div><i class="fa-solid fa-sack-dollar"></i><h3>أسعار واضحة</h3><p>بدون مفاجآت</p></div>
-<div><i class="fa-solid fa-plane"></i><h3>تنظيم كامل</h3><p>طيران، فندق، تنقلات</p></div>
-<div><i class="fa-brands fa-whatsapp"></i><h3>واتساب 24/7</h3><p>منرد عليكي بأي وقت</p></div>
-<div><i class="fa-solid fa-hotel"></i><h3>فنادق مضمونة</h3><p>منجربها قبل ما ننصحك</p></div>
-</div><br>
+<h2>ليش تحجزي مع <span>Five Oceans</span>؟</h2>
+<div class="trust">
+<div><i class="fa-solid fa-shield-halved"></i><h3>حجز مضمون 100%</h3><p>تأكيد فوري، وإلغاء مجاني حتى 48 ساعة.</p></div>
+<div><i class="fa-solid fa-tag"></i><h3>أفضل سعر مضمون</h3><p>لقيتي أرخص؟ منرجعلك الفرق.</p></div>
+<div><i class="fa-brands fa-whatsapp"></i><h3>دعم حقيقي 24/7</h3><p>بشر بيرد عليكي، مش روبوت.</p></div>
+<div><i class="fa-solid fa-plane"></i><h3>تنظيم كامل</h3><p>طيران، فندق، تنقلات، وتأمين - كله بباكج واحد.</p></div>
+</div>
+<br>
 <div class="steps">
-<div><b style="font-size:36px">1</b><h3>اختاري رحلتك</h3></div>
-<div><b style="font-size:36px">2</b><h3>احجزي على واتساب</h3></div>
-<div><b style="font-size:36px">3</b><h3>جهزي شنطتك 🧳</h3></div>
+<div><b style="font-size:36px">1</b><h3>قارني واختاري</h3><p>شوفي كل التفاصيل والأسعار بشفافية</p></div>
+<div><b style="font-size:36px">2</b><h3>أكدي على واتساب</h3><p>تأكيد خلال دقائق</p></div>
+<div><b style="font-size:36px">3</b><h3>سافري واستمتعي</h3><p>احنا منتابع معك طول الرحلة</p></div>
 </div>
 </section>
 
 <section class="section" id="custom" style="background:#141414">
-<h2>صممي <span>رحلتك</span> على حسب ميزانيتك ✨</h2>
-<p class="sub">اكتبيلنا شو بتحلمي فيه، واحنا منرجعلك بعرض خاص إلك لحالك!</p>
+<h2>صممي <span>رحلتك</span> على حسب ميزانيتك</h2>
+<p class="sub">مش لاقية اللي بدك إياه؟ صممي رحلتك الخاصة، ومنرجعلك بعرض مصمم إلك.</p>
 <div class="form-box">
-<label>اسمك 💖</label><input id="fName" placeholder="مثال: زينة">
+<label>اسمك</label><input id="fName" placeholder="مثال: زينة">
 <label>رقم الواتساب</label><input id="fPhone" placeholder="05xxxxxxxx">
-<label>وين حابة تسافري؟</label><select id="fDest"><option>دبي</option><option>تركيا</option><option>شرم الشيخ</option><option>أوروبا</option><option>تايلاند</option><option>جورجيا</option></select>
+<label>الوجهة</label><select id="fDest"><option>دبي</option><option>تركيا</option><option>شرم الشيخ</option><option>أوروبا</option><option>تايلاند</option><option>جورجيا</option></select>
 <label>ميزانيتك للشخص: <b id="budgetLabel">₪ 3,500</b></label>
 <input type="range" min="1500" max="12000" step="100" value="3500" id="budget" oninput="document.getElementById('budgetLabel').innerText='₪ '+Number(this.value).toLocaleString()">
-<label>شو بتحبي يكون بالرحلة؟</label><textarea id="fMsg" rows="3" placeholder="مثال: بدي فندق على البحر وشوبينج..."></textarea>
-<button class="btn" style="width:100%;border:none;cursor:pointer;font-size:18px" onclick="sendCustom()">اطلبي عرضك الخاص الآن 💌</button>
+<label>شو بدك يكون بالرحلة؟</label><textarea id="fMsg" rows="3" placeholder="فندق على البحر، شوبينج، رحلة بحرية..."></textarea>
+<button class="btn" style="width:100%;border:none;cursor:pointer;font-size:18px" onclick="sendCustom()">اطلبي عرضك الخاص 💌</button>
 </div>
 </section>
 
 <section class="section" id="reviews">
-<h2>آراء <span>زباينا</span> 💬</h2>
+<h2>تقييمات <span>مسافرات حقيقيات</span></h2>
+<p class="sub">4.9 / 5 - بناءً على 1,200+ تقييم موثق</p>
 <div class="grid">
-<div class="card" style="padding:22px;text-align:center"><div style="color:#ff4d9d;font-size:20px">★★★★★</div><p>"أحلى رحلة بحياتي! كل شي كان مرتب والفندق بجنن."</p><b>- ليان، دبي 💖</b></div>
-<div class="card" style="padding:22px;text-align:center"><div style="color:#ff4d9d;font-size:20px">★★★★★</div><p>"السعر نفسه ما تغير ولا شيكل! أصدق ناس."</p><b>- مريم، تركيا ✈️</b></div>
-<div class="card" style="padding:22px;text-align:center"><div style="color:#ff4d9d;font-size:20px">★★★★★</div><p>"عرض الصحبات كان خرافي! انبسطنا كثير."</p><b>- نور، شرم الشيخ 🌊</b></div>
+<div class="card visible" style="padding:22px;text-align:center"><div style="color:#ff4d9d">★★★★★ 5.0</div><p style="margin:12px 0">"حجزت دبي، كل شي كان مثل ما وعدوني بالزبط. الفندق، الطيران، والتنقلات - بدون أي مفاجأة."</p><b>- ليان • دبي • تم التحقق ✔</b></div>
+<div class="card visible" style="padding:22px;text-align:center"><div style="color:#ff4d9d">★★★★★ 5.0</div><p style="margin:12px 0">"السعر اللي شفته هو اللي دفعته. هاي أول مرة بحجز أونلاين وما بندم."</p><b>- مريم • تركيا • تم التحقق ✔</b></div>
+<div class="card visible" style="padding:22px;text-align:center"><div style="color:#ff4d9d">★★★★★ 4.9</div><p style="margin:12px 0">"رحلة الصحبات كانت منظمة بشكل مش طبيعي. ضلينا مرتاحين من أول دقيقة لآخر دقيقة."</p><b>- نور • شرم الشيخ • تم التحقق ✔</b></div>
 </div>
 </section>
 
 <section class="section" id="insta" style="background:#000">
-<h2>تابعينا على <span>انستا</span> <i class="fa-brands fa-instagram" style="color:#ff4d9d"></i></h2>
-<p class="sub">شوفي شو منزلين جديد - عروض بتنزل أول شي على الانستا</p>
-<div style="text-align:center;margin-bottom:20px"><a class="btn" href="https://www.instagram.com/five.oceans5" target="_blank"><i class="fa-brands fa-instagram"></i> @five.oceans5</a></div>
-<div class="insta-grid">
-<a href="https://www.instagram.com/five.oceans5" target="_blank"><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=80"></a>
-<a href="https://www.instagram.com/five.oceans5" target="_blank"><img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600&q=80"></a>
-<a href="https://www.instagram.com/five.oceans5" target="_blank"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80"></a>
-<a href="https://www.instagram.com/five.oceans5" target="_blank"><img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?w=600&q=80"></a>
-<a href="https://www.instagram.com/five.oceans5" target="_blank"><img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80"></a>
-<a href="https://www.instagram.com/five.oceans5" target="_blank"><img src="https://images.unsplash.com/photo-1528164344705-47542687000d?w=600&q=80"></a>
+<h2>من <span>انستا</span> - رحلات حقيقية <i class="fa-brands fa-instagram" style="color:#ff4d9d"></i></h2>
+<p class="sub">فيديوهات حقيقية من حسابنا - شوفي بنفسك كيف بتكون رحلاتنا</p>
+<div style="text-align:center;margin-bottom:25px"><a class="btn" href="https://www.instagram.com/five.oceans5" target="_blank"><i class="fa-brands fa-instagram"></i> @five.oceans5 - تابعينا</a></div>
+<div class="insta-grid-embed">
+<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Dgr4RyzthYj/" data-instgrm-version="14" style="background:#000;border:2px solid #ad2164;border-radius:20px;padding:0;margin:0"></blockquote>
+<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DgsPwr8Nz0c/" data-instgrm-version="14" style="background:#000;border:2px solid #ad2164;border-radius:20px;padding:0;margin:0"></blockquote>
+<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgmznRztlZ_/" data-instgrm-version="14" style="background:#000;border:2px solid #ad2164;border-radius:20px;padding:0;margin:0"></blockquote>
+<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgnFVPytvAV/" data-instgrm-version="14" style="background:#000;border:2px solid #ad2164;border-radius:20px;padding:0;margin:0"></blockquote>
+<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgpYa6itXtU/" data-instgrm-version="14" style="background:#000;border:2px solid #ad2164;border-radius:20px;padding:0;margin:0"></blockquote>
+<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgFwovWuijl/" data-instgrm-version="14" style="background:#000;border:2px solid #ad2164;border-radius:20px;padding:0;margin:0"></blockquote>
 </div>
+<script async src="//www.instagram.com/embed.js"></script>
 </section>
 
 <footer>
 <div class="foot">
-<div><h3 style="color:#ffc2dd">Five Oceans</h3><p style="color:#ffc2dd">مكتب سياحة فاخر - رحلتك الجاية أحلى معنا.</p></div>
-<div><h3 style="color:#ffc2dd">تواصلي معنا</h3><a href="https://wa.me/972522404775"><i class="fa-brands fa-whatsapp"></i> واتساب: +972 52-240-4775</a><a href="https://www.instagram.com/five.oceans5"><i class="fa-brands fa-instagram"></i> انستا: @five.oceans5</a><a href="#"><i class="fa-brands fa-tiktok"></i> تيك توك: @fiveoceans</a></div>
-<div><h3 style="color:#ffc2dd">ساعات الدوام</h3><p style="color:#ffc2dd">السبت - الخميس: 9 - 9<br>واتساب: 24/7 💖</p></div>
+<div><h3 style="color:#ffc2dd">Five Oceans</h3><p style="color:#ffc2dd">منصة حجز رحلات - ثقة، شفافية، وتنظيم كامل.</p></div>
+<div><h3 style="color:#ffc2dd">تواصلي معنا</h3><a href="https://wa.me/972522404775"><i class="fa-brands fa-whatsapp"></i> واتساب: +972 52-240-4775</a><a href="https://www.instagram.com/five.oceans5"><i class="fa-brands fa-instagram"></i> انستا: @five.oceans5</a></div>
+<div><h3 style="color:#ffc2dd">ساعات العمل</h3><p style="color:#ffc2dd">السبت - الخميس: 9 - 9<br>واتساب: 24/7</p></div>
 </div>
-<p style="text-align:center;color:#ffc2dd;margin-top:20px">© 2026 Five Oceans</p>
+<p style="text-align:center;color:#ffc2dd;margin-top:20px">© 2026 Five Oceans - جميع الحقوق محفوظة</p>
 </footer>
 
 <a class="whats" href="https://wa.me/972522404775"><i class="fa-brands fa-whatsapp"></i></a>
 <a class="insta-float" href="https://www.instagram.com/five.oceans5" target="_blank"><i class="fa-brands fa-instagram"></i></a>
 
-<div class="popup" id="popup"><div class="popup-box"><img id="popImg"><div class="p"><h2 id="popTitle"></h2><p id="popDesc"></p><p id="popPrice" style="font-weight:900;color:#ffc2dd;font-size:22px"></p><br><a class="btn" id="popWA" href="#" target="_blank">احجزي على واتساب 💖</a> <button onclick="closePop()" style="padding:11px 18px;border-radius:30px;border:1px solid #ad2164;background:#000;color:#ffc2dd">إغلاق</button></div></div></div>
+<div class="popup" id="popup"><div class="popup-box"><img id="popImg"><div class="p"><h2 id="popTitle"></h2><p id="popDesc"></p><p style="color:#aaa;font-size:13px">✔ إلغاء مجاني &nbsp; ✔ تأكيد فوري &nbsp; ✔ دفع آمن</p><p id="popPrice" style="font-weight:900;color:#ffc2dd;font-size:22px;margin:10px 0"></p><a class="btn" id="popWA" href="#" target="_blank">احجزي على واتساب</a> <button onclick="closePop()" style="padding:11px 18px;border-radius:30px;border:1px solid #ad2164;background:#000;color:#ffc2dd;cursor:pointer">إغلاق</button></div></div></div>
 
 <script>
-const dests=[
-{name:'دبي ✨',img:'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&q=80',days:'5 ليالي',ils:3900,usd:1050,desc:'برج خليفة، دبي مول، رحلة صحراوية - فندق 5 نجوم'},
-{name:'تركيا 🇹🇷',img:'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=80',days:'4 ليالي',ils:2990,usd:805,desc:'اسطنبول - شوبينج، البوسفور، جزر الأميرات'},
-{name:'شرم الشيخ 🌊',img:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80',days:'4 ليالي',ils:2490,usd:670,desc:'بحر، شمس، فندق على البحر - كل شي شامل'},
-{name:'أوروبا 🏰',img:'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800&q=80',days:'7 ليالي',ils:5900,usd:1590,desc:'باريس + روما - جولة الأحلام'},
-{name:'تايلاند 🌴',img:'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=800&q=80',days:'6 ليالي',ils:4900,usd:1320,desc:'جزر، طبيعة، مساج - استرخاء كامل'},
-{name:'جورجيا 🏔️',img:'https://images.unsplash.com/photo-1528164344705-47542687000d?w=800&q=80',days:'4 ليالي',ils:2790,usd:750,desc:'تبليسي + باتومي - طبيعة وأسعار بتجنن'},
+let allDests=[
+{name:'دبي',img:'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&q=80',loc:'دبي، الإمارات',days:'5 ليالي',ils:3900,usd:1050,rating:'9.6 ممتاز',desc:'برج خليفة، دبي مول، رحلة صحراوية - فندق 5 نجوم',disc:'-18%'},
+{name:'تركيا',img:'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=80',loc:'اسطنبول، تركيا',days:'4 ليالي',ils:2990,usd:805,rating:'9.4 ممتاز',desc:'شوبينج، البوسفور، جزر الأميرات - فندق 4 نجوم',disc:'-22%'},
+{name:'شرم الشيخ',img:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80',loc:'شرم الشيخ، مصر',days:'4 ليالي',ils:2490,usd:670,rating:'9.5 ممتاز',desc:'بحر، شمس، فندق على البحر - كل شي شامل',disc:'-31%'},
+{name:'أوروبا',img:'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800&q=80',loc:'باريس + روما',days:'7 ليالي',ils:5900,usd:1590,rating:'9.8 استثنائي',desc:'جولة الأحلام - فنادق بالمركز',disc:'-15%'},
+{name:'تايلاند',img:'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=800&q=80',loc:'بانكوك + بوكيت',days:'6 ليالي',ils:4900,usd:1320,rating:'9.3 ممتاز',desc:'جزر، طبيعة، مساج - استرخاء كامل',disc:'-20%'},
+{name:'جورجيا',img:'https://images.unsplash.com/photo-1528164344705-47542687000d?w=800&q=80',loc:'تبليسي + باتومي',days:'4 ليالي',ils:2790,usd:750,rating:'9.2 رائع',desc:'طبيعة، تلفريك، وأسعار ممتازة',disc:'-25%'},
 ];
-let cur='ILS';
+let cur='ILS'; let shown=[...allDests];
 function render(){
-document.getElementById('destGrid').innerHTML=dests.map((d,i)=>`<div class="card"><img src="${d.img}"><div class="card-body"><span class="badge">${d.days}</span><h3>${d.name}</h3><p style="color:#ffc2dd;font-size:14px">${d.desc}</p><div class="price">${cur==='ILS'?'₪ '+d.ils.toLocaleString():'$ '+d.usd.toLocaleString()}</div><div style="color:#ff4d9d">★★★★★ 4.9</div><br><button class="btn" style="border:none;cursor:pointer;width:100%" onclick="openPop(${i})">عرض التفاصيل 💖</button></div></div>`).join('');
+document.getElementById('destGrid').innerHTML=shown.map((d,i)=>`<div class="card visible"><div class="card-img"><img src="${d.img}"><span class="discount">${d.disc}</span><span class="rating">⭐ ${d.rating}</span></div><div class="card-body"><h3>${d.name}</h3><p class="loc">📍 ${d.loc} • ${d.days}</p><p style="color:#aaa;font-size:14px">${d.desc}</p><div class="features"><span>✈️ طيران</span><span>🏨 فندق</span><span>🚗 تنقلات</span><span>🍽️ فطور</span></div><div class="price">${cur==='ILS'?'₪ '+d.ils.toLocaleString():'$ '+d.usd.toLocaleString()} <span style="font-size:12px;color:#888">للشخص</span></div><button class="btn" style="border:none;cursor:pointer;width:100%" onclick="openPop('${d.name}')">عرض التفاصيل والحجز</button></div></div>`).join('');
 document.querySelectorAll('[data-ils]').forEach(el=>{el.innerText=cur==='ILS'?'₪ '+Number(el.dataset.ils).toLocaleString():'$ '+Number(el.dataset.usd).toLocaleString()});
 }
 function setCur(c,el){cur=c;document.querySelectorAll('.topbar span').forEach(s=>s.classList.remove('active'));el.classList.add('active');render();}
-function openPop(i){let d=dests[i];document.getElementById('popImg').src=d.img;document.getElementById('popTitle').innerText=d.name;document.getElementById('popDesc').innerText=d.desc+' - '+d.days;document.getElementById('popPrice').innerText='السعر: '+(cur==='ILS'?'₪ '+d.ils.toLocaleString():'$ '+d.usd.toLocaleString());document.getElementById('popWA').href='https://wa.me/972522404775?text='+encodeURIComponent('بدي احجز '+d.name);document.getElementById('popup').classList.add('active');}
+function setTab(btn,txt){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+function filterAll(btn){document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');shown=[...allDests];render();}
+function filterPrice(btn,max){document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');shown=allDests.filter(d=>d.ils<=max);render();}
+function sortCheap(btn){document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');shown=[...shown].sort((a,b)=>a.ils-b.ils);render();}
+function openPop(name){let d=allDests.find(x=>x.name===name);document.getElementById('popImg').src=d.img;document.getElementById('popTitle').innerText=d.name+' - '+d.loc;document.getElementById('popDesc').innerText=d.desc+' - '+d.days+' - تقييم '+d.rating;document.getElementById('popPrice').innerText='السعر: '+(cur==='ILS'?'₪ '+d.ils.toLocaleString():'$ '+d.usd.toLocaleString())+' للشخص';document.getElementById('popWA').href='https://wa.me/972522404775?text='+encodeURIComponent('بدي احجز '+d.name);document.getElementById('popup').classList.add('active');}
 function closePop(){document.getElementById('popup').classList.remove('active');}
 function sendCustom(){let n=document.getElementById('fName').value||'زبونة';let dest=document.getElementById('fDest').value;let budget=document.getElementById('budget').value;let msg=document.getElementById('fMsg').value;let text=`مرحبا Five Oceans انا ${n} بدي رحلة على ${dest} ميزانيتي ${budget} شيكل - ${msg}`;window.open('https://wa.me/972522404775?text='+encodeURIComponent(text),'_blank');}
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.1});
+document.querySelectorAll('.card').forEach(c=>obs.observe(c));
 render();
 </script>
 </body>
