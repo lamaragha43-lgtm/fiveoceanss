@@ -3,526 +3,335 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Five Oceans | بلاد مسموحة للجواز الإسرائيلي + فيزا</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<title>Five Oceans | فنادق ورحلات حول العالم</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
-:root{--pink:#ad2164;--pink2:#ff4d9d;--baby:#ffc2dd;--teal:#00c2a8;--teal2:#00e5c7;--black:#0a0a0a;--dark:#141414;--dark2:#1a1a1a;--grey:#9a9a9a;--green:#22c55e;--orange:#f59e0b;--red:#ef4444;--blue:#3b82f6}
-html{scroll-behavior:smooth}
-body{background:var(--black);color:#f5e6ee;overflow-x:hidden}
+:root{--black:#0e0e0e;--dark:#171717;--card:#1e1e1e;--cream:#f5f1e8;--cream2:#e8e0d0;--taupe:#c8b89a;--green:#1e3a34;--green2:#2a4a42;--grey:#a8a8a8;--line:#2a2a2a}
+body{background:var(--black);color:var(--cream);overflow-x:hidden}
 a{text-decoration:none}
-.topbar{background:linear-gradient(90deg,#ad2164,#000,#00c2a8);padding:8px 5%;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:700;color:#fff}
+.topbar{background:#000;padding:8px 5%;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#ccc;letter-spacing:.5px}
 .lang-btns{display:flex;gap:6px}
-.lang-btns button{cursor:pointer;padding:6px 12px;border-radius:20px;border:1px solid #fff;background:transparent;color:#fff;font-weight:800}
-.lang-btns button.active{background:#fff;color:#000}
-header{position:sticky;top:0;z-index:100;background:rgba(10,10,10,.96);display:flex;justify-content:space-between;align-items:center;padding:12px 5%;border-bottom:2px solid var(--pink)}
+.lang-btns button{cursor:pointer;padding:5px 12px;border-radius:20px;border:1px solid #444;background:transparent;color:#ddd;font-weight:700;font-size:12px}
+.lang-btns button.active{background:var(--cream);color:#000}
+header{position:sticky;top:0;z-index:100;background:rgba(14,14,14,.97);backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;padding:12px 5%;border-bottom:1px solid var(--line)}
 .logo{display:flex;align-items:center;gap:12px}
-.logo img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:3px solid #ad2164;box-shadow:0 0 0 2px #00c2a8;flex-shrink:0}
-.logo-text span{font-size:24px;font-weight:900;color:#ffc2dd;display:block;line-height:1}
-.logo-text small{display:block;font-size:10px;letter-spacing:3px;color:#ffc2dd;margin-top:3px}
-nav{display:flex;gap:14px;font-weight:700;flex-wrap:wrap}
-nav a{color:#ffc2dd}
-.btn{background:linear-gradient(45deg,#ad2164,#ff4d9d);color:#fff!important;padding:12px 22px;border-radius:30px;font-weight:900;display:inline-block;border:none;cursor:pointer}
-.btn-teal{background:linear-gradient(45deg,#00a896,#00c2a8);color:#000!important}
-.hero{position:relative;min-height:520px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:40px 15px}
-.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=80') center/cover;animation:zoom 12s ease-in-out infinite alternate}
-@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.12)}}
-.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.55),rgba(173,33,100,.45),rgba(0,0,0,.92))}
-.hero-content{position:relative;z-index:2;width:100%;max-width:980px}
-.hero h1{font-size:48px;line-height:1.15}
-.hero h1 span{color:#ffc2dd}
-.hero h1 b{color:var(--teal2)}
-.search-big{background:#1a1a1a;border:2px solid var(--pink);border-radius:20px;padding:18px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px}
-.search-big input,.search-big select{padding:13px;border:2px solid #333;border-radius:12px;min-width:180px;font-weight:700;background:#0a0a0a;color:#ffc2dd;flex:1}
-.search-big button{background:var(--teal);color:#000;border:none;padding:13px 26px;border-radius:12px;font-weight:900;cursor:pointer}
-.section{padding:55px 5%}
-.section h2{font-size:32px;color:#ffc2dd}
-.section h2 span{color:var(--pink2)}
-.section h2 b{color:var(--teal2)}
-.sub{color:#aaa;margin:8px 0 25px}
-.notice{background:#1a1a1a;border:2px solid var(--orange);border-radius:16px;padding:16px;margin-bottom:25px;font-size:14px;line-height:1.7}
-.notice b{color:#fbbf24}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
-.filters button{background:#1a1a1a;color:#ffc2dd;border:1px solid #333;padding:8px 16px;border-radius:20px;cursor:pointer;font-weight:700}
-.filters button.active{background:var(--teal);color:#000}
-.count{font-size:14px;color:var(--teal2);margin-bottom:15px;font-weight:800}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
-.card{background:#1a1a1a;border-radius:22px;overflow:hidden;border:2px solid #222;transition:.3s;display:flex;flex-direction:column}
-.card:hover{transform:translateY(-6px);border-color:var(--pink)}
-.card-top{padding:16px 16px 0;display:flex;justify-content:space-between;align-items:start}
-.flag{font-size:38px}
-.region{font-size:11px;background:#0a0a0a;border:1px solid #333;padding:4px 10px;border-radius:20px;color:#ffc2dd}
-.visa-badge{font-size:11px;padding:5px 10px;border-radius:20px;font-weight:900;display:inline-block;margin-top:8px}
-.v-free{background:#14532d;color:#86efac}
-.v-voa{background:#451a03;color:#fdba74}
-.v-evisa{background:#172554;color:#93c5fd}
-.v-visa{background:#450a0a;color:#fca5a5}
-.card-body{padding:14px 16px 16px;flex:1;display:flex;flex-direction:column;gap:6px}
-.card-body h3{font-size:20px}
-.card-body p{color:#aaa;font-size:13px}
-.hotel{margin-top:8px;background:#0a0a0a;border:1px solid #222;border-radius:12px;padding:10px;font-size:13px}
-.hotel b{color:var(--teal2)}
-.card-body .btn{margin-top:auto;width:100%;text-align:center}
-.visa-box{max-width:900px;margin:auto;background:#1a1a1a;border:2px solid var(--teal);border-radius:26px;padding:25px}
-.visa-box input,.visa-box select{width:100%;padding:14px;margin:8px 0;border:2px solid #333;border-radius:12px;background:#0a0a0a;color:#fff}
-.visa-result{margin-top:15px;border-radius:16px;padding:18px;background:#0a0a0a;border:1px solid #333;display:none}
+.logo img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--taupe)}
+.logo-text span{font-family:'Playfair Display',serif;font-size:24px;font-weight:900;letter-spacing:1px;display:block;line-height:1}
+.logo-text small{font-size:10px;letter-spacing:3px;color:var(--taupe)}
+nav{display:flex;gap:22px;font-weight:600;font-size:14px}
+nav a{color:var(--cream)}
+nav a:hover{color:var(--taupe)}
+.btn{background:var(--cream);color:#000!important;padding:11px 22px;border-radius:8px;font-weight:800;display:inline-block;border:none;cursor:pointer;font-size:14px}
+.btn-dark{background:var(--green);color:#fff!important}
+.btn-outline{background:transparent;color:var(--cream)!important;border:1px solid var(--taupe)}
+.hero{position:relative;min-height:560px;display:flex;align-items:center;justify-content:center;text-align:center;padding:50px 15px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1600&q=80') center/cover}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.55),rgba(0,0,0,.75),rgba(14,14,14,1))}
+.hero-content{position:relative;z-index:2;max-width:900px;width:100%}
+.hero-eyebrow{color:var(--taupe);letter-spacing:4px;font-size:12px;font-weight:800}
+.hero h1{font-family:'Playfair Display',serif;font-size:52px;line-height:1.2;margin:14px 0}
+.hero h1 em{color:var(--taupe);font-style:normal}
+.hero p{color:#ddd;max-width:620px;margin:0 auto}
+.search-card{background:#fff;color:#111;border-radius:14px;padding:18px;display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:10px;margin-top:28px;text-align:right}
+.search-card label{font-size:11px;font-weight:800;color:#666;display:block;margin-bottom:4px}
+.search-card input,.search-card select{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-weight:600;background:#fafafa;color:#111}
+.search-card button{background:var(--green);color:#fff;border:none;padding:12px 24px;border-radius:8px;font-weight:900;cursor:pointer}
+.quick{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.quick button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;padding:7px 14px;border-radius:20px;cursor:pointer;font-size:13px}
+.section{padding:56px 5%}
+.section h2{font-family:'Playfair Display',serif;font-size:34px}
+.section h2 em{color:var(--taupe);font-style:normal}
+.sub{color:var(--grey);margin:10px 0 24px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filters button{background:#1e1e1e;color:#ddd;border:1px solid #2a2a2a;padding:8px 16px;border-radius:20px;cursor:pointer;font-weight:600;font-size:13px}
+.filters button.active{background:var(--cream);color:#000}
+.count{color:var(--taupe);font-size:13px;margin-bottom:16px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+.card{background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--line);cursor:pointer;transition:.25s}
+.card:hover{transform:translateY(-5px);border-color:#444}
+.card img{width:100%;height:200px;object-fit:cover;display:block}
+.card-body{padding:16px}
+.card-top{display:flex;justify-content:space-between;align-items:start;gap:10px}
+.card-top h3{font-size:18px;line-height:1.3}
+.stars{color:#d4af6a;font-size:13px;white-space:nowrap}
+.card-body .loc{color:#aaa;font-size:13px;margin:6px 0}
+.card-body .desc{color:#ccc;font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.tags span{background:#0e0e0e;border:1px solid #333;padding:4px 9px;border-radius:20px;font-size:11px;color:#ddd}
+.card-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #2a2a2a;padding-top:12px;margin-top:12px}
+.card-foot b{color:var(--taupe);font-size:13px}
+.card-foot span{font-size:12px;color:#aaa}
+.dest-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.dest-card{position:relative;border-radius:16px;overflow:hidden;height:180px;cursor:pointer;border:1px solid var(--line)}
+.dest-card img{width:100%;height:100%;object-fit:cover}
+.dest-card div{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85),transparent);display:flex;flex-direction:column;justify-content:flex-end;padding:14px}
+.dest-card h3{font-size:18px}
+.dest-card p{font-size:12px;color:#ddd}
+.visa-compact{max-width:900px;margin:auto;background:#1e1e1e;border:1px solid #2a2a2a;border-radius:16px;padding:24px}
+.visa-compact input,.visa-compact select{width:100%;padding:13px;margin:8px 0;border:1px solid #333;border-radius:10px;background:#0e0e0e;color:#fff}
+.visa-result{margin-top:12px;background:#0e0e0e;border:1px solid #333;border-radius:12px;padding:16px;display:none}
 .visa-result.show{display:block}
-.visa-table{width:100%;border-collapse:collapse;margin-top:15px;font-size:14px}
-.visa-table th,.visa-table td{border:1px solid #222;padding:10px;text-align:right}
-.visa-table th{background:#ad2164;color:#fff}
+.badge{font-size:11px;padding:5px 10px;border-radius:20px;font-weight:800;display:inline-block}
+.b-free{background:#1a3a2a;color:#a7f3d0}.b-voa{background:#3a2a1a;color:#fcd34d}.b-evisa{background:#1a2a3a;color:#93c5fd}.b-visa{background:#3a1a1a;color:#fca5a5}
 .trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.trust div{background:#1a1a1a;padding:22px;border-radius:20px;border:1px solid #222;text-align:center}
-.trust i{font-size:30px;color:var(--pink2);margin-bottom:10px}
-.form-box{max-width:780px;margin:auto;background:#1a1a1a;border:2px solid var(--pink);border-radius:26px;padding:30px}
-.form-box input,.form-box select,.form-box textarea{width:100%;padding:14px;margin:8px 0;border:2px solid #333;border-radius:12px;background:#0a0a0a;color:#fff}
-.form-box label{font-weight:800;color:#ffc2dd}
-.comment-box{max-width:780px;margin:0 auto 30px;background:#1a1a1a;border:2px solid var(--teal);border-radius:26px;padding:25px}
-.comment-box input,.comment-box textarea,.comment-box select{width:100%;padding:13px;margin:8px 0;border:2px solid #333;border-radius:12px;background:#0a0a0a;color:#fff}
-.comment-card{background:#1a1a1a;border:1px solid #222;border-radius:18px;padding:18px;margin-bottom:14px}
-.insta-grid-embed{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;max-width:1100px;margin:auto}
-footer{background:#000;padding:45px 5% 20px;border-top:3px solid var(--pink)}
-.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:25px}
-.foot a{color:#ffc2dd;display:block;margin:8px 0}
-.whats{position:fixed;bottom:20px;left:20px;background:#25D366;color:#fff;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;z-index:999}
-.insta-float{position:fixed;bottom:90px;left:20px;background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7);color:#fff;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;z-index:999}
-.marquee{background:var(--pink);color:#fff;padding:10px;overflow:hidden;font-weight:800;white-space:nowrap}
-@media(max-width:700px){.hero h1{font-size:32px}nav{display:none}.logo img{width:48px;height:48px}.logo-text span{font-size:20px}}
+.trust div{background:#1e1e1e;padding:24px;border-radius:16px;border:1px solid #2a2a2a}
+.trust i{font-size:26px;color:var(--taupe);margin-bottom:10px}
+.form-box{max-width:760px;margin:auto;background:#1e1e1e;border:1px solid #2a2a2a;border-radius:18px;padding:28px}
+.form-box input,.form-box select,.form-box textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #333;border-radius:10px;background:#0e0e0e;color:#fff}
+.form-box label{font-weight:700;color:var(--cream2);font-size:14px}
+.comment-box{max-width:760px;margin:0 auto 24px;background:#1e1e1e;border:1px solid #2a2a2a;border-radius:18px;padding:24px}
+.comment-box input,.comment-box textarea,.comment-box select{width:100%;padding:12px;margin:8px 0;border:1px solid #333;border-radius:10px;background:#0e0e0e;color:#fff}
+.comment-card{background:#1e1e1e;border:1px solid #2a2a2a;border-radius:16px;padding:18px;margin-bottom:12px}
+.insta-grid-embed{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;max-width:1100px;margin:auto}
+footer{background:#000;padding:44px 5% 20px;border-top:1px solid #222}
+.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.foot a{color:#ddd;display:block;margin:8px 0;font-size:14px}
+.whats{position:fixed;bottom:20px;left:20px;background:#1e3a34;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;z-index:999;border:1px solid var(--taupe)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.show{display:flex}
+.modal-box{background:#1e1e1e;border-radius:18px;max-width:760px;width:100%;max-height:90vh;overflow:auto}
+.modal-box img{width:100%;height:300px;object-fit:cover}
+.modal-body{padding:24px}
+.modal-body h2{font-family:'Playfair Display',serif;font-size:28px}
+.amen{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.amen div{background:#0e0e0e;border:1px solid #2a2a2a;padding:10px;border-radius:10px;font-size:13px}
+.close{float:left;background:#333;color:#fff;border:none;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px}
+@media(max-width:800px){.hero h1{font-size:34px}.search-card{grid-template-columns:1fr}nav{display:none}.amen{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
-<div class="marquee" data-i="marquee">✦ بس البلاد المسموحة للجواز الإسرائيلي ✦ قسم فيزا كامل - ابحث عن أي بلد ✦ Five Oceans ✦</div>
-
-<div class="topbar">
-<div>📍 Five Oceans | <span data-i="top">سفر آمن وقانوني - بدون وعود كاذبة</span></div>
-<div class="lang-btns">
-<button class="active" onclick="setLang('ar',this)">العربية</button>
-<button onclick="setLang('he',this)">עברית</button>
-<button onclick="setLang('en',this)">English</button>
-</div>
-</div>
+<div class="topbar"><span>FIVE OCEANS — TRAVEL & HOTELS</span><div class="lang-btns"><button class="active" onclick="setLang('ar',this)">العربية</button><button onclick="setLang('he',this)">עברית</button><button onclick="setLang('en',this)">English</button></div></div>
 
 <header>
-<div class="logo">
-<img src="logo.jpg" onerror="this.onerror=null;this.src='https://scontent.cdninstagram.com/v/t51.82787-19/945581704_17962225671267923_1287849667044627348_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=104&ig_cache_key=GIhuXDhT5oKQjNA-AJTTTOhyXN8RbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=x9x6ujqqWK0Q7kNvwG8e-uo&_nc_oc=Adoth6GW5yx89n3P6bWZgGLJXWmsc35mQoBnVGvpMJz3fDw_PNT5PXghFT3BdU3E-sLwBxc3SasRsqUYJz0CR-v_&_nc_ad=z-m&_nc_cid=0&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_gid=wdLdllm_NS8zNeclpJLV6w&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQWgXEjg-Yt3rwNYLcvi6w6tk9pyp-sPi_ab79oFpVNfDg&oe=6B1F556F'" alt="Five Oceans">
-<div class="logo-text"><span>Five Oceans</span><small>FIVE OCEANS • VISA & TRAVEL</small></div>
-</div>
-<nav><a href="#all" data-i="nav1">البلاد المسموحة</a><a href="#visa" data-i="navVisa">قسم الفيزا</a><a href="#custom" data-i="nav3">صمم رحلتك</a><a href="#comments" data-i="nav5">تعليقاتكم</a><a href="#insta" data-i="nav6">انستا</a></nav>
+<div class="logo"><img src="logo.jpg" onerror="this.onerror=null;this.src='https://scontent.cdninstagram.com/v/t51.82787-19/945581704_17962225671267923_1287849667044627348_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=104&ig_cache_key=GIhuXDhT5oKQjNA-AJTTTOhyXN8RbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=x9x6ujqqWK0Q7kNvwG8e-uo&_nc_oc=Adoth6GW5yx89n3P6bWZgGLJXWmsc35mQoBnVGvpMJz3fDw_PNT5PXghFT3BdU3E-sLwBxc3SasRsqUYJz0CR-v_&_nc_ad=z-m&_nc_cid=0&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_gid=wdLdllm_NS8zNeclpJLV6w&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQWgXEjg-Yt3rwNYLcvi6w6tk9pyp-sPi_ab79oFpVNfDg&oe=6B1F556F'" alt="Five Oceans"><div class="logo-text"><span>Five Oceans</span><small>TRAVEL • HOTELS • EXPERIENCES</small></div></div>
+<nav><a href="#hotels" data-i="navHotels">فنادق</a><a href="#dest" data-i="navDest">وجهات</a><a href="#visa" data-i="navVisa">فيزا - خدمة إضافية</a><a href="#reviews" data-i="navRev">آراء المسافرين</a><a href="#insta">انستا</a></nav>
 <a class="btn" href="https://wa.me/972522404775" data-i="bookNow">استفسر الآن</a>
 </header>
 
-<section class="hero">
-<div class="hero-bg"></div><div class="hero-overlay"></div>
+<section class="hero"><div class="hero-bg"></div><div class="hero-overlay"></div>
 <div class="hero-content">
-<div style="background:var(--teal);color:#000;display:inline-block;padding:6px 16px;border-radius:20px;font-weight:900" data-i="heroBadge">✦ لحاملي الجواز الإسرائيلي فقط - معلومات فيزا محدثة ✦</div>
-<h1 data-i="heroTitle">سافر وانت <span>متطمن.</span> <b>اعرف وضع الفيزا قبل ما تحجز.</b></h1>
-<p style="margin:12px auto;max-width:680px;color:#eee" data-i="heroSub">هون بس البلاد المسموحة لحامل الجواز الإسرائيلي. قبل ما تحجز أي رحلة، افحص قسم الفيزا تحت - هل البلد بدون فيزا، فيزا عند الوصول، فيزا إلكترونية، أو فيزا مسبقة. السعر والتوفر حسب الفندق وتاريخك، والتأكيد حسب سياسة الفندق.</p>
-<div class="search-big">
-<input id="searchInput" placeholder="ابحث عن بلد مسموح... مثال: اليابان، فرنسا، أمريكا" oninput="doSearch()">
-<select id="regionSelect" onchange="doSearch()"><option value="الكل" data-i="allReg">كل المناطق</option><option value="أوروبا">أوروبا</option><option value="آسيا">آسيا</option><option value="أفريقيا">أفريقيا</option><option value="أمريكا الشمالية">أمريكا الشمالية</option><option value="أمريكا الجنوبية">أمريكا الجنوبية</option><option value="أوقيانوسيا">أوقيانوسيا</option><option value="الشرق الأوسط">الشرق الأوسط</option></select>
+<div class="hero-eyebrow" data-i="heroEyebrow">FIVE OCEANS — EST. FOR TRAVELLERS</div>
+<h1 data-i="heroTitle">دور على الفندق.<br><em>واكتشف الرحلة.</em></h1>
+<p data-i="heroSub">اكتب اسم بلد أو فندق - وشوف الصور، النجوم، المميزات، والوصف الكامل قبل ما تحجز. السعر والتوفر حسب تاريخك والفندق، وبنشرحلك سياسة الإلغاء قبل التأكيد.</p>
+<div class="search-card">
+<div><label data-i="s1">وين بدك تروح؟</label><input id="searchInput" placeholder="دبي، باريس، اليابان، Atlantis..." oninput="doSearch()"></div>
+<div><label data-i="s2">البلد</label><select id="countrySelect" onchange="doSearch()"><option value="الكل">كل البلاد</option></select></div>
+<div><label data-i="s3">عدد النجوم</label><select id="starSelect" onchange="doSearch()"><option value="0">كل النجوم</option><option value="5">5 نجوم</option><option value="4">4 نجوم وأكثر</option><option value="3">3 نجوم وأكثر</option></select></div>
 <button onclick="doSearch()" data-i="searchBtn">ابحث 🔍</button>
 </div>
-<p style="font-size:13px;color:#ccc" data-i="heroTrust">✔ معلومات فيزا واضحة &nbsp; ✔ بدون أسعار وهمية &nbsp; ✔ رد على واتساب</p>
+<div class="quick"><button onclick="quick('دبي')">دبي</button><button onclick="quick('باريس')">باريس</button><button onclick="quick('اليابان')">اليابان</button><button onclick="quick('إيطاليا')">إيطاليا</button><button onclick="quick('تايلاند')">تايلاند</button><button onclick="quick('اليونان')">اليونان</button></div>
 </div>
 </section>
 
-<section class="section" id="visa" style="background:#141414">
-<h2 data-i="visaTitle">قسم <span>الفيزا</span> <b>لحامل الجواز الإسرائيلي</b> 🛂</h2>
-<p class="sub" data-i="visaSub">اكتب اسم أي بلد - وبيطلعلك هل بدك فيزا أو لا، وكم يوم مسموح تقعد. مهم: قوانين الفيزا بتتغير، دايماً أكد معنا على واتساب قبل الحجز.</p>
-<div class="visa-box">
-<label data-i="visaLabel">اكتب اسم البلد:</label>
-<input id="visaSearch" placeholder="مثال: أمريكا، اليابان، تايلاند، أستراليا، الهند..." oninput="checkVisa()">
-<select id="visaSelect" onchange="checkVisaSelect()">
-<option value="">-- أو اختر من القائمة --</option>
-</select>
-<div id="visaResult" class="visa-result"></div>
-<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:15px">
-<span class="visa-badge v-free">🟢 بدون فيزا</span>
-<span class="visa-badge v-voa">🟠 فيزا عند الوصول</span>
-<span class="visa-badge v-evisa">🔵 فيزا إلكترونية / eTA</span>
-<span class="visa-badge v-visa">🔴 فيزا مسبقة - لازم تقدم قبل السفر</span>
-</div>
-<table class="visa-table">
-<tr><th data-i="vt1">نوع الفيزا</th><th data-i="vt2">شو معناها؟</th><th data-i="vt3">مثال</th></tr>
-<tr><td><span class="visa-badge v-free">بدون فيزا</span></td><td data-i="vd1">بتسافر بجوازك بس، بدون أي طلب مسبق</td><td>فرنسا، ألمانيا، اليابان، جورجيا</td></tr>
-<tr><td><span class="visa-badge v-voa">فيزا عند الوصول</span></td><td data-i="vd2">بتاخذ الفيزا بالمطار لما توصل</td><td>تايلاند، الأردن، نيبال، تنزانيا</td></tr>
-<tr><td><span class="visa-badge v-evisa">فيزا إلكترونية / eTA</span></td><td data-i="vd3">بتعبي نموذج أونلاين قبل السفر</td><td>أمريكا (ESTA)، بريطانيا (ETA)، كندا (eTA)، أستراليا، كوريا، الهند</td></tr>
-<tr><td><span class="visa-badge v-visa">فيزا مسبقة</span></td><td data-i="vd4">لازم تقدم طلب بالسفارة قبل السفر بوقت</td><td>الصين، روسيا، فيتنام، نيجيريا</td></tr>
-</table>
-<p style="font-size:13px;color:#aaa;margin-top:12px" data-i="visaNote">⚠️ تنبيه مهم: هاي المعلومات للاسترشاد فقط، وبتتغير حسب القوانين. نحن بنساعدك تجهز أوراق الفيزا، بس القرار النهائي للسفارة / لسلطات الحدود. تواصل معنا على واتساب لنتأكد من وضعك.</p>
-<div style="text-align:center;margin-top:15px"><a class="btn btn-teal" href="https://wa.me/972522404775?text=مرحبا، بدي مساعدة بفيزا لبلد معين" data-i="visaHelp">بدي مساعدة بالفيزا - واتساب</a></div>
-</div>
-</section>
-
-<section class="section" id="all">
-<h2 data-i="allTitle">البلاد <span>المسموحة</span> <b>للجواز الإسرائيلي - بدون سعر</b></h2>
-<p class="sub" data-i="allSub">بس البلاد اللي مسموح تدخلها بجواز إسرائيلي. شلنا كل البلاد الممنوعة. السعر حسب الفندق وتاريخك - اسألنا على واتساب.</p>
-<div class="notice"><b>⚠️ ملاحظة صادقة:</b> <span data-i="honestNote">ما بنوعد بإلغاء مجاني ولا بسعر أرخص من الكل - لأن كل فندق إله سياسة إلغاء وسعر مختلف حسب الموسم. اللي بنوعد فيه: بنعطيك السعر الحقيقي والتوفر الحقيقي قبل ما تدفع، وبنشرحلك سياسة الإلغاء تبع الفندق اللي اخترته قبل التأكيد.</span></div>
-<div class="filters">
+<section class="section" id="hotels">
+<h2 data-i="hotelsTitle">فنادق <em>مختارة بعناية</em></h2>
+<p class="sub" data-i="hotelsSub">اضغط على أي فندق لتشوف تفاصيله كاملة - صور، نجوم، مميزات، ووصف. بدون أسعار معروضة، السعر حسب تاريخك.</p>
+<div class="filters" id="regionFilters">
 <button class="active" onclick="setRegion('الكل',this)" data-i="fAll">الكل</button>
+<button onclick="setRegion('الشرق الأوسط',this)">الشرق الأوسط</button>
 <button onclick="setRegion('أوروبا',this)">أوروبا</button>
 <button onclick="setRegion('آسيا',this)">آسيا</button>
 <button onclick="setRegion('أفريقيا',this)">أفريقيا</button>
-<button onclick="setRegion('أمريكا الشمالية',this)">أمريكا الشمالية</button>
-<button onclick="setRegion('أمريكا الجنوبية',this)">أمريكا الجنوبية</button>
+<button onclick="setRegion('أمريكا',this)">أمريكا</button>
 <button onclick="setRegion('أوقيانوسيا',this)">أوقيانوسيا</button>
-<button onclick="setRegion('الشرق الأوسط',this)">الشرق الأوسط</button>
-</div>
-<div class="filters">
-<button onclick="setVisaFilter('الكل',this)" class="active" data-i="vfAll">كل أنواع الفيزا</button>
-<button onclick="setVisaFilter('بدون فيزا',this)">🟢 بدون فيزا فقط</button>
-<button onclick="setVisaFilter('فيزا عند الوصول',this)">🟠 فيزا عند الوصول</button>
-<button onclick="setVisaFilter('فيزا إلكترونية',this)">🔵 فيزا إلكترونية / eTA</button>
-<button onclick="setVisaFilter('فيزا مسبقة',this)">🔴 فيزا مسبقة</button>
 </div>
 <div class="count" id="countLabel"></div>
-<div class="grid" id="countriesGrid"></div>
+<div class="grid" id="hotelsGrid"></div>
+</section>
+
+<section class="section" id="dest" style="background:#141414">
+<h2 data-i="destTitle">وجهات <em>حسب البلد</em></h2>
+<p class="sub" data-i="destSub">اختر بلد - وبيطلعلك فنادقه ووضع الفيزا لحامل الجواز الإسرائيلي. بس البلاد المسموحة معروضة.</p>
+<input id="destSearch" placeholder="ابحث عن بلد... مثال: فرنسا، اليابان، أمريكا" oninput="renderDest()" style="width:100%;max-width:500px;padding:13px;border:1px solid #333;border-radius:10px;background:#0e0e0e;color:#fff;margin-bottom:20px">
+<div class="dest-grid" id="destGrid"></div>
 </section>
 
 <section class="section" style="background:#141414">
-<h2 data-i="whyTitle">ليش تحجز مع <span>Five Oceans</span>؟</h2>
+<h2 data-i="whyTitle">ليش <em>Five Oceans</em>؟</h2>
 <div class="trust">
-<div><i class="fa-solid fa-passport"></i><h3 data-i="w1">معلومات فيزا واضحة</h3><p data-i="w1d">بنقولك من البداية هل البلد بدها فيزا أو لا.</p></div>
-<div><i class="fa-solid fa-hotel"></i><h3 data-i="w2">فنادق حقيقية</h3><p data-i="w2d">أسماء فنادق موجودة فعلاً، مش وهمية.</p></div>
-<div><i class="fa-solid fa-handshake"></i><h3 data-i="w3">كلام صادق</h3><p data-i="w3d">السعر والتوفر وسياسة الإلغاء - بنشرحها قبل الدفع، مش بعد.</p></div>
-<div><i class="fa-brands fa-【entity-whatsapp¦canonical_name=WhatsApp】"></i><h3 data-i="w4">دعم على واتساب</h3><p data-i="w4d">شخص حقيقي يرد ويساعدك تجهز الفيزا والأوراق.</p></div>
+<div><i class="fa-solid fa-hotel"></i><h3 data-i="w1">فنادق حقيقية بتفاصيلها</h3><p data-i="w1d">صور، نجوم، مميزات ووصف - مش بس اسم.</p></div>
+<div><i class="fa-solid fa-magnifying-glass"></i><h3 data-i="w2">بحث حقيقي</h3><p data-i="w2d">دور بالبلد، بالفندق، أو بعدد النجوم.</p></div>
+<div><i class="fa-solid fa-handshake"></i><h3 data-i="w3">كلام واضح</h3><p data-i="w3d">السعر والتوفر وسياسة الإلغاء - بنشرحها قبل الدفع، مش بعد.</p></div>
+<div><i class="fa-solid fa-plane"></i><h3 data-i="w4">رحلة كاملة</h3><p data-i="w4d">فندق + طيران + تنقلات + جولات، مش بس حجز غرفة.</p></div>
 </div>
 </section>
 
 <section class="section" id="custom">
-<h2 data-i="customTitle">صمم <span>رحلتك</span> <b>+ اطلب مساعدة فيزا</b></h2>
+<h2 data-i="customTitle">صمم <em>رحلتك</em></h2>
 <div class="form-box">
 <label data-i="cName">الاسم</label><input id="fName" placeholder="الاسم الكامل">
 <label data-i="cPhone">رقم الواتساب</label><input id="fPhone" placeholder="05xxxxxxxx">
-<label data-i="cDest">البلد / الوجهة</label><input id="fDest" placeholder="مثال: اليابان، فرنسا، أمريكا...">
-<label data-i="cVisa">هل تحتاج مساعدة بالفيزا؟</label><select id="fVisa"><option>لا، البلد بدون فيزا</option><option>نعم، بدي مساعدة بفيزا إلكترونية / eTA</option><option>نعم، بدي مساعدة بفيزا عند الوصول</option><option>نعم، بدي مساعدة بفيزا مسبقة</option><option>مش متأكد، افحصولي</option></select>
-<label data-i="cHotel">الفندق المفضل (اختياري)</label><input id="fHotel" placeholder="مثال: 【entity-Atlantis The Palm¦canonical_name=Atlantis The Palm】">
+<label data-i="cDest">البلد / الفندق اللي عجبك</label><input id="fDest" placeholder="مثال: 【entity-Atlantis The Palm¦canonical_name=Atlantis The Palm】 - دبي">
 <label data-i="cBudget">الميزانية التقريبية</label><select id="fBudget"><option>أقل من 3000 شيكل</option><option>3000 - 5000 شيكل</option><option>5000 - 8000 شيكل</option><option>فوق 8000 شيكل</option><option>أفضل سعر متوفر</option></select>
-<label data-i="cMsg">ماذا تريد أن تتضمن الرحلة؟</label><textarea id="fMsg" rows="3" placeholder="فندق، طيران، تنقلات، مساعدة فيزا..."></textarea>
-<button class="btn" style="width:100%;font-size:18px" onclick="sendCustom()" data-i="cBtn">اطلب عرضك + مساعدة فيزا 💌</button>
+<label data-i="cMsg">شو بدك تتضمن الرحلة؟</label><textarea id="fMsg" rows="3" placeholder="فندق، طيران، تنقلات، جولات..."></textarea>
+<button class="btn btn-dark" style="width:100%;font-size:17px" onclick="sendCustom()" data-i="cBtn">اطلب عرضك الخاص</button>
 </div>
 </section>
 
-<section class="section" id="comments" style="background:#141414">
-<h2 data-i="comTitle">اكتب <span>تعليقك</span> <b>عن الموقع</b></h2>
+<section class="section" id="reviews" style="background:#141414">
+<h2 data-i="revTitle">آراء <em>المسافرين</em></h2>
+<p class="sub" data-i="revSub">تجارب حقيقية من رحلات - فنادق، جولات، وتنظيم.</p>
 <div class="comment-box">
 <label data-i="comName">الاسم</label><input id="comName" placeholder="الاسم">
-<label data-i="comDest">البلد الذي جربته / تهتم به</label><input id="comDestIn" placeholder="مثال: دبي، اليابان...">
+<label data-i="comDest">وين سافرت؟</label><input id="comDestIn" placeholder="مثال: دبي، باريس، اليابان...">
 <label data-i="comRate">التقييم</label><select id="comRate"><option value="★★★★★">★★★★★ - ممتاز</option><option value="★★★★☆">★★★★☆ - جيد جداً</option><option value="★★★☆☆">★★★☆☆ - جيد</option></select>
-<label data-i="comText">التعليق</label><textarea id="comText" rows="3" placeholder="اكتب رأيك هنا..."></textarea>
-<button class="btn btn-teal" style="width:100%;font-size:17px" onclick="addComment()" data-i="comBtn">انشر تعليقك ✍️</button>
+<label data-i="comText">احكي عن رحلتك</label><textarea id="comText" rows="3" placeholder="كيف كانت الرحلة؟ الفندق؟ التنظيم؟"></textarea>
+<button class="btn" style="width:100%" onclick="addComment()" data-i="comBtn">انشر رأيك ✍️</button>
 </div>
-<div id="commentsList" style="max-width:780px;margin:auto">
-<div class="comment-card"><b>أحمد • دبي</b> <span style="color:#ff4d9d">★★★★★</span><p style="margin-top:8px">أخيراً موقع بيحكي الصدق عن الفيزا والسعر، بدون وعود كذب.</p><div style="color:#888;font-size:12px">قبل يومين • تم التحقق ✔</div></div>
-<div class="comment-card"><b>سارة • اليابان</b> <span style="color:#ff4d9d">★★★★★</span><p style="margin-top:8px">ساعدوني بالـ eTA لليابان وكان كل شيء واضح من البداية.</p><div style="color:#888;font-size:12px">قبل 3 أيام • تم التحقق ✔</div></div>
+<div id="commentsList" style="max-width:760px;margin:auto">
+<div class="comment-card"><b>أحمد • دبي - 【entity-Atlantis The Palm¦canonical_name=Atlantis The Palm】</b> <span style="color:#d4af6a">★★★★★</span><p style="margin-top:8px;color:#ccc">الفندق كان بالزبط زي الصور بالموقع، والتنظيم من المطار للفندق كان مريح جداً. أحلى رحلة عملناها.</p><div style="color:#888;font-size:12px">قبل يومين • رحلة عائلية</div></div>
+<div class="comment-card"><b>سارة • باريس - The Ritz Paris</b> <span style="color:#d4af6a">★★★★★</span><p style="margin-top:8px;color:#ccc">حبيت إني قدرت أشوف تفاصيل الفندق قبل ما أحجز، والموقع كان واضح - ساعدوني أختار غرفة بتطل على برج إيفل.</p><div style="color:#888;font-size:12px">قبل أسبوع • شهر عسل</div></div>
+<div class="comment-card"><b>يوسف • اليابان - The Ritz-Carlton Tokyo</b> <span style="color:#d4af6a">★★★★☆</span><p style="margin-top:8px;color:#ccc">طوكيو تجربة بتجنن، والجولات اللي نظموها كانت مرتبة. بنصح أي حدا بده اليابان يحجز معهم.</p><div style="color:#888;font-size:12px">قبل أسبوعين • رحلة أصدقاء</div></div>
+</div>
+</section>
+
+<section class="section" id="visa">
+<h2 data-i="visaTitle">فيزا <em>- خدمة إضافية</em> 🛂</h2>
+<p class="sub" data-i="visaSub">احنا مكتب سفر وسياحة أولاً. الفيزا خدمة إضافية بنساعدك فيها - اكتب اسم البلد لتعرف هل بدك فيزا أو لا. قوانين الفيزا بتتغير، أكد معنا على واتساب قبل الحجز.</p>
+<div class="visa-compact">
+<label data-i="visaLabel">اكتب اسم البلد:</label>
+<input id="visaSearch" placeholder="مثال: أمريكا، اليابان، تايلاند، الهند..." oninput="checkVisa()">
+<select id="visaSelect" onchange="checkVisaSelect()"><option value="">-- أو اختر من القائمة --</option></select>
+<div id="visaResult" class="visa-result"></div>
+<p style="font-size:12px;color:#aaa;margin-top:12px" data-i="visaNote">معلومات للاسترشاد فقط. القرار النهائي للسفارة / سلطات الحدود.</p>
 </div>
 </section>
 
 <section class="section" id="insta" style="background:#000">
-<h2 data-i="instaTitle">من <span>انستا</span> - رحلات حقيقية</h2>
-<div style="text-align:center;margin-bottom:25px"><a class="btn" href="https://www.instagram.com/five.oceans5" target="_blank"><i class="fa-brands fa-instagram"></i> @five.oceans5 - <span data-i="follow">تابعنا</span></a></div>
+<h2 data-i="instaTitle">من <em>انستا</em> - رحلات حقيقية</h2>
+<div style="text-align:center;margin-bottom:22px"><a class="btn btn-outline" href="https://www.instagram.com/five.oceans5" target="_blank"><i class="fa-brands fa-instagram"></i> @five.oceans5 - <span data-i="follow">تابعنا</span></a></div>
 <div class="insta-grid-embed">
-<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Dgr4RyzthYj/" data-instgrm-version="14" style="background:#000;border:2px solid #ad2164;border-radius:20px;padding:0;margin:0"></blockquote>
-<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DgsPwr8Nz0c/" data-instgrm-version="14" style="background:#000;border:2px solid #ad2164;border-radius:20px;padding:0;margin:0"></blockquote>
-<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgmznRztlZ_/" data-instgrm-version="14" style="background:#000;border:2px solid #ad2164;border-radius:20px;padding:0;margin:0"></blockquote>
-<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgnFVPytvAV/" data-instgrm-version="14" style="background:#000;border:2px solid #ad2164;border-radius:20px;padding:0;margin:0"></blockquote>
-<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgpYa6itXtU/" data-instgrm-version="14" style="background:#000;border:2px solid #ad2164;border-radius:20px;padding:0;margin:0"></blockquote>
-<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgFwovWuijl/" data-instgrm-version="14" style="background:#000;border:2px solid #ad2164;border-radius:20px;padding:0;margin:0"></blockquote>
+<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Dgr4RyzthYj/" data-instgrm-version="14" style="background:#000;border:1px solid #333;border-radius:16px;padding:0;margin:0"></blockquote>
+<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DgsPwr8Nz0c/" data-instgrm-version="14" style="background:#000;border:1px solid #333;border-radius:16px;padding:0;margin:0"></blockquote>
+<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgmznRztlZ_/" data-instgrm-version="14" style="background:#000;border:1px solid #333;border-radius:16px;padding:0;margin:0"></blockquote>
+<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgnFVPytvAV/" data-instgrm-version="14" style="background:#000;border:1px solid #333;border-radius:16px;padding:0;margin:0"></blockquote>
+<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgpYa6itXtU/" data-instgrm-version="14" style="background:#000;border:1px solid #333;border-radius:16px;padding:0;margin:0"></blockquote>
+<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgFwovWuijl/" data-instgrm-version="14" style="background:#000;border:1px solid #333;border-radius:16px;padding:0;margin:0"></blockquote>
 </div>
 <script async src="//www.instagram.com/embed.js"></script>
 </section>
 
 <footer>
 <div class="foot">
-<div><div class="logo"><img src="logo.jpg" alt="Five Oceans" style="width:48px;height:48px"><div class="logo-text"><span style="font-size:20px">Five Oceans</span></div></div><p style="color:#ffc2dd;margin-top:10px" data-i="foot1">منصة حجز رحلات - معلومات فيزا واضحة، وسعر حقيقي حسب التوفر.</p></div>
-<div><h3 style="color:#ffc2dd" data-i="foot2">تواصل معنا</h3><a href="https://wa.me/972522404775"><i class="fa-brands fa-【entity-whatsapp¦canonical_name=WhatsApp】"></i> واتساب: +972 52-240-4775</a><a href="https://www.instagram.com/five.oceans5"><i class="fa-brands fa-instagram"></i> انستا: @five.oceans5</a></div>
-<div><h3 style="color:#ffc2dd" data-i="foot3">ساعات العمل</h3><p style="color:#ffc2dd">السبت - الخميس: 9 - 9<br>واتساب: متاح للاستفسار</p></div>
+<div><div class="logo"><img src="logo.jpg" alt="Five Oceans" style="width:44px;height:44px"><div class="logo-text"><span style="font-size:20px">Five Oceans</span></div></div><p style="color:#ccc;margin-top:10px;font-size:14px" data-i="foot1">مكتب سفر وسياحة - فنادق، رحلات، وتجارب حول العالم.</p></div>
+<div><h3 style="color:var(--taupe)" data-i="foot2">تواصل معنا</h3><a href="https://wa.me/972522404775"><i class="fa-brands fa- whatsapp"></i> واتساب: +972 52-240-4775</a><a href="https://www.instagram.com/five.oceans5"><i class="fa-brands fa-instagram"></i> انستا: @five.oceans5</a></div>
+<div><h3 style="color:var(--taupe)" data-i="foot3">ساعات العمل</h3><p style="color:#ccc;font-size:14px">السبت - الخميس: 9 - 9<br>واتساب: متاح للاستفسار</p></div>
 </div>
-<p style="text-align:center;color:#ffc2dd;margin-top:20px">© 2026 Five Oceans - معلومات الفيزا للاسترشاد، أكد دائماً قبل الحجز</p>
+<p style="text-align:center;color:#888;margin-top:22px;font-size:13px">© 2026 Five Oceans</p>
 </footer>
 
-<a class="whats" href="https://wa.me/972522404775"><i class="fa-brands fa-【entity-whatsapp¦canonical_name=WhatsApp】"></i></a>
-<a class="insta-float" href="https://www.instagram.com/five.oceans5" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+<a class="whats" href="https://wa.me/972522404775"><i class="fa-brands fa- whatsapp"></i></a>
+
+<div class="modal" id="hotelModal" onclick="if(event.target===this)closeModal()"><div class="modal-box"><button class="close" onclick="closeModal()">×</button><img id="mImg" src=""><div class="modal-body"><div style="display:flex;justify-content:space-between;align-items:start;gap:12px"><h2 id="mName"></h2><span id="mStars" style="color:#d4af6a"></span></div><p id="mLoc" style="color:#aaa;margin:6px 0"></p><p id="mDesc" style="color:#ddd;line-height:1.7;margin:10px 0"></p><h4 style="margin-top:14px" data-i="mAmen">مميزات الفندق</h4><div class="amen" id="mAmen"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn btn-dark" onclick="bookHotel()" data-i="mBook">تحقق من التوفر - واتساب</button><button class="btn btn-outline" onclick="closeModal()" data-i="mClose">إغلاق</button></div><p style="font-size:12px;color:#888;margin-top:12px" data-i="mNote">السعر والتوفر حسب تاريخك. سياسة الإلغاء حسب الفندق - بنشرحها قبل التأكيد.</p></div></div></div>
 
 <script>
-const VISA_DATA={
-'فرنسا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن - 90 يوم خلال 180 يوم'},
-'ألمانيا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},
-'إيطاليا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},
-'إسبانيا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},
-'هولندا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},
-'بلجيكا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},
-'النمسا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},
-'سويسرا':{type:'بدون فيزا',days:'90 يوم',note:'شنغن'},
-'اليونان':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},
-'البرتغال':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},
-'التشيك':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},
-'بولندا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},
-'المجر':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},
-'كرواتيا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},
-'الدنمارك':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},
-'السويد':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},
-'النرويج':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},
-'فنلندا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},
-'أيسلندا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},
-'بريطانيا':{type:'فيزا إلكترونية',days:'حسب ETA',note:'لازم ETA - تصريح إلكتروني قبل السفر، بنساعدك تعبيه'},
-'أيرلندا':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},
-'قبرص':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},
-'مالطا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},
-'رومانيا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},
-'بلغاريا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},
-'جورجيا':{type:'بدون فيزا',days:'360 يوم - سنة كاملة',note:'من أسهل البلاد للجواز الإسرائيلي'},
-'أرمينيا':{type:'فيزا عند الوصول',days:'120 يوم',note:'فيزا عند الوصول أو eVisa'},
-'أذربيجان':{type:'فيزا عند الوصول',days:'30 يوم',note:'فيزا عند الوصول أو eVisa'},
-'تركيا':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا - افحص التحديثات قبل السفر'},
-'الإمارات':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},
-'الأردن':{type:'فيزا عند الوصول',days:'30 يوم',note:'فيزا عند الوصول'},
-'مصر':{type:'بدون فيزا',days:'حسب المعبر',note:'سيناء بدون فيزا، باقي مصر اسألنا - القوانين بتتغير'},
-'المغرب':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},
-'تونس':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},
-'اليابان':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},
-'كوريا الجنوبية':{type:'فيزا إلكترونية',days:'حسب K-ETA',note:'K-ETA إلكتروني قبل السفر'},
-'تايلاند':{type:'فيزا عند الوصول',days:'60 يوم',note:'فيزا عند الوصول - افحص المدة قبل السفر لأنها بتتغير'},
-'سنغافورة':{type:'بدون فيزا',days:'30 يوم',note:'بدون فيزا'},
-'إندونيسيا':{type:'فيزا مسبقة',days:'حسب الفيزا',note:'لازم فيزا مسبقة - تواصل معنا'},
-'فيتنام':{type:'فيزا مسبقة',days:'حسب الفيزا',note:'eVisa مسبقة قبل السفر'},
-'الفلبين':{type:'بدون فيزا',days:'59 يوم',note:'بدون فيزا'},
-'الهند':{type:'فيزا إلكترونية',days:'حسب eVisa',note:'eVisa قبل السفر - بنساعدك'},
-'الصين':{type:'فيزا مسبقة',days:'حسب الفيزا',note:'لازم فيزا من السفارة قبل السفر'},
-'روسيا':{type:'فيزا مسبقة',days:'حسب الفيزا',note:'لازم فيزا مسبقة + دعوة'},
-'أمريكا':{type:'فيزا إلكترونية',days:'حسب ESTA',note:'ESTA - تصريح إلكتروني قبل السفر لحاملي الجواز المؤهلين، أو فيزا B1/B2 من السفارة'},
-'كندا':{type:'فيزا إلكترونية',days:'حسب eTA',note:'eTA إلكتروني قبل السفر'},
-'المكسيك':{type:'بدون فيزا',days:'180 يوم',note:'بدون فيزا'},
-'البرازيل':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},
-'الأرجنتين':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},
-'تشيلي':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},
-'بيرو':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},
-'كولومبيا':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},
-'أستراليا':{type:'فيزا إلكترونية',days:'حسب eVisitor',note:'لازم eVisitor / ETA قبل السفر'},
-'نيوزيلندا':{type:'فيزا إلكترونية',days:'حسب NZeTA',note:'NZeTA قبل السفر'},
-'جنوب أفريقيا':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},
-'كينيا':{type:'فيزا إلكترونية',days:'حسب eTA',note:'eTA كينيا أونلاين قبل السفر'},
-'نيجيريا':{type:'فيزا مسبقة',days:'حسب الفيزا',note:'لازم فيزا مسبقة'},
-'إثيوبيا':{type:'فيزا عند الوصول',days:'حسب',note:'فيزا عند الوصول أو eVisa'},
-'نيبال':{type:'فيزا عند الوصول',days:'حسب',note:'فيزا عند الوصول'},
-'سريلانكا':{type:'فيزا عند الوصول',days:'حسب',note:'ETA / فيزا عند الوصول'},
-'أوكرانيا':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا - افحص الوضع الأمني'},
-'بيلاروسيا':{type:'بدون فيزا',days:'30 يوم',note:'بدون فيزا 30 يوم'},
-'صربيا':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},
-'البوسنة':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},
-'الجبل الأسود':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},
-'ألبانيا':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},
-'موناكو':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},
-'أندورا':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},
-'سان مارينو':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},
-'ليختنشتاين':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},
-'إستونيا':{type:'بدون فيزا',days:'90 يوم',note:'شنغن'},
-'لاتفيا':{type:'بدون فيزا',days:'90 يوم',note:'شنغن'},
-'ليتوانيا':{type:'بدون فيزا',days:'90 يوم',note:'شنغن'},
-'سلوفينيا':{type:'بدون فيزا',days:'90 يوم',note:'شنغن'},
-'سلوفاكيا':{type:'بدون فيزا',days:'90 يوم',note:'شنغن'},
-'غانا':{type:'فيزا عند الوصول',days:'حسب',note:'فيزا عند الوصول'},
-'تنزانيا':{type:'فيزا عند الوصول',days:'حسب',note:'فيزا عند الوصول'},
-'زامبيا':{type:'فيزا عند الوصول',days:'حسب',note:'فيزا عند الوصول'},
-'زيمبابوي':{type:'فيزا عند الوصول',days:'حسب',note:'فيزا عند الوصول'},
-'رواندا':{type:'فيزا عند الوصول',days:'حسب',note:'فيزا عند الوصول'},
-'مدغشقر':{type:'فيزا عند الوصول',days:'حسب',note:'فيزا عند الوصول'},
-'السنغال':{type:'فيزا عند الوصول',days:'حسب',note:'فيزا عند الوصول'},
-'كمبوديا':{type:'فيزا عند الوصول',days:'30 يوم',note:'فيزا عند الوصول أو eVisa'},
-'لاوس':{type:'فيزا عند الوصول',days:'30 يوم',note:'فيزا عند الوصول'},
-'بوتان':{type:'فيزا مسبقة',days:'حسب',note:'لازم تصريح مسبق'},
-'كازاخستان':{type:'بدون فيزا',days:'30 يوم',note:'بدون فيزا'},
-'أوزبكستان':{type:'بدون فيزا',days:'30 يوم',note:'بدون فيزا'},
-'منغوليا':{type:'بدون فيزا',days:'30 يوم',note:'بدون فيزا'},
-'كوستاريكا':{type:'بدون فيزا',days:'180 يوم',note:'بدون فيزا'},
-'بنما':{type:'بدون فيزا',days:'180 يوم',note:'بدون فيزا'},
-'غواتيمالا':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},
-'هندوراس':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},
-'السلفادور':{type:'بدون فيزا',days:'180 يوم',note:'بدون فيزا'},
-'الإكوادور':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},
-'بوليفيا':{type:'فيزا عند الوصول',days:'حسب',note:'فيزا عند الوصول'},
-'باراغواي':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},
-'أوروغواي':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},
-'جامايكا':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},
-'الدومينيكان':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},
-'الباهاما':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},
-'باربادوس':{type:'بدون فيزا',days:'180 يوم',note:'بدون فيزا'},
-'فيجي':{type:'بدون فيزا',days:'120 يوم',note:'بدون فيزا'},
-'بوتسوانا':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},
-'إسواتيني':{type:'بدون فيزا',days:'30 يوم',note:'بدون فيزا'},
-'سيشيل':{type:'فيزا إلكترونية',days:'حسب',note:'تصريح سفر إلكتروني'},
-'موريشيوس':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},
-'ناميبيا':{type:'فيزا عند الوصول',days:'حسب',note:'فيزا عند الوصول'},
-'أنغولا':{type:'بدون فيزا',days:'30 يوم',note:'بدون فيزا'},
-'جمهورية أفريقيا الوسطى':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا - افحص الوضع الأمني'},
-};
-const COUNTRIES=[
-{name:'الإمارات - دبي',flag:'🇦🇪',region:'الشرق الأوسط',capital:'أبوظبي',season:'نوفمبر - مارس',hotel:'Atlantis The Palm',visa:'بدون فيزا'},
-{name:'تركيا',flag:'🇹🇷',region:'الشرق الأوسط',capital:'أنقرة - اسطنبول',season:'أبريل - يونيو',hotel:' Four Seasons Sultanahmet',visa:'بدون فيزا'},
-{name:'الأردن',flag:'🇯🇴',region:'الشرق الأوسط',capital:'عمّان',season:'مارس - مايو',hotel:' Four Seasons Hotel Amman',visa:'فيزا عند الوصول'},
-{name:'مصر',flag:'🇪🇬',region:'الشرق الأوسط',capital:'القاهرة',season:'أكتوبر - أبريل',hotel:' Four Seasons Resort Sharm El Sheikh',visa:'بدون فيزا'},
-{name:'فرنسا - باريس',flag:'🇫🇷',region:'أوروبا',capital:'باريس',season:'أبريل - يونيو',hotel:'The Ritz Paris',visa:'بدون فيزا'},
-{name:'إيطاليا - روما',flag:'🇮🇹',region:'أوروبا',capital:'روما',season:'أبريل - يونيو',hotel:'Hotel de Russie',visa:'بدون فيزا'},
-{name:'إسبانيا',flag:'🇪🇸',region:'أوروبا',capital:'مدريد',season:'أبريل - يونيو',hotel:' Four Seasons Hotel Madrid',visa:'بدون فيزا'},
-{name:'البرتغال',flag:'🇵🇹',region:'أوروبا',capital:'لشبونة',season:'أبريل - أكتوبر',hotel:' Four Seasons Hotel Ritz Lisbon',visa:'بدون فيزا'},
-{name:'ألمانيا',flag:'🇩🇪',region:'أوروبا',capital:'برلين',season:'مايو - سبتمبر',hotel:'Hotel Adlon Kempinski Berlin',visa:'بدون فيزا'},
-{name:'النمسا',flag:'🇦🇹',region:'أوروبا',capital:'فيينا',season:'أبريل - أكتوبر',hotel:'Hotel Sacher Wien',visa:'بدون فيزا'},
-{name:'سويسرا',flag:'🇨🇭',region:'أوروبا',capital:'برن',season:'يونيو - سبتمبر',hotel:'Badrutt\'s Palace St. Moritz',visa:'بدون فيزا'},
-{name:'هولندا',flag:'🇳🇱',region:'أوروبا',capital:'أمستردام',season:'أبريل - مايو',hotel:'Waldorf Astoria Amsterdam',visa:'بدون فيزا'},
-{name:'بلجيكا',flag:'🇧🇪',region:'أوروبا',capital:'بروكسل',season:'أبريل - أكتوبر',hotel:'Hotel Amigo Brussels',visa:'بدون فيزا'},
-{name:'بريطانيا - لندن',flag:'🇬🇧',region:'أوروبا',capital:'لندن',season:'مايو - سبتمبر',hotel:'The Savoy London',visa:'فيزا إلكترونية'},
-{name:'أيرلندا',flag:'🇮🇪',region:'أوروبا',capital:'دبلن',season:'مايو - سبتمبر',hotel:'The Shelbourne Dublin',visa:'بدون فيزا'},
-{name:'الدنمارك',flag:'🇩🇰',region:'أوروبا',capital:'كوبنهاغن',season:'مايو - سبتمبر',hotel:'Hotel d\'Angleterre',visa:'بدون فيزا'},
-{name:'السويد',flag:'🇸🇪',region:'أوروبا',capital:'ستوكهولم',season:'مايو - سبتمبر',hotel:'Grand Hôtel Stockholm',visa:'بدون فيزا'},
-{name:'النرويج',flag:'🇳🇴',region:'أوروبا',capital:'أوسلو',season:'يونيو - أغسطس',hotel:'Hotel Bristol Oslo',visa:'بدون فيزا'},
-{name:'فنلندا',flag:'🇫🇮',region:'أوروبا',capital:'هلسنكي',season:'يونيو - أغسطس',hotel:'Hotel Kämp Helsinki',visa:'بدون فيزا'},
-{name:'أيسلندا',flag:'🇮🇸',region:'أوروبا',capital:'ريكيافيك',season:'يونيو - أغسطس',hotel:'The Retreat at Blue Lagoon',visa:'بدون فيزا'},
-{name:'بولندا',flag:'🇵🇱',region:'أوروبا',capital:'وارسو',season:'مايو - سبتمبر',hotel:'Raffles Europejski Warsaw',visa:'بدون فيزا'},
-{name:'التشيك - براغ',flag:'🇨🇿',region:'أوروبا',capital:'براغ',season:'أبريل - أكتوبر',hotel:' Four Seasons Hotel Prague',visa:'بدون فيزا'},
-{name:'المجر - بودابست',flag:'🇭🇺',region:'أوروبا',capital:'بودابست',season:'أبريل - أكتوبر',hotel:' Four Seasons Hotel Gresham Palace',visa:'بدون فيزا'},
-{name:'رومانيا',flag:'🇷🇴',region:'أوروبا',capital:'بوخارست',season:'مايو - سبتمبر',hotel:'Athénée Palace Bucharest',visa:'بدون فيزا'},
-{name:'بلغاريا',flag:'🇧🇬',region:'أوروبا',capital:'صوفيا',season:'مايو - سبتمبر',hotel:'Sense Hotel Sofia',visa:'بدون فيزا'},
-{name:'كرواتيا',flag:'🇭🇷',region:'أوروبا',capital:'زغرب',season:'مايو - سبتمبر',hotel:'Hotel Dubrovnik Palace',visa:'بدون فيزا'},
-{name:'اليونان - أثينا',flag:'🇬🇷',region:'أوروبا',capital:'أثينا',season:'أبريل - أكتوبر',hotel:'Hotel Grande Bretagne Athens',visa:'بدون فيزا'},
-{name:'قبرص',flag:'🇨🇾',region:'أوروبا',capital:'نيقوسيا',season:'أبريل - أكتوبر',hotel:' Four Seasons Hotel Limassol',visa:'بدون فيزا'},
-{name:'مالطا',flag:'🇲🇹',region:'أوروبا',capital:'فاليتا',season:'أبريل - أكتوبر',hotel:'The Phoenicia Malta',visa:'بدون فيزا'},
-{name:'جورجيا',flag:'🇬🇪',region:'أوروبا',capital:'تبليسي',season:'أبريل - أكتوبر',hotel:'Stamba Hotel Tbilisi',visa:'بدون فيزا'},
-{name:'أرمينيا',flag:'🇦🇲',region:'أوروبا',capital:'يريفان',season:'مايو - أكتوبر',hotel:'The Alexander Yerevan',visa:'فيزا عند الوصول'},
-{name:'أذربيجان',flag:'🇦🇿',region:'أوروبا',capital:'باكو',season:'أبريل - أكتوبر',hotel:' Four Seasons Hotel Baku',visa:'فيزا عند الوصول'},
-{name:'صربيا',flag:'🇷🇸',region:'أوروبا',capital:'بلغراد',season:'مايو - سبتمبر',hotel:'Hotel Moskva Belgrade',visa:'بدون فيزا'},
-{name:'البوسنة',flag:'🇧🇦',region:'أوروبا',capital:'سراييفو',season:'مايو - سبتمبر',hotel:'Hotel Europe Sarajevo',visa:'بدون فيزا'},
-{name:'الجبل الأسود',flag:'🇲🇪',region:'أوروبا',capital:'بودغوريتشا',season:'مايو - سبتمبر',hotel:'Aman Sveti Stefan',visa:'بدون فيزا'},
-{name:'ألبانيا',flag:'🇦🇱',region:'أوروبا',capital:'تيرانا',season:'مايو - سبتمبر',hotel:'Plaza Tirana',visa:'بدون فيزا'},
-{name:'موناكو',flag:'🇲🇨',region:'أوروبا',capital:'موناكو',season:'أبريل - أكتوبر',hotel:'Hôtel de Paris Monte-Carlo',visa:'بدون فيزا'},
-{name:'أندورا',flag:'🇦🇩',region:'أوروبا',capital:'أندورا لا فيلا',season:'يونيو - سبتمبر',hotel:'Sport Hotel Hermitage',visa:'بدون فيزا'},
-{name:'اليابان - طوكيو',flag:'🇯🇵',region:'آسيا',capital:'طوكيو',season:'مارس - مايو',hotel:'The Ritz-Carlton Tokyo',visa:'بدون فيزا'},
-{name:'كوريا الجنوبية',flag:'🇰🇷',region:'آسيا',capital:'سيول',season:'أبريل - يونيو',hotel:' Four Seasons Hotel Seoul',visa:'فيزا إلكترونية'},
-{name:'الصين',flag:'🇨🇳',region:'آسيا',capital:'بكين',season:'أبريل - أكتوبر',hotel:'The Peninsula Beijing',visa:'فيزا مسبقة'},
-{name:'تايوان',flag:'🇹🇼',region:'آسيا',capital:'تايبيه',season:'مارس - مايو',hotel:'Mandarin Oriental Taipei',visa:'بدون فيزا'},
-{name:'هونغ كونغ',flag:'🇭🇰',region:'آسيا',capital:'هونغ كونغ',season:'أكتوبر - ديسمبر',hotel:'The Peninsula Hong Kong',visa:'بدون فيزا'},
-{name:'سنغافورة',flag:'🇸🇬',region:'آسيا',capital:'سنغافورة',season:'طول السنة',hotel:'Marina Bay Sands',visa:'بدون فيزا'},
-{name:'تايلاند',flag:'🇹🇭',region:'آسيا',capital:'بانكوك',season:'نوفمبر - فبراير',hotel:'Mandarin Oriental Bangkok',visa:'فيزا عند الوصول'},
-{name:'فيتنام',flag:'🇻🇳',region:'آسيا',capital:'هانوي',season:'مارس - مايو',hotel:'Sofitel Legend Metropole Hanoi',visa:'فيزا مسبقة'},
-{name:'كمبوديا',flag:'🇰🇭',region:'آسيا',capital:'بنوم بنه',season:'نوفمبر - فبراير',hotel:'Amansara Siem Reap',visa:'فيزا عند الوصول'},
-{name:'لاوس',flag:'🇱🇦',region:'آسيا',capital:'فيينتيان',season:'نوفمبر - فبراير',hotel:'Amantaka Luang Prabang',visa:'فيزا عند الوصول'},
-{name:'الفلبين',flag:'🇵🇭',region:'آسيا',capital:'مانيلا',season:'ديسمبر - مايو',hotel:'Amanpulo Palawan',visa:'بدون فيزا'},
-{name:'الهند',flag:'🇮🇳',region:'آسيا',capital:'نيودلهي',season:'أكتوبر - مارس',hotel:'The Taj Mahal Palace Mumbai',visa:'فيزا إلكترونية'},
-{name:'سريلانكا',flag:'🇱🇰',region:'آسيا',capital:'كولومبو',season:'ديسمبر - أبريل',hotel:'Amanwella Tangalle',visa:'فيزا عند الوصول'},
-{name:'نيبال',flag:'🇳🇵',region:'آسيا',capital:'كاتماندو',season:'أكتوبر - نوفمبر',hotel:'Dwarika\'s Hotel Kathmandu',visa:'فيزا عند الوصول'},
-{name:'كازاخستان',flag:'🇰🇿',region:'آسيا',capital:'أستانا',season:'مايو - سبتمبر',hotel:'The Ritz-Carlton Almaty',visa:'بدون فيزا'},
-{name:'أوزبكستان',flag:'🇺🇿',region:'آسيا',capital:'طشقند',season:'أبريل - يونيو',hotel:'Hyatt Regency Tashkent',visa:'بدون فيزا'},
-{name:'منغوليا',flag:'🇲🇳',region:'آسيا',capital:'أولان باتور',season:'يونيو - أغسطس',hotel:'The Blue Sky Hotel',visa:'بدون فيزا'},
-{name:'المغرب',flag:'🇲🇦',region:'أفريقيا',capital:'الرباط',season:'مارس - مايو',hotel:'La Mamounia Marrakech',visa:'بدون فيزا'},
-{name:'تونس',flag:'🇹🇳',region:'أفريقيا',capital:'تونس',season:'أبريل - أكتوبر',hotel:'The Residence Tunis',visa:'بدون فيزا'},
-{name:'جنوب أفريقيا',flag:'🇿🇦',region:'أفريقيا',capital:'بريتوريا',season:'مايو - سبتمبر',hotel:'One&Only Cape Town',visa:'بدون فيزا'},
-{name:'كينيا',flag:'🇰🇪',region:'أفريقيا',capital:'نيروبي',season:'يونيو - أكتوبر',hotel:'Four Seasons Safari Lodge',visa:'فيزا إلكترونية'},
-{name:'تنزانيا - زنجبار',flag:'🇹🇿',region:'أفريقيا',capital:'دودوما',season:'يونيو - أكتوبر',hotel:'Four Seasons Resort Zanzibar',visa:'فيزا عند الوصول'},
-{name:'إثيوبيا',flag:'🇪🇹',region:'أفريقيا',capital:'أديس أبابا',season:'أكتوبر - مارس',hotel:'Sheraton Addis',visa:'فيزا عند الوصول'},
-{name:'رواندا',flag:'🇷🇼',region:'أفريقيا',capital:'كيغالي',season:'يونيو - سبتمبر',hotel:'One&Only Gorilla\'s Nest',visa:'فيزا عند الوصول'},
-{name:'غانا',flag:'🇬🇭',region:'أفريقيا',capital:'أكرا',season:'نوفمبر - فبراير',hotel:'Kempinski Hotel Accra',visa:'فيزا عند الوصول'},
-{name:'نيجيريا',flag:'🇳🇬',region:'أفريقيا',capital:'أبوجا',season:'نوفمبر - فبراير',hotel:'Transcorp Hilton Abuja',visa:'فيزا مسبقة'},
-{name:'موريشيوس',flag:'🇲🇺',region:'أفريقيا',capital:'بورت لويس',season:'مايو - أكتوبر',hotel:'Four Seasons Resort Mauritius',visa:'بدون فيزا'},
-{name:'سيشيل',flag:'🇸🇨',region:'أفريقيا',capital:'فيكتوريا',season:'أبريل - مايو',hotel:'Four Seasons Resort Seychelles',visa:'فيزا إلكترونية'},
-{name:'بوتسوانا',flag:'🇧🇼',region:'أفريقيا',capital:'غابورون',season:'مايو - أكتوبر',hotel:'Belmond Eagle Island Lodge',visa:'بدون فيزا'},
-{name:'ناميبيا',flag:'🇳🇦',region:'أفريقيا',capital:'ويندهوك',season:'مايو - أكتوبر',hotel:'Sossusvlei Desert Lodge',visa:'فيزا عند الوصول'},
-{name:'زامبيا',flag:'🇿🇲',region:'أفريقيا',capital:'لوساكا',season:'مايو - أكتوبر',hotel:'The Royal Livingstone',visa:'فيزا عند الوصول'},
-{name:'زيمبابوي',flag:'🇿🇼',region:'أفريقيا',capital:'هراري',season:'مايو - أكتوبر',hotel:'Victoria Falls Hotel',visa:'فيزا عند الوصول'},
-{name:'مدغشقر',flag:'🇲🇬',region:'أفريقيا',capital:'أنتاناناريفو',season:'أبريل - أكتوبر',hotel:'Constance Tsarabanjina',visa:'فيزا عند الوصول'},
-{name:'السنغال',flag:'🇸🇳',region:'أفريقيا',capital:'داكار',season:'نوفمبر - مايو',hotel:'Terrou-Bi Dakar',visa:'فيزا عند الوصول'},
-{name:'أنغولا',flag:'🇦🇴',region:'أفريقيا',capital:'لواندا',season:'نوفمبر - فبراير',hotel:'Epic Sana Luanda',visa:'بدون فيزا'},
-{name:'أمريكا - نيويورك',flag:'🇺🇸',region:'أمريكا الشمالية',capital:'واشنطن',season:'أبريل - يونيو',hotel:'The Plaza New York',visa:'فيزا إلكترونية'},
-{name:'كندا',flag:'🇨🇦',region:'أمريكا الشمالية',capital:'أوتاوا',season:'يونيو - سبتمبر',hotel:'Fairmont Banff Springs',visa:'فيزا إلكترونية'},
-{name:'المكسيك',flag:'🇲🇽',region:'أمريكا الشمالية',capital:'مكسيكو سيتي',season:'نوفمبر - أبريل',hotel:' Four Seasons Hotel Mexico City',visa:'بدون فيزا'},
-{name:'كوستاريكا',flag:'🇨🇷',region:'أمريكا الشمالية',capital:'سان خوسيه',season:'ديسمبر - أبريل',hotel:' Four Seasons Resort Costa Rica',visa:'بدون فيزا'},
-{name:'بنما',flag:'🇵🇦',region:'أمريكا الشمالية',capital:'بنما سيتي',season:'ديسمبر - أبريل',hotel:'The American Trade Hotel',visa:'بدون فيزا'},
-{name:'غواتيمالا',flag:'🇬🇹',region:'أمريكا الشمالية',capital:'غواتيمالا سيتي',season:'نوفمبر - أبريل',hotel:'La Lancha Lake Petén',visa:'بدون فيزا'},
-{name:'جامايكا',flag:'🇯🇲',region:'أمريكا الشمالية',capital:'كينغستون',season:'ديسمبر - أبريل',hotel:'Sandals Royal Caribbean',visa:'بدون فيزا'},
-{name:'الدومينيكان',flag:'🇩🇴',region:'أمريكا الشمالية',capital:'سانتو دومينغو',season:'ديسمبر - أبريل',hotel:'Eden Roc Cap Cana',visa:'بدون فيزا'},
-{name:'الباهاما',flag:'🇧🇸',region:'أمريكا الشمالية',capital:'ناساو',season:'ديسمبر - أبريل',hotel:'Atlantis Paradise Island',visa:'بدون فيزا'},
-{name:'باربادوس',flag:'🇧🇧',region:'أمريكا الشمالية',capital:'بريدجتاون',season:'ديسمبر - أبريل',hotel:'Sandy Lane Barbados',visa:'بدون فيزا'},
-{name:'البرازيل - ريو',flag:'🇧🇷',region:'أمريكا الجنوبية',capital:'برازيليا',season:'ديسمبر - مارس',hotel:'Copacabana Palace Rio',visa:'بدون فيزا'},
-{name:'الأرجنتين',flag:'🇦🇷',region:'أمريكا الجنوبية',capital:'بوينس آيرس',season:'أكتوبر - أبريل',hotel:' Four Seasons Hotel Buenos Aires',visa:'بدون فيزا'},
-{name:'تشيلي',flag:'🇨🇱',region:'أمريكا الجنوبية',capital:'سانتياغو',season:'أكتوبر - أبريل',hotel:'The Singular Santiago',visa:'بدون فيزا'},
-{name:'بيرو - ماتشو بيتشو',flag:'🇵🇪',region:'أمريكا الجنوبية',capital:'ليما',season:'مايو - سبتمبر',hotel:'Belmond Hotel Monasterio Cusco',visa:'بدون فيزا'},
-{name:'كولومبيا',flag:'🇨🇴',region:'أمريكا الجنوبية',capital:'بوغوتا',season:'ديسمبر - مارس',hotel:'Four Seasons Hotel Bogotá',visa:'بدون فيزا'},
-{name:'الإكوادور',flag:'🇪🇨',region:'أمريكا الجنوبية',capital:'كيتو',season:'يونيو - سبتمبر',hotel:'Casa Gangotena Quito',visa:'بدون فيزا'},
-{name:'بوليفيا',flag:'🇧🇴',region:'أمريكا الجنوبية',capital:'سوكري',season:'مايو - أكتوبر',hotel:'Atix Hotel La Paz',visa:'فيزا عند الوصول'},
-{name:'باراغواي',flag:'🇵🇾',region:'أمريكا الجنوبية',capital:'أسونسيون',season:'أبريل - أكتوبر',hotel:'Hotel de la Trinidad',visa:'بدون فيزا'},
-{name:'أوروغواي',flag:'🇺🇾',region:'أمريكا الجنوبية',capital:'مونتيفيديو',season:'ديسمبر - مارس',hotel:'Sofitel Montevideo',visa:'بدون فيزا'},
-{name:'أستراليا - سيدني',flag:'🇦🇺',region:'أوقيانوسيا',capital:'كانبرا',season:'أكتوبر - أبريل',hotel:'Park Hyatt Sydney',visa:'فيزا إلكترونية'},
-{name:'نيوزيلندا',flag:'🇳🇿',region:'أوقيانوسيا',capital:'ويلينغتون',season:'نوفمبر - أبريل',hotel:'Huka Lodge Taupo',visa:'فيزا إلكترونية'},
-{name:'فيجي',flag:'🇫🇯',region:'أوقيانوسيا',capital:'سوفا',season:'مايو - أكتوبر',hotel:'Laucala Island Fiji',visa:'بدون فيزا'},
+const HOTELS=[
+{name:'Atlantis The Palm',country:'الإمارات - دبي',region:'الشرق الأوسط',stars:5,img:'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&q=80',desc:'منتجع أيقوني على نخلة جميرا، مع أكواريوم، حديقة مائية Aquaventure، وشاطئ خاص. مناسب للعائلات ولشهر العسل.',amen:['🏊 مسبح + حديقة مائية','🏖️ شاطئ خاص','🍽️ +20 مطعم','👶 نادي أطفال','💆 سبا','🚗 تنقلات'],visa:'بدون فيزا'},
+{name:' Four Seasons Resort Sharm El Sheikh',country:'مصر',region:'الشرق الأوسط',stars:5,img:'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80',desc:'منتجع على البحر الأحمر، غرف بإطلالة بحر، شعاب مرجانية للسنوركلينغ، وسبا هادئ. مثالي للاسترخاء.',amen:['🏖️ شاطئ خاص','🤿 سنوركلينغ','🏊 مسبح','💆 سبا','🍽️ مطاعم بحرية','👨‍👩‍👧‍👦 عائلي'],visa:'بدون فيزا'},
+{name:'The Ritz Paris',country:'فرنسا - باريس',region:'أوروبا',stars:5,img:'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800&q=80',desc:'فندق تاريخي في ساحة فاندوم، غرف كلاسيكية فاخرة، حديقة داخلية، وسبا 【entity-Chanel¦canonical_name=Chanel】. قلب باريس.',amen:['🛏️ غرف فاخرة','🌿 حديقة','💆 سبا','🍽️ مطعم نجمة ميشلان','📍 قلب باريس','🛎️ خدمة 24/7'],visa:'بدون فيزا'},
+{name:'Hotel de Russie',country:'إيطاليا - روما',region:'أوروبا',stars:5,img:'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=80',desc:'فندق راقي قريب من Via del Corso، حديقة سرية، ومطعم إيطالي أصيل. مشي لمعظم معالم روما.',amen:['🌿 حديقة سرية','🍝 مطعم إيطالي','🏊 مسبح','💆 سبا','📍 قريب من المعالم','🛎️ خدمة ممتازة'],visa:'بدون فيزا'},
+{name:'The Savoy London',country:'بريطانيا - لندن',region:'أوروبا',stars:5,img:'https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=800&q=80',desc:'فندق لندني كلاسيكي على نهر التايمز، غرف بإطلالة نهر، مسرح قريب، وتجربة شاي بعد الظهر.',amen:['🌉 إطلالة نهر','🎭 قريب من المسارح','🍵 شاي بعد الظهر','🏊 مسبح','💆 سبا','📍 كوفنت غاردن'],visa:'فيزا إلكترونية'},
+{name:'Hotel Sacher Wien',country:'النمسا - فيينا',region:'أوروبا',stars:5,img:'https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=800&q=80',desc:'فندق فيينا التاريخي، مشهور بكيكة Sacher الأصلية، غرف كلاسيكية، وقريب من الأوبرا.',amen:['🍰 كافيه Sacher','🎼 قريب من الأوبرا','🛏️ غرف كلاسيكية','💆 سبا','📍 وسط فيينا','🍽️ مطعم'],visa:'بدون فيزا'},
+{name:'Badrutt\'s Palace St. Moritz',country:'سويسرا',region:'أوروبا',stars:5,img:'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=80',desc:'قصر جبلي في سانت موريتز، إطلالة جبال الألب، تزلج شتوي، وسبا فاخر.',amen:['⛷️ تزلج','🏔️ إطلالة جبال','🏊 مسبح داخلي','💆 سبا','🍽️ مطاعم','👨‍👩‍👧‍👦 عائلي'],visa:'بدون فيزا'},
+{name:'Hotel Grande Bretagne Athens',country:'اليونان - أثينا',region:'أوروبا',stars:5,img:'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=800&q=80',desc:'فندق تاريخي بإطلالة على الأكروبوليس، سطح مع مسبح، ومطعم يوناني راقي.',amen:['🏛️ إطلالة أكروبوليس','🏊 مسبح سطح','🍽️ مطعم يوناني','💆 سبا','📍 ساحة سينتاغما','🛎️ خدمة'],visa:'بدون فيزا'},
+{name:'The Ritz-Carlton Tokyo',country:'اليابان - طوكيو',region:'آسيا',stars:5,img:'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=800&q=80',desc:'فندق في أعلى برج Midtown، إطلالة بانورامية على طوكيو وبرج طوكيو، وخدمة يابانية راقية.',amen:['🗼 إطلالة برج طوكيو','🍣 مطعم ياباني','🏊 مسبح','💆 سبا','📍 روبونغي','🛎️ خدمة يابانية'],visa:'بدون فيزا'},
+{name:'Marina Bay Sands',country:'سنغافورة',region:'آسيا',stars:5,img:'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=800&q=80',desc:'أشهر فندق بسنغافورة، مسبح إنفينيتي على السطح، إطلالة على المدينة، وتسوق ومطاعم.',amen:['🏊 مسبح إنفينيتي','🛍️ مول','🍽️ مطاعم','🌃 إطلالة ليلية','👨‍👩‍👧‍👦 عائلي','📍 مارينا باي'],visa:'بدون فيزا'},
+{name:'Mandarin Oriental Bangkok',country:'تايلاند',region:'آسيا',stars:5,img:'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=800&q=80',desc:'فندق على نهر تشاو فرايا، غرف بإطلالة نهر، قوارب للمعابد، ومطاعم تايلاندية أصيلة.',amen:['🚤 قوارب نهر','🏊 مسبح','💆 سبا تايلاندي','🍽️ مطاعم','📍 على النهر','🛎️ خدمة'],visa:'فيزا عند الوصول'},
+{name:'【entity-The Taj Mahal Palace Mumbai¦canonical_name=The Taj Mahal Palace Mumbai】',country:'الهند',region:'آسيا',stars:5,img:'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800&q=80',desc:'قصر تاريخي على بحر العرب، غرف فاخرة، مطاعم هندية، وإطلالة على بوابة الهند.',amen:['🌊 إطلالة بحر','🍛 مطعم هندي','🏊 مسبح','💆 سبا','📍 بوابة الهند','🛎️ خدمة ملكية'],visa:'فيزا إلكترونية'},
+{name:'Copacabana Palace Rio',country:'البرازيل - ريو',region:'أمريكا',stars:5,img:'https://images.unsplash.com/photo-1483729558449-99ef09a8c325?w=800&q=80',desc:'فندق على شاطئ كوباكابانا مباشرة، مسبح، ومطعم بإطلالة بحر. ريو بكل روحها.',amen:['🏖️ على الشاطئ','🏊 مسبح','🍽️ مطعم بحر','💆 سبا','🎉 أجواء ريو','📍 كوباكابانا'],visa:'بدون فيزا'},
+{name:'The Plaza New York',country:'أمريكا - نيويورك',region:'أمريكا',stars:5,img:'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=800&q=80',desc:'فندق نيويورك الأيقوني على سنترال بارك، غرف كلاسيكية، ومطعم The Palm Court.',amen:['🌳 إطلالة سنترال بارك','🍽️ مطعم','🏊 مسبح','💆 سبا','📍 فيفث أفينيو','🛎️ خدمة'],visa:'فيزا إلكترونية'},
+{name:'Park Hyatt Sydney',country:'أستراليا - سيدني',region:'أوقيانوسيا',stars:5,img:'https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?w=800&q=80',desc:'فندق على ميناء سيدني، إطلالة على دار الأوبرا وجسر هاربور، ومطعم أسترالي راقي.',amen:['⛵ إطلالة ميناء','🏊 مسبح','🍽️ مطعم','💆 سبا','📍 ذا روكس','🛎️ خدمة'],visa:'فيزا إلكترونية'},
+{name:'One&Only Cape Town',country:'جنوب أفريقيا',region:'أفريقيا',stars:5,img:'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=800&q=80',desc:'منتجع في قلب كيب تاون، إطلالة على جبل الطاولة، مسبح، وجزيرة سبا.',amen:['🏔️ إطلالة جبل','🏊 مسبح','💆 سبا','🍽️ مطاعم','📍 ووترفرونت','🦁 سفاري قريب'],visa:'بدون فيزا'},
+{name:' 【entity-Four Seasons Hotel Madrid¦canonical_name=Four Seasons Hotel Madrid】',country:'إسبانيا',region:'أوروبا',stars:5,img:'https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=800&q=80',desc:'فندق فاخر في قلب مدريد، سطح مع مسبح، ومطعم إسباني.',amen:['🏊 مسبح سطح','🍽️ مطعم إسباني','💆 سبا','📍 بويرتا ديل سول','🛎️ خدمة','👨‍👩‍👧‍👦 عائلي'],visa:'بدون فيزا'},
+{name:'Hotel Adlon Kempinski Berlin',country:'ألمانيا',region:'أوروبا',stars:5,img:'https://images.unsplash.com/photo-1560963689-b5683f16b5e4?w=800&q=80',desc:'فندق برلين التاريخي عند بوابة براندنبورغ، غرف كلاسيكية، وسبا.',amen:['🏛️ بوابة براندنبورغ','🏊 مسبح','💆 سبا','🍽️ مطعم','📍 وسط برلين','🛎️ خدمة'],visa:'بدون فيزا'},
+{name:'La Mamounia Marrakech',country:'المغرب',region:'أفريقيا',stars:5,img:'https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=800&q=80',desc:'قصر مغربي بحدائق، مسبح، وحمّام مغربي أصيل. مراكش بروحها.',amen:['🌴 حدائق','🏊 مسبح','🛁 حمام مغربي','🍽️ مطعم مغربي','📍 المدينة القديمة','💆 سبا'],visa:'بدون فيزا'},
+{name:'The St. Regis Doha',country:'قطر',region:'الشرق الأوسط',stars:5,img:'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80',desc:'منتجع على خليج الدوحة، شاطئ خاص، ومطاعم عالمية.',amen:['🏖️ شاطئ خاص','🏊 مسبح','🍽️ مطاعم','💆 سبا','📍 الخليج','👨‍👩‍👧‍👦 عائلي'],visa:'بدون فيزا'},
 ];
-let currentRegion='الكل'; let currentVisa='الكل';
-function visaClass(v){if(v==='بدون فيزا')return 'v-free'; if(v==='فيزا عند الوصول')return 'v-voa'; if(v==='فيزا إلكترونية')return 'v-evisa'; return 'v-visa';}
-function render(list){
-document.getElementById('countLabel').innerText='تم عرض '+list.length+' دولة مسموحة - بدون سعر - السعر حسب الفندق وتاريخك';
-document.getElementById('countriesGrid').innerHTML=list.map(c=>`<div class="card"><div class="card-top"><span class="flag">${c.flag}</span><span class="region">${c.region}</span></div><div class="card-body"><h3>${c.name}</h3><p>📍 العاصمة: ${c.capital} • 🗓️ أفضل وقت: ${c.season}</p><span class="visa-badge ${visaClass(c.visa)}">${c.visa}</span><div class="hotel"><b>🏨 فندق مشهور:</b><br>${c.hotel}</div><a class="btn" href="https://wa.me/972522404775?text=${encodeURIComponent('مرحبا، بدي استفسر عن رحلة إلى '+c.name+' - فندق '+c.hotel+' - وضع الفيزا: '+c.visa)}">استفسر عن ${c.name} →</a></div></div>`).join('');
+const VISA_DATA={
+'فرنسا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن - 90 يوم خلال 180 يوم'},'ألمانيا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'إيطاليا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'إسبانيا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'هولندا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'بلجيكا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'النمسا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'سويسرا':{type:'بدون فيزا',days:'90 يوم',note:'شنغن'},'اليونان':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'البرتغال':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'التشيك':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'بولندا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'المجر':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'كرواتيا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'الدنمارك':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'السويد':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'النرويج':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'فنلندا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'أيسلندا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'بريطانيا':{type:'فيزا إلكترونية',days:'حسب ETA',note:'لازم ETA قبل السفر، بنساعدك'},'أيرلندا':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},'قبرص':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},'مالطا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'رومانيا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'بلغاريا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'جورجيا':{type:'بدون فيزا',days:'360 يوم',note:'من أسهل البلاد للجواز الإسرائيلي'},'أرمينيا':{type:'فيزا عند الوصول',days:'120 يوم',note:'فيزا عند الوصول أو eVisa'},'أذربيجان':{type:'فيزا عند الوصول',days:'30 يوم',note:'فيزا عند الوصول أو eVisa'},'تركيا':{type:'بدون فيزا',days:'90 يوم',note:'افحص التحديثات قبل السفر'},'الإمارات':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},'الأردن':{type:'فيزا عند الوصول',days:'30 يوم',note:'فيزا عند الوصول'},'مصر':{type:'بدون فيزا',days:'حسب المعبر',note:'اسألنا - القوانين بتتغير'},'المغرب':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},'تونس':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},'اليابان':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},'كوريا الجنوبية':{type:'فيزا إلكترونية',days:'حسب K-ETA',note:'K-ETA قبل السفر'},'تايلاند':{type:'فيزا عند الوصول',days:'60 يوم',note:'افحص المدة قبل السفر'},'سنغافورة':{type:'بدون فيزا',days:'30 يوم',note:'بدون فيزا'},'فيتنام':{type:'فيزا مسبقة',days:'حسب الفيزا',note:'eVisa مسبقة قبل السفر'},'الفلبين':{type:'بدون فيزا',days:'59 يوم',note:'بدون فيزا'},'الهند':{type:'فيزا إلكترونية',days:'حسب eVisa',note:'eVisa قبل السفر - بنساعدك'},'الصين':{type:'فيزا مسبقة',days:'حسب الفيزا',note:'لازم فيزا من السفارة'},'روسيا':{type:'فيزا مسبقة',days:'حسب الفيزا',note:'لازم فيزا مسبقة + دعوة'},'أمريكا':{type:'فيزا إلكترونية',days:'حسب ESTA',note:'ESTA أو فيزا B1/B2 من السفارة'},'كندا':{type:'فيزا إلكترونية',days:'حسب eTA',note:'eTA قبل السفر'},'المكسيك':{type:'بدون فيزا',days:'180 يوم',note:'بدون فيزا'},'البرازيل':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},'الأرجنتين':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},'تشيلي':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},'بيرو':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},'كولومبيا':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},'أستراليا':{type:'فيزا إلكترونية',days:'حسب eVisitor',note:'لازم eVisitor / ETA قبل السفر'},'نيوزيلندا':{type:'فيزا إلكترونية',days:'حسب NZeTA',note:'NZeTA قبل السفر'},'جنوب أفريقيا':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},'كينيا':{type:'فيزا إلكترونية',days:'حسب eTA',note:'eTA أونلاين قبل السفر'},'نيجيريا':{type:'فيزا مسبقة',days:'حسب الفيزا',note:'لازم فيزا مسبقة'},
+};
+let currentRegion='الكل'; let currentHotel=null;
+function stars(n){return '⭐'.repeat(n)+' <span style="color:#aaa;font-size:12px">'+n+' نجوم</span>'}
+function visaClass(v){if(v==='بدون فيزا')return 'b-free'; if(v==='فيزا عند الوصول')return 'b-voa'; if(v==='فيزا إلكترونية')return 'b-evisa'; return 'b-visa'}
+function renderHotels(list){
+document.getElementById('countLabel').innerText='تم عرض '+list.length+' فندق - اضغط على أي فندق لتشوف تفاصيله';
+document.getElementById('hotelsGrid').innerHTML=list.map((h,i)=>`<div class="card" onclick="openHotel(${HOTELS.indexOf(h)})"><img src="${h.img}" alt="${h.name}"><div class="card-body"><div class="card-top"><h3>${h.name}</h3></div><div class="stars">${'⭐'.repeat(h.stars)}</div><p class="loc">📍 ${h.country} • ${h.region}</p><p class="desc">${h.desc}</p><div class="tags">${h.amen.slice(0,3).map(a=>`<span>${a}</span>`).join('')}</div><div class="card-foot"><b>اكتشف الفندق ←</b><span class="badge ${visaClass(h.visa)}">${h.visa}</span></div></div></div>`).join('');
 }
 function doSearch(){
 let q=document.getElementById('searchInput').value.trim().toLowerCase();
-let reg=document.getElementById('regionSelect').value;
-let filtered=COUNTRIES.filter(c=>{
-let matchQ=!q||c.name.toLowerCase().includes(q)||c.capital.toLowerCase().includes(q)||c.hotel.toLowerCase().includes(q);
-let matchR=reg==='الكل'||c.region===reg;
-let matchCurrent=currentRegion==='الكل'||c.region===currentRegion;
-let matchVisa=currentVisa==='الكل'||c.visa===currentVisa;
-return matchQ&&matchR&&matchCurrent&&matchVisa;
+let country=document.getElementById('countrySelect').value;
+let star=parseInt(document.getElementById('starSelect').value||0);
+let filtered=HOTELS.filter(h=>{
+let mq=!q||h.name.toLowerCase().includes(q)||h.country.toLowerCase().includes(q)||h.desc.toLowerCase().includes(q);
+let mc=country==='الكل'||h.country===country;
+let ms=star===0||h.stars>=star;
+let mr=currentRegion==='الكل'||h.region===currentRegion;
+return mq&&mc&&ms&&mr;
 });
-render(filtered);
+renderHotels(filtered);
+document.getElementById('hotels').scrollIntoView({behavior:'smooth'});
 }
-function setRegion(r,btn){currentRegion=r;document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');doSearch();}
-function setVisaFilter(v,btn){currentVisa=v;doSearch();}
+function quick(q){document.getElementById('searchInput').value=q;doSearch();}
+function setRegion(r,btn){currentRegion=r;document.querySelectorAll('#regionFilters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');doSearch();}
+function openHotel(idx){
+currentHotel=HOTELS[idx];
+document.getElementById('mImg').src=currentHotel.img;
+document.getElementById('mName').innerText=currentHotel.name;
+document.getElementById('mStars').innerHTML=stars(currentHotel.stars);
+document.getElementById('mLoc').innerText='📍 '+currentHotel.country+' • '+currentHotel.region+' • وضع الفيزا: '+currentHotel.visa;
+document.getElementById('mDesc').innerText=currentHotel.desc;
+document.getElementById('mAmen').innerHTML=currentHotel.amen.map(a=>`<div>${a}</div>`).join('');
+document.getElementById('hotelModal').classList.add('show');
+}
+function closeModal(){document.getElementById('hotelModal').classList.remove('show');}
+function bookHotel(){if(!currentHotel)return;window.open('https://wa.me/972522404775?text='+encodeURIComponent('مرحبا، بدي أتحقق من التوفر لفندق '+currentHotel.name+' في '+currentHotel.country),'_blank');}
+function renderDest(){
+let q=(document.getElementById('destSearch').value||'').trim().toLowerCase();
+let countries=[...new Set(HOTELS.map(h=>h.country))];
+let filtered=countries.filter(c=>!q||c.toLowerCase().includes(q));
+let visaMap={}; HOTELS.forEach(h=>visaMap[h.country]=h.visa);
+document.getElementById('destGrid').innerHTML=filtered.map(c=>{
+let h=HOTELS.find(x=>x.country===c);
+let v=visaMap[c]||'بدون فيزا';
+let vInfo=VISA_DATA[c.split(' - ')[0]]||VISA_DATA[c]||{type:v,days:'',note:''};
+return `<div class="dest-card" onclick="quick('${c}')"><img src="${h.img}"><div><h3>${c}</h3><p>${HOTELS.filter(x=>x.country===c).length} فندق • <span class="badge ${visaClass(v)}">${v} ${vInfo.days?'- '+vInfo.days:''}</span></p></div></div>`}).join('') || '<p style="color:#aaa">ما لقينا هاي البلد - اسألنا على واتساب، بنضيفلك فنادقها.</p>';
+}
 function checkVisa(){
 let q=document.getElementById('visaSearch').value.trim();
 let res=document.getElementById('visaResult');
 if(!q){res.classList.remove('show');return;}
-let found=null;
-for(let k in VISA_DATA){if(k.includes(q)||q.includes(k)){found={name:k,...VISA_DATA[k]};break;}}
-if(found){
-res.classList.add('show');
-res.innerHTML=`<h3>🛂 ${found.name} - لحامل الجواز الإسرائيلي</h3><p style="margin:10px 0"><span class="visa-badge ${visaClass(found.type)}">${found.type}</span> <b>المدة: ${found.days}</b></p><p>${found.note}</p><br><a class="btn" href="https://wa.me/972522404775?text=${encodeURIComponent('مرحبا، بدي مساعدة بفيزا لـ '+found.name)}">بدي مساعدة بهاي الفيزا - واتساب</a>`;
-}else{
-res.classList.add('show');
-res.innerHTML=`<h3>لم نجد "${q}" بالقائمة المختصرة</h3><p>اكتب اسم البلد بالعربي بشكل صحيح، أو اسألنا على واتساب ونتأكد لك من وضع الفيزا.</p><br><a class="btn" href="https://wa.me/972522404775?text=${encodeURIComponent('مرحبا، بدي افحص فيزا لـ '+q)}">اسألنا على واتساب</a>`;
+let found=null; for(let k in VISA_DATA){if(k.includes(q)||q.includes(k)){found={name:k,...VISA_DATA[k]};break;}}
+if(found){res.classList.add('show');res.innerHTML=`<h3>🛂 ${found.name}</h3><p style="margin:8px 0"><span class="badge ${visaClass(found.type)}">${found.type}</span> <b>المدة: ${found.days}</b></p><p style="color:#ddd">${found.note}</p><br><button class="btn btn-dark" onclick="window.open('https://wa.me/972522404775?text='+encodeURIComponent('مرحبا، بدي مساعدة بفيزا لـ '+found.name),'_blank')">مساعدة بالفيزا - واتساب</button>`;}
+else{res.classList.add('show');res.innerHTML=`<p>لم نجد "${q}" - اسألنا على واتساب ونتأكد لك.</p><br><button class="btn btn-dark" onclick="window.open('https://wa.me/972522404775?text='+encodeURIComponent('مرحبا، بدي افحص فيزا لـ '+q),'_blank')">اسألنا على واتساب</button>`;}
 }
-}
-function checkVisaSelect(){
-let v=document.getElementById('visaSelect').value;
-if(v){document.getElementById('visaSearch').value=v;checkVisa();}
-}
-function sendCustom(){let n=document.getElementById('fName').value||'عميل';let dest=document.getElementById('fDest').value;let visa=document.getElementById('fVisa').value;let hotel=document.getElementById('fHotel').value;let budget=document.getElementById('fBudget').value;let msg=document.getElementById('fMsg').value;let text=`مرحبا Five Oceans، أنا ${n} - أريد رحلة إلى ${dest} - مساعدة فيزا: ${visa} - الفندق: ${hotel} - الميزانية: ${budget} - التفاصيل: ${msg}`;window.open('https://wa.me/972522404775?text='+encodeURIComponent(text),'_blank');}
+function checkVisaSelect(){let v=document.getElementById('visaSelect').value;if(v){document.getElementById('visaSearch').value=v;checkVisa();}}
+function sendCustom(){let n=document.getElementById('fName').value||'عميل';let dest=document.getElementById('fDest').value;let budget=document.getElementById('fBudget').value;let msg=document.getElementById('fMsg').value;window.open('https://wa.me/972522404775?text='+encodeURIComponent(`مرحبا Five Oceans، أنا ${n} - أريد رحلة إلى ${dest} - الميزانية: ${budget} - التفاصيل: ${msg}`),'_blank');}
 function addComment(){
 let name=document.getElementById('comName').value.trim()||'زائر';
-let dest=document.getElementById('comDestIn').value.trim()||'عام';
+let dest=document.getElementById('comDestIn').value.trim()||'رحلة';
 let rate=document.getElementById('comRate').value;
 let txt=document.getElementById('comText').value.trim();
-if(!txt){alert('اكتب التعليق أولاً');return;}
-let div=document.createElement('div');div.className='comment-card';div.innerHTML=`<b>${name} • ${dest}</b> <span style="color:#ff4d9d">${rate}</span><p style="margin-top:8px"></p><div style="color:#888;font-size:12px">الآن • تعليق جديد</div>`;div.querySelector('p').textContent=txt;
-document.getElementById('commentsList').prepend(div);
-document.getElementById('comText').value='';document.getElementById('comName').value='';
-alert('تم نشر تعليقك! شكراً لك');
+if(!txt){alert('اكتب رأيك أولاً');return;}
+let div=document.createElement('div');div.className='comment-card';div.innerHTML=`<b>${name} • ${dest}</b> <span style="color:#d4af6a">${rate}</span><p style="margin-top:8px;color:#ccc"></p><div style="color:#888;font-size:12px">الآن • رأي جديد</div>`;div.querySelector('p').textContent=txt;
+document.getElementById('commentsList').prepend(div);document.getElementById('comText').value='';document.getElementById('comName').value='';alert('تم نشر رأيك! شكراً');
 }
-let sel=document.getElementById('visaSelect');
-Object.keys(VISA_DATA).sort().forEach(k=>{let o=document.createElement('option');o.value=k;o.textContent=k+' - '+VISA_DATA[k].type;sel.appendChild(o);});
+let cs=document.getElementById('countrySelect'); [...new Set(HOTELS.map(h=>h.country))].sort().forEach(c=>{let o=document.createElement('option');o.value=c;o.textContent=c;cs.appendChild(o);});
+let vs=document.getElementById('visaSelect'); Object.keys(VISA_DATA).sort().forEach(k=>{let o=document.createElement('option');o.value=k;o.textContent=k+' - '+VISA_DATA[k].type;vs.appendChild(o);});
 const T={
-ar:{marquee:'✦ بس البلاد المسموحة للجواز الإسرائيلي ✦ قسم فيزا كامل - ابحث عن أي بلد ✦ Five Oceans ✦',top:'سفر آمن وقانوني - بدون وعود كاذبة',nav1:'البلاد المسموحة',navVisa:'قسم الفيزا',nav3:'صمم رحلتك',nav5:'تعليقاتكم',nav6:'انستا',bookNow:'استفسر الآن',heroBadge:'✦ لحاملي الجواز الإسرائيلي فقط - معلومات فيزا محدثة ✦',heroTitle:'سافر وانت <span>متطمن.</span> <b>اعرف وضع الفيزا قبل ما تحجز.</b>',heroSub:'هون بس البلاد المسموحة لحامل الجواز الإسرائيلي. قبل ما تحجز أي رحلة، افحص قسم الفيزا تحت - هل البلد بدون فيزا، فيزا عند الوصول، فيزا إلكترونية، أو فيزا مسبقة. السعر والتوفر حسب الفندق وتاريخك، والتأكيد حسب سياسة الفندق.',allReg:'كل المناطق',searchBtn:'ابحث 🔍',heroTrust:'✔ معلومات فيزا واضحة &nbsp; ✔ بدون أسعار وهمية &nbsp; ✔ رد على واتساب',visaTitle:'قسم <span>الفيزا</span> <b>لحامل الجواز الإسرائيلي</b> 🛂',visaSub:'اكتب اسم أي بلد - وبيطلعلك هل بدك فيزا أو لا، وكم يوم مسموح تقعد. مهم: قوانين الفيزا بتتغير، دايماً أكد معنا على واتساب قبل الحجز.',visaLabel:'اكتب اسم البلد:',vt1:'نوع الفيزا',vt2:'شو معناها؟',vt3:'مثال',vd1:'بتسافر بجوازك بس، بدون أي طلب مسبق',vd2:'بتاخذ الفيزا بالمطار لما توصل',vd3:'بتعبي نموذج أونلاين قبل السفر',vd4:'لازم تقدم طلب بالسفارة قبل السفر بوقت',visaNote:'⚠️ تنبيه مهم: هاي المعلومات للاسترشاد فقط، وبتتغير حسب القوانين. نحن بنساعدك تجهز أوراق الفيزا، بس القرار النهائي للسفارة / لسلطات الحدود. تواصل معنا على واتساب لنتأكد من وضعك.',visaHelp:'بدي مساعدة بالفيزا - واتساب',allTitle:'البلاد <span>المسموحة</span> <b>للجواز الإسرائيلي - بدون سعر</b>',allSub:'بس البلاد اللي مسموح تدخلها بجواز إسرائيلي. شلنا كل البلاد الممنوعة. السعر حسب الفندق وتاريخك - اسألنا على واتساب.',honestNote:'ما بنوعد بإلغاء مجاني ولا بسعر أرخص من الكل - لأن كل فندق إله سياسة إلغاء وسعر مختلف حسب الموسم. اللي بنوعد فيه: بنعطيك السعر الحقيقي والتوفر الحقيقي قبل ما تدفع، وبنشرحلك سياسة الإلغاء تبع الفندق اللي اخترته قبل التأكيد.',fAll:'الكل',vfAll:'كل أنواع الفيزا',whyTitle:'ليش تحجز مع <span>Five Oceans</span>؟',w1:'معلومات فيزا واضحة',w1d:'بنقولك من البداية هل البلد بدها فيزا أو لا.',w2:'فنادق حقيقية',w2d:'أسماء فنادق موجودة فعلاً، مش وهمية.',w3:'كلام صادق',w3d:'السعر والتوفر وسياسة الإلغاء - بنشرحها قبل الدفع، مش بعد.',w4:'دعم على واتساب',w4d:'شخص حقيقي يرد ويساعدك تجهز الفيزا والأوراق.',customTitle:'صمم <span>رحلتك</span> <b>+ اطلب مساعدة فيزا</b>',cName:'الاسم',cPhone:'رقم الواتساب',cDest:'البلد / الوجهة',cVisa:'هل تحتاج مساعدة بالفيزا؟',cHotel:'الفندق المفضل (اختياري)',cBudget:'الميزانية التقريبية',cMsg:'ماذا تريد أن تتضمن الرحلة؟',cBtn:'اطلب عرضك + مساعدة فيزا 💌',comTitle:'اكتب <span>تعليقك</span> <b>عن الموقع</b>',comName:'الاسم',comDest:'البلد الذي جربته / تهتم به',comRate:'التقييم',comText:'التعليق',comBtn:'انشر تعليقك ✍️',instaTitle:'من <span>انستا</span> - رحلات حقيقية',follow:'تابعنا',foot1:'منصة حجز رحلات - معلومات فيزا واضحة، وسعر حقيقي حسب التوفر.',foot2:'تواصل معنا',foot3:'ساعات العمل'},
-he:{marquee:'✦ רק מדינות מותרות לדרכון ישראלי ✦ מחלקת ויזה מלאה ✦ Five Oceans ✦',top:'טיול בטוח וחוקי - בלי הבטחות שווא',nav1:'מדינות מותרות',navVisa:'מחלקת ויזה',nav3:'עצב טיול',nav5:'התגובות שלכם',nav6:'אינסטה',bookNow:'שאל עכשיו',heroBadge:'✦ למחזיקי דרכון ישראלי בלבד ✦',heroTitle:'טוס <span>רגוע.</span> <b>דע את מצב הויזה לפני ההזמנה.</b>',heroSub:'כאן רק מדינות שמותר להיכנס אליהן עם דרכון ישראלי. בדוק את מחלקת הויזה למטה לפני הזמנה.',allReg:'כל האזורים',searchBtn:'חפש 🔍',heroTrust:'✔ מידע ויזה ברור &nbsp; ✔ בלי מחירים מזויפים',visaTitle:'מחלקת <span>ויזה</span> <b>לדרכון ישראלי</b> 🛂',visaSub:'כתוב שם של מדינה - ותראה אם צריך ויזה, וכמה ימים מותר לשהות.',visaLabel:'כתוב שם מדינה:',vt1:'סוג ויזה',vt2:'מה זה אומר?',vt3:'דוגמה',vd1:'נוסעים רק עם הדרכון, בלי בקשה מראש',vd2:'מקבלים ויזה בשדה כשמגיעים',vd3:'ממלאים טופס אונליין לפני הנסיעה',vd4:'צריך להגיש בקשה בשגרירות לפני הנסיעה',visaNote:'⚠️ מידע זה להכוונה בלבד, ומשתנה לפי החוקים. אנחנו עוזרים להכין מסמכי ויזה, ההחלטה הסופית של השגרירות.',visaHelp:'צריך עזרה בויזה - וואטסאפ',allTitle:'מדינות <span>מותרות</span> <b>לדרכון ישראלי - בלי מחיר</b>',allSub:'רק מדינות שמותר להיכנס אליהן עם דרכון ישראלי. המחיר לפי המלון והתאריך שלך.',honestNote:'אנחנו לא מבטיחים ביטול חינם ולא מחיר הכי זול - כי לכל מלון יש מדיניות ביטול ומחיר שונה לפי העונה. מה שאנחנו מבטיחים: ניתן לך מחיר וזמינות אמיתיים לפני התשלום, ונסביר את מדיניות הביטול של המלון שבחרת לפני האישור.',fAll:'הכל',vfAll:'כל סוגי הויזה',whyTitle:'למה להזמין עם <span>Five Oceans</span>?',w1:'מידע ויזה ברור',w1d:'אומרים מההתחלה אם המדינה צריכה ויזה או לא.',w2:'מלונות אמיתיים',w2d:'שמות של מלונות שקיימים באמת.',w3:'דיבור אמיתי',w3d:'מחיר, זמינות ומדיניות ביטול - מסבירים לפני התשלום.',w4:'תמיכה בוואטסאפ',w4d:'אדם אמיתי עונה ועוזר להכין ויזה ומסמכים.',customTitle:'עצב <span>טיול</span> <b>+ בקש עזרה בויזה</b>',cName:'שם',cPhone:'מספר וואטסאפ',cDest:'מדינה / יעד',cVisa:'צריך עזרה בויזה?',cHotel:'מלון מועדף (אופציונלי)',cBudget:'תקציב משוער',cMsg:'מה רוצים שיכלול הטיול?',cBtn:'בקש הצעה + עזרה בויזה 💌',comTitle:'כתוב <span>תגובה</span> <b>על האתר</b>',comName:'שם',comDest:'המדינה שניסית / מעניינת אותך',comRate:'דירוג',comText:'תגובה',comBtn:'פרסם תגובה ✍️',instaTitle:'מ<span>אינסטה</span> - טיולים אמיתיים',follow:'עקוב אחרינו',foot1:'פלטפורמת הזמנת טיולים - מידע ויזה ברור, ומחיר אמיתי לפי זמינות.',foot2:'צור קשר',foot3:'שעות פעילות'},
-en:{marquee:'✦ Only countries allowed for Israeli passport ✦ Full visa section ✦ Five Oceans ✦',top:'Safe and legal travel - no false promises',nav1:'Allowed countries',navVisa:'Visa section',nav3:'Design trip',nav5:'Your comments',nav6:'Insta',bookNow:'Ask Now',heroBadge:'✦ For Israeli passport holders only ✦',heroTitle:'Travel <span>calm.</span> <b>Know your visa status before booking.</b>',heroSub:'Here only countries allowed with an Israeli passport. Check the visa section below before booking.',allReg:'All regions',searchBtn:'Search 🔍',heroTrust:'✔ Clear visa info &nbsp; ✔ No fake prices',visaTitle:'Visa <span>section</span> <b>for Israeli passport</b> 🛂',visaSub:'Type any country - see if you need a visa, and how many days you can stay.',visaLabel:'Type country name:',vt1:'Visa type',vt2:'What does it mean?',vt3:'Example',vd1:'Travel with passport only, no prior application',vd2:'Get visa at airport on arrival',vd3:'Fill online form before travel',vd4:'Apply at embassy before travel',visaNote:'⚠️ This info is for guidance only and changes by law. We help prepare visa papers, final decision is embassy / border.',visaHelp:'Need visa help - WhatsApp',allTitle:'Countries <span>allowed</span> <b>for Israeli passport - no price</b>',allSub:'Only countries you can enter with Israeli passport. Price depends on hotel and dates - ask us on WhatsApp.',honestNote:'We do not promise free cancellation or cheapest price - every hotel has different cancellation policy and price by season. What we promise: real price and real availability before you pay, and we explain the cancellation policy of your chosen hotel before confirmation.',fAll:'All',vfAll:'All visa types',whyTitle:'Why book with <span>Five Oceans</span>?',w1:'Clear visa info',w1d:'We tell you from start if country needs visa or not.',w2:'Real hotels',w2d:'Names of hotels that really exist.',w3:'Honest talk',w3d:'Price, availability and cancellation - explained before payment.',w4:'WhatsApp support',w4d:'Real person answers and helps prepare visa papers.',customTitle:'Design <span>trip</span> <b>+ ask visa help</b>',cName:'Name',cPhone:'WhatsApp number',cDest:'Country / Destination',cVisa:'Need visa help?',cHotel:'Preferred hotel (optional)',cBudget:'Approx budget',cMsg:'What should trip include?',cBtn:'Request offer + visa help 💌',comTitle:'Write <span>your comment</span> <b>about site</b>',comName:'Name',comDest:'Country you tried / interested in',comRate:'Rating',comText:'Comment',comBtn:'Post comment ✍️',instaTitle:'From <span>Insta</span> - real trips',follow:'Follow us',foot1:'Trip booking platform - clear visa info, real price by availability.',foot2:'Contact us',foot3:'Working hours'}
+ar:{navHotels:'فنادق',navDest:'وجهات',navVisa:'فيزا - خدمة إضافية',navRev:'آراء المسافرين',bookNow:'استفسر الآن',heroEyebrow:'FIVE OCEANS — EST. FOR TRAVELLERS',heroTitle:'دور على الفندق.<br><em>واكتشف الرحلة.</em>',heroSub:'اكتب اسم بلد أو فندق - وشوف الصور، النجوم، المميزات، والوصف الكامل قبل ما تحجز. السعر والتوفر حسب تاريخك والفندق، وبنشرحلك سياسة الإلغاء قبل التأكيد.',s1:'وين بدك تروح؟',s2:'البلد',s3:'عدد النجوم',searchBtn:'ابحث 🔍',hotelsTitle:'فنادق <em>مختارة بعناية</em>',hotelsSub:'اضغط على أي فندق لتشوف تفاصيله كاملة - صور، نجوم، مميزات، ووصف. بدون أسعار معروضة، السعر حسب تاريخك.',fAll:'الكل',destTitle:'وجهات <em>حسب البلد</em>',destSub:'اختر بلد - وبيطلعلك فنادقه ووضع الفيزا لحامل الجواز الإسرائيلي. بس البلاد المسموحة معروضة.',whyTitle:'ليش <em>Five Oceans</em>؟',w1:'فنادق حقيقية بتفاصيلها',w1d:'صور، نجوم، مميزات ووصف - مش بس اسم.',w2:'بحث حقيقي',w2d:'دور بالبلد، بالفندق، أو بعدد النجوم.',w3:'كلام واضح',w3d:'السعر والتوفر وسياسة الإلغاء - بنشرحها قبل الدفع، مش بعد.',w4:'رحلة كاملة',w4d:'فندق + طيران + تنقلات + جولات، مش بس حجز غرفة.',customTitle:'صمم <em>رحلتك</em>',cName:'الاسم',cPhone:'رقم الواتساب',cDest:'البلد / الفندق اللي عجبك',cBudget:'الميزانية التقريبية',cMsg:'شو بدك تتضمن الرحلة؟',cBtn:'اطلب عرضك الخاص',revTitle:'آراء <em>المسافرين</em>',revSub:'تجارب حقيقية من رحلات - فنادق، جولات، وتنظيم.',comName:'الاسم',comDest:'وين سافرت؟',comRate:'التقييم',comText:'احكي عن رحلتك',comBtn:'انشر رأيك ✍️',visaTitle:'فيزا <em>- خدمة إضافية</em> 🛂',visaSub:'احنا مكتب سفر وسياحة أولاً. الفيزا خدمة إضافية بنساعدك فيها - اكتب اسم البلد لتعرف هل بدك فيزا أو لا. قوانين الفيزا بتتغير، أكد معنا على واتساب قبل الحجز.',visaLabel:'اكتب اسم البلد:',visaNote:'معلومات للاسترشاد فقط. القرار النهائي للسفارة / سلطات الحدود.',instaTitle:'من <em>انستا</em> - رحلات حقيقية',follow:'تابعنا',foot1:'مكتب سفر وسياحة - فنادق، رحلات، وتجارب حول العالم.',foot2:'تواصل معنا',foot3:'ساعات العمل',mAmen:'مميزات الفندق',mBook:'تحقق من التوفر - واتساب',mClose:'إغلاق',mNote:'السعر والتوفر حسب تاريخك. سياسة الإلغاء حسب الفندق - بنشرحها قبل التأكيد.'},
+he:{navHotels:'מלונות',navDest:'יעדים',navVisa:'ויזה - שירות נוסף',navRev:'דעות מטיילים',bookNow:'שאל עכשיו',heroEyebrow:'FIVE OCEANS — EST. FOR TRAVELLERS',heroTitle:'חפש מלון.<br><em>וגלה את הטיול.</em>',heroSub:'כתוב שם מדינה או מלון - וראה תמונות, כוכבים, מתקנים ותיאור מלא לפני ההזמנה.',s1:'לאן רוצים לטוס?',s2:'מדינה',s3:'מספר כוכבים',searchBtn:'חפש 🔍',hotelsTitle:'מלונות <em>נבחרים בקפידה</em>',hotelsSub:'לחץ על כל מלון לפרטים מלאים - תמונות, כוכבים, מתקנים ותיאור.',fAll:'הכל',destTitle:'יעדים <em>לפי מדינה</em>',destSub:'בחר מדינה - ותראה את המלונות שלה ומצב הויזה לדרכון ישראלי.',whyTitle:'למה <em>Five Oceans</em>?',w1:'מלונות אמיתיים עם פרטים',w1d:'תמונות, כוכבים, מתקנים ותיאור - לא רק שם.',w2:'חיפוש אמיתי',w2d:'חפש לפי מדינה, מלון או כוכבים.',w3:'דיבור ברור',w3d:'מחיר, זמינות ומדיניות ביטול - מסבירים לפני התשלום.',w4:'טיול מלא',w4d:'מלון + טיסה + העברות + סיורים, לא רק חדר.',customTitle:'עצב <em>טיול</em>',cName:'שם',cPhone:'מספר וואטסאפ',cDest:'מדינה / מלון שאהבת',cBudget:'תקציב משוער',cMsg:'מה רוצים שיכלול הטיול?',cBtn:'בקש הצעה אישית',revTitle:'דעות <em>מטיילים</em>',revSub:'חוויות אמיתיות מטיולים - מלונות, סיורים וארגון.',comName:'שם',comDest:'לאן טסת?',comRate:'דירוג',comText:'ספר על הטיול שלך',comBtn:'פרסם דעה ✍️',visaTitle:'ויזה <em>- שירות נוסף</em> 🛂',visaSub:'אנחנו משרד נסיעות ותיירות קודם כל. ויזה היא שירות נוסף שאנחנו עוזרים בו.',visaLabel:'כתוב שם מדינה:',visaNote:'מידע להכוונה בלבד. ההחלטה הסופית של השגרירות.',instaTitle:'מ<em>אינסטה</em> - טיולים אמיתיים',follow:'עקוב אחרינו',foot1:'משרד נסיעות ותיירות - מלונות, טיולים וחוויות בעולם.',foot2:'צור קשר',foot3:'שעות פעילות',mAmen:'מתקני המלון',mBook:'בדוק זמינות - וואטסאפ',mClose:'סגור',mNote:'מחיר וזמינות לפי התאריך שלך. מדיניות ביטול לפי המלון.'},
+en:{navHotels:'Hotels',navDest:'Destinations',navVisa:'Visa - extra service',navRev:'Travellers reviews',bookNow:'Ask Now',heroEyebrow:'FIVE OCEANS — EST. FOR TRAVELLERS',heroTitle:'Search the hotel.<br><em>Discover the trip.</em>',heroSub:'Type a country or hotel - see photos, stars, amenities and full description before booking.',s1:'Where to?',s2:'Country',s3:'Stars',searchBtn:'Search 🔍',hotelsTitle:'Hotels <em>carefully selected</em>',hotelsSub:'Tap any hotel for full details - photos, stars, amenities, description.',fAll:'All',destTitle:'Destinations <em>by country</em>',destSub:'Choose a country - see its hotels and visa status for Israeli passport.',whyTitle:'Why <em>Five Oceans</em>?',w1:'Real hotels with details',w1d:'Photos, stars, amenities and description - not just a name.',w2:'Real search',w2d:'Search by country, hotel, or stars.',w3:'Clear talk',w3d:'Price, availability and cancellation - explained before payment.',w4:'Full trip',w4d:'Hotel + flight + transfers + tours, not just a room.',customTitle:'Design <em>your trip</em>',cName:'Name',cPhone:'WhatsApp number',cDest:'Country / Hotel you liked',cBudget:'Approx budget',cMsg:'What should trip include?',cBtn:'Request your offer',revTitle:'Travellers <em>reviews</em>',revSub:'Real experiences from trips - hotels, tours, organisation.',comName:'Name',comDest:'Where did you travel?',comRate:'Rating',comText:'Tell about your trip',comBtn:'Post your review ✍️',visaTitle:'Visa <em>- extra service</em> 🛂',visaSub:'We are a travel & tourism office first. Visa is an extra service we help with.',visaLabel:'Type country name:',visaNote:'Guidance only. Final decision is embassy / border.',instaTitle:'From <em>Insta</em> - real trips',follow:'Follow us',foot1:'Travel & tourism office - hotels, trips and experiences around the world.',foot2:'Contact us',foot3:'Working hours',mAmen:'Hotel amenities',mBook:'Check availability - WhatsApp',mClose:'Close',mNote:'Price and availability by your dates. Cancellation by hotel policy.'}
 };
 function setLang(lang,btn){
 document.querySelectorAll('.lang-btns button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
-document.documentElement.lang=lang;
-document.documentElement.dir=(lang==='en')?'ltr':'rtl';
-let dict=T[lang];
-document.querySelectorAll('[data-i]').forEach(el=>{let k=el.getAttribute('data-i');if(dict[k])el.innerHTML=dict[k];});
+document.documentElement.lang=lang;document.documentElement.dir=(lang==='en')?'ltr':'rtl';
+let dict=T[lang];document.querySelectorAll('[data-i]').forEach(el=>{let k=el.getAttribute('data-i');if(dict[k])el.innerHTML=dict[k];});
 }
-render(COUNTRIES);
+renderHotels(HOTELS); renderDest();
 </script>
 </body>
 </html>
-
-	
-	
 
