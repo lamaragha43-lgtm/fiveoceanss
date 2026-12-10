@@ -7,14 +7,15 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
 body{background:#f5efe6;color:#111}
-header{background:#0a0a0a;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:99}
-header .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;letter-spacing:1px}
-header .logo img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #d8c7a5}
-header nav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-header nav a{color:#fff;text-decoration:none;font-size:14px}
-header nav button{background:#1e3a2f;color:#fff;border:1px solid #d8c7a5;padding:6px 10px;border-radius:20px;cursor:pointer}
+header{background:#0a0a0a;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:99;flex-wrap:wrap;gap:10px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px}
+.logo img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #d8c7a5}
+nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;font-size:14px}
+nav button{background:#1e3a2f;color:#fff;border:1px solid #d8c7a5;padding:6px 10px;border-radius:20px;cursor:pointer}
+.wa{background:#25D366!important;color:#fff!important;padding:8px 14px;border-radius:20px;font-weight:800;border:none!important}
 .hero{background:linear-gradient(180deg,#0a0a0a,#1e3a2f);color:#fff;padding:48px 20px;text-align:center}
-.hero h1{font-size:38px;line-height:1.2}
+.hero h1{font-size:38px;line-height:1.3}
 .hero h1 span{color:#d8c7a5}
 .hero p{margin:14px auto;max-width:650px;color:#e8e0d0;line-height:1.7}
 .search-box{background:#fff;border-radius:16px;max-width:900px;margin:22px auto 0;padding:14px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
@@ -22,17 +23,17 @@ header nav button{background:#1e3a2f;color:#fff;border:1px solid #d8c7a5;padding
 .search-box button{background:#1e3a2f;color:#fff;border:none;padding:12px 22px;border-radius:10px;font-weight:800;cursor:pointer}
 .section{max-width:1150px;margin:28px auto;padding:0 16px}
 .section h2{font-size:26px;margin-bottom:6px}
-.section p.sub{color:#666;margin-bottom:14px}
+.sub{color:#666;margin-bottom:14px}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .filters button{border:1px solid #1e3a2f;background:#fff;padding:8px 14px;border-radius:20px;cursor:pointer}
 .filters button.active{background:#1e3a2f;color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
 .card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.08);cursor:pointer}
-.card img{width:100%;height:180px;object-fit:cover;display:block}
+.card img{width:100%;height:180px;object-fit:cover;display:block;background:#1e3a2f}
 .card .body{padding:12px}
 .card .body h3{font-size:18px}
 .card .body p{font-size:13px;color:#666;line-height:1.6;margin:6px 0}
-.card .stars{color:#e8a100;font-size:14px}
+.stars{color:#e8a100}
 .badge{display:inline-block;background:#f5efe6;border:1px solid #d8c7a5;padding:3px 8px;border-radius:20px;font-size:12px}
 .design{background:#1e3a2f;color:#fff;border-radius:20px;padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .design input,.design select,.design textarea{width:100%;padding:11px;border-radius:10px;border:none;margin:6px 0}
@@ -48,8 +49,8 @@ footer{background:#0a0a0a;color:#fff;text-align:center;padding:24px;line-height:
 footer a{color:#d8c7a5;text-decoration:none}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:200;padding:16px}
 .modal.open{display:flex}
-.modal .box{background:#fff;border-radius:18px;max-width:700px;width:100%;overflow:hidden;max-height:90vh;overflow:auto}
-.modal .box img{width:100%;height:260px;object-fit:cover}
+.modal .box{background:#fff;border-radius:18px;max-width:700px;width:100%;max-height:90vh;overflow:auto}
+.modal .box img{width:100%;height:260px;object-fit:cover;background:#1e3a2f}
 .modal .box .in{padding:18px;line-height:1.8}
 .modal .box button{margin-top:10px;background:#25D366;border:none;padding:12px 18px;border-radius:10px;font-weight:900;cursor:pointer}
 .close{float:left;background:#eee;border:none;padding:8px 12px;border-radius:50%;cursor:pointer}
@@ -59,7 +60,7 @@ footer a{color:#d8c7a5;text-decoration:none}
 <body>
 
 <header>
-<div class="logo"><img src="logo.jpg" onerror="this.src='logo.webp'" alt="Five Oceans"> FIVE OCEANS</div>
+<div class="logo"><img src="logo.jpg" alt="Five Oceans"> FIVE OCEANS</div>
 <nav>
 <a href="#dest">الوجهات</a>
 <a href="#hotels">الفنادق</a>
@@ -69,7 +70,7 @@ footer a{color:#d8c7a5;text-decoration:none}
 <button onclick="setLang('ar')">عربي</button>
 <button onclick="setLang('he')">עברית</button>
 <button onclick="setLang('en')">English</button>
-<a href="https://wa.me/972522404775" style="background:#25D366;color:#fff;padding:8px 14px;border-radius:20px;font-weight:800">واتساب</a>
+<a class="wa" href="https://wa.me/972522404775">واتساب</a>
 </nav>
 </header>
 
@@ -96,7 +97,7 @@ footer a{color:#d8c7a5;text-decoration:none}
 
 <div class="section" id="design">
 <div class="design">
-<div><h2 style="font-size:28px">صمّم رحلتك على ميزانيتك</h2><p style="line-height:1.8;color:#e8e0d0;margin-top:10px">احكيلنا وين حابب تروح، كم يوم، كم شخص، وشو ذوقك - ونحنا منرتبلك خطة كاملة: طيران، فندق، تنقلات، وأماكن تستحق الزيارة. بدون التزام، وبدون وعود كاذبة.</p><p style="margin-top:14px">📱 واتساب: <a href="https://wa.me/972522404775" style="color:#d8c7a5">+972522404775</a><br>📸 انستغرام: <a href="https://www.instagram.com/five.oceans5" style="color:#d8c7a5">@five.oceans5</a></p></div>
+<div><h2 style="font-size:28px">صمّم رحلتك على ميزانيتك</h2><p style="line-height:1.8;color:#e8e0d0;margin-top:10px">احكيلنا وين حابب تروح، كم يوم، كم شخص، وشو ذوقك - ونحنا منرتبلك خطة كاملة: طيران، فندق، تنقلات، وأماكن تستحق الزيارة.</p><p style="margin-top:14px">📱 واتساب: <a href="https://wa.me/972522404775" style="color:#d8c7a5">+972522404775</a><br>📸 انستغرام: <a href="https://www.instagram.com/five.oceans5" style="color:#d8c7a5">@five.oceans5</a></p></div>
 <div>
 <input id="dName" placeholder="الاسم">
 <input id="dDest" placeholder="الوجهة المفضلة">
@@ -153,53 +154,49 @@ footer a{color:#d8c7a5;text-decoration:none}
 
 <script async src="//www.instagram.com/embed.js"></script>
 <script>
-const CITY_IMG={
-'dubai.webp':'dubai.webp','abudhabi.webp':'abudhabi.webp'
-};
-// --- صور البلاد بصيغة WEBP - لازم تكون مرفوعة بنفس الاسم جنب index.html ---
 const IMGS={
-'الإمارات - دبي':'dubai.webp',
-'الإمارات - أبوظبي':'abudhabi.webp',
-'الأردن - عمان':'amman.webp',
-'قطر - الدوحة':'doha.webp',
-'فرنسا - باريس':'paris.webp',
-'إيطاليا - روما':'rome.webp',
-'بريطانيا - لندن':'london.webp',
-'اليابان - طوكيو':'tokyo.webp',
-'أمريكا - نيويورك':'newyork.webp',
-'تايلاند - بانكوك':'bangkok.webp',
-'مصر - القاهرة':'cairo.webp',
-'مصر - شرم الشيخ':'sharm.webp',
-'الأردن - العقبة':'aqaba.webp',
-'الأردن - البتراء':'petra.webp',
-'عمان - مسقط':'muscat.webp',
-'المغرب - مراكش':'marrakech.webp',
-'المغرب - الدار البيضاء':'casablanca.webp',
-'جنوب أفريقيا - كيب تاون':'capetown.webp',
-'موريشيوس':'mauritius.webp',
-'أستراليا - سيدني':'sydney.webp',
-'إيطاليا - البندقية':'venice.webp',
-'ألمانيا - برلين':'berlin.webp',
-'إسبانيا - مدريد':'madrid.webp',
-'إسبانيا - برشلونة':'barcelona.webp',
-'اليونان - أثينا':'athens.webp',
-'النمسا - فيينا':'vienna.webp',
-'سويسرا - سانت موريتز':'stmoritz.webp',
-'هولندا - أمستردام':'amsterdam.webp',
-'التشيك - براغ':'prague.webp',
-'كرواتيا - دوبروفنيك':'dubrovnik.webp',
-'اليابان - كيوتو':'kyoto.webp',
-'كوريا الجنوبية - سيول':'seoul.webp',
-'هونغ كونغ':'hongkong.webp',
-'سنغافورة':'singapore.webp',
-'تايلاند - بوكيت':'phuket.webp',
-'الهند - مومباي':'mumbai.webp',
-'أمريكا - لوس أنجلوس':'losangeles.webp',
-'أمريكا - لاس فيغاس':'lasvegas.webp',
-'المكسيك - كانكون':'cancun.webp',
-'البرازيل - ريو':'rio.webp',
-'كندا - بانف':'banff.webp',
-'أستراليا - ملبورن':'melbourne.webp'
+'الإمارات - دبي':'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&q=80&auto=format&fit=crop',
+'الإمارات - أبوظبي':'https://images.unsplash.com/photo-1540541338287-41700207dee6?w=800&q=80&auto=format&fit=crop',
+'الأردن - عمان':'https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=800&q=80&auto=format&fit=crop',
+'قطر - الدوحة':'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80&auto=format&fit=crop',
+'الأردن - العقبة':'https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=800&q=80&auto=format&fit=crop',
+'الأردن - البتراء':'https://images.unsplash.com/photo-1579606032821-4e6161c1b7e5?w=800&q=80&auto=format&fit=crop',
+'عمان - مسقط':'https://images.unsplash.com/photo-1548013146-72479768bada?w=800&q=80&auto=format&fit=crop',
+'مصر - القاهرة':'https://images.unsplash.com/photo-1539768942893-daf53e448371?w=800&q=80&auto=format&fit=crop',
+'مصر - شرم الشيخ':'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80&auto=format&fit=crop',
+'فرنسا - باريس':'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800&q=80&auto=format&fit=crop',
+'إيطاليا - روما':'https://images.unsplash.com/photo-1552832230-0197e9a48d4f?w=800&q=80&auto=format&fit=crop',
+'إيطاليا - البندقية':'https://images.unsplash.com/photo-1514890547357-a9ee288728e0?w=800&q=80&auto=format&fit=crop',
+'بريطانيا - لندن':'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800&q=80&auto=format&fit=crop',
+'ألمانيا - برلين':'https://images.unsplash.com/photo-1560969184-10fe8719e047?w=800&q=80&auto=format&fit=crop',
+'إسبانيا - مدريد':'https://images.unsplash.com/photo-1539037116277-4ea76b2b9bf9?w=800&q=80&auto=format&fit=crop',
+'إسبانيا - برشلونة':'https://images.unsplash.com/photo-1583422409516-289a77efdedd?w=800&q=80&auto=format&fit=crop',
+'اليونان - أثينا':'https://images.unsplash.com/photo-1503174971373-b9f74a8a1408?w=800&q=80&auto=format&fit=crop',
+'النمسا - فيينا':'https://images.unsplash.com/photo-1516550893923-42d28e5677af?w=800&q=80&auto=format&fit=crop',
+'سويسرا - سانت موريتز':'https://images.unsplash.com/photo-1527668752968-14f10aef5b30?w=800&q=80&auto=format&fit=crop',
+'هولندا - أمستردام':'https://images.unsplash.com/photo-1538332576228-eb5b0c5a5b0b?w=800&q=80&auto=format&fit=crop',
+'التشيك - براغ':'https://images.unsplash.com/photo-1541845157-a6d2a100c931?w=800&q=80&auto=format&fit=crop',
+'كرواتيا - دوبروفنيك':'https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=800&q=80&auto=format&fit=crop',
+'اليابان - طوكيو':'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=800&q=80&auto=format&fit=crop',
+'اليابان - كيوتو':'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=800&q=80&auto=format&fit=crop',
+'كوريا الجنوبية - سيول':'https://images.unsplash.com/photo-1517154421773-042b53c0c9d9?w=800&q=80&auto=format&fit=crop',
+'هونغ كونغ':'https://images.unsplash.com/photo-1536599018102-9f803c140fc1?w=800&q=80&auto=format&fit=crop',
+'سنغافورة':'https://images.unsplash.com/photo-1525625293386-3f8f5d8a5b0a?w=800&q=80&auto=format&fit=crop',
+'تايلاند - بانكوك':'https://images.unsplash.com/photo-1563492065599-3520f775eeed?w=800&q=80&auto=format&fit=crop',
+'تايلاند - بوكيت':'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=800&q=80&auto=format&fit=crop',
+'الهند - مومباي':'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800&q=80&auto=format&fit=crop',
+'المغرب - مراكش':'https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=800&q=80&auto=format&fit=crop',
+'المغرب - الدار البيضاء':'https://images.unsplash.com/photo-1553603227-2358aabe821e?w=800&q=80&auto=format&fit=crop',
+'جنوب أفريقيا - كيب تاون':'https://images.unsplash.com/photo-1516026672322-bc52d61a9e14?w=800&q=80&auto=format&fit=crop',
+'موريشيوس':'https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=800&q=80&auto=format&fit=crop',
+'أمريكا - نيويورك':'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=800&q=80&auto=format&fit=crop',
+'أمريكا - لوس أنجلوس':'https://images.unsplash.com/photo-1444723121867-7a241cacace9?w=800&q=80&auto=format&fit=crop',
+'أمريكا - لاس فيغاس':'https://images.unsplash.com/photo-1600011689032-8c628bbca1d1?w=800&q=80&auto=format&fit=crop',
+'المكسيك - كانكون':'https://images.unsplash.com/photo-1510414842594-a814c000a8e1?w=800&q=80&auto=format&fit=crop',
+'البرازيل - ريو':'https://images.unsplash.com/photo-1483729558449-eafc7f7e3a3f?w=800&q=80&auto=format&fit=crop',
+'كندا - بانف':'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80&auto=format&fit=crop',
+'أستراليا - سيدني':'https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?w=800&q=80&auto=format&fit=crop',
+'أستراليا - ملبورن':'https://images.unsplash.com/photo-1523482580672-f109ba6a4c1a?w=800&q=80&auto=format&fit=crop'
 };
 
 const DESTS=[
@@ -248,13 +245,12 @@ const DESTS=[
 ];
 
 const HOTELS={
-'الإمارات - دبي':['Burj Al Arab Jumeirah - 5 نجوم','【entity-Atlantis The Palm¦canonical_name=Atlantis The Palm】 - 5 نجوم','Address Downtown - 5 نجوم','Rixos Premium Dubai - 5 نجوم','Hilton Dubai Palm - 5 نجوم','Sofitel Dubai Downtown - 5 نجوم','Jumeirah Beach Hotel - 5 نجوم','One&Only Royal Mirage - 5 نجوم','W Dubai - 5 نجوم','Marriott Marquis - 5 نجوم'],
-'فرنسا - باريس':['Four Seasons George V - 5 نجوم','Ritz Paris - 5 نجوم','Hotel Lutetia - 5 نجوم','Le Meurice - 5 نجوم','Pullman Paris Tour Eiffel - 4 نجوم'],
-'إيطاليا - روما':['Hotel de Russie - 5 نجوم','The St. Regis Rome - 5 نجوم','Hotel Eden - 5 نجوم','Baglioni Hotel Regina - 5 نجوم','Hotel Artemide - 4 نجوم'],
-'بريطانيا - لندن':['The Savoy - 5 نجوم','Claridge’s - 5 نجوم','The Ritz London - 5 نجوم','Shangri-La The Shard - 5 نجوم','The Langham - 5 نجوم']
+'الإمارات - دبي':['Burj Al Arab Jumeirah - 5 نجوم','Atlantis The Palm - 5 نجوم','Address Downtown - 5 نجوم','Rixos Premium Dubai - 5 نجوم','Hilton Dubai Palm - 5 نجوم'],
+'فرنسا - باريس':['Four Seasons George V - 5 نجوم','Ritz Paris - 5 نجوم','Hotel Lutetia - 5 نجوم','Le Meurice - 5 نجوم'],
+'إيطاليا - روما':['Hotel de Russie - 5 نجوم','The St. Regis Rome - 5 نجوم','Hotel Eden - 5 نجوم'],
+'بريطانيا - لندن':['The Savoy - 5 نجوم','Claridge’s - 5 نجوم','The Ritz London - 5 نجوم']
 };
 function hotelListFor(dest){ if(HOTELS[dest]) return HOTELS[dest]; return ['فندق فاخر 5 نجوم - وسط المدينة','منتجع 5 نجوم - على الشاطئ','فندق بوتيك 4 نجوم - المدينة القديمة','فندق 4 نجوم - قريب من المعالم','فندق 3 نجوم - نظيف وممتاز للعائلات']; }
-
 const cats={all:'الكل',arab:'دول عربية',europe:'أوروبا',asia:'آسيا',america:'أمريكا',africa:'أفريقيا',oceania:'أوقيانوسيا'};
 let activeCat='all';
 function renderFilters(){ document.getElementById('filters').innerHTML=Object.keys(cats).map(k=>`<button class="${activeCat===k?'active':''}" onclick="activeCat='${k}';render()">${cats[k]}</button>`).join(''); }
@@ -266,12 +262,11 @@ let list=DESTS.filter(d=> (activeCat==='all'||d.cat===activeCat) && (cf==='all'|
 if(!list.length) list=DESTS.filter(d=>d.cat===activeCat||activeCat==='all');
 document.getElementById('destGrid').innerHTML=list.map(d=>`
 <div class="card" onclick="openDest('${d.name}')">
-<img src="${IMGS[d.name]||'logo.jpg'}" onerror="this.src='logo.jpg'" alt="${d.name}">
+<img src="${IMGS[d.name]}" alt="${d.name}">
 <div class="body"><h3>${d.name}</h3><div class="stars">${'★'.repeat(d.stars)}</div><p>${d.desc}</p><span class="badge">شوف الفنادق ←</span></div>
 </div>`).join('');
-// فنادق - نعرض أول 12 وجهة حسب البحث
 let hHtml='';
-list.slice(0,12).forEach(d=>{ hotelListFor(d.name).slice(0,3).forEach(h=>{ hHtml+=`<div class="card" onclick="openHotel('${d.name}','${h}')"><img src="${IMGS[d.name]}" onerror="this.src='logo.jpg'"><div class="body"><h3>${h}</h3><p>${d.name} • إفطار • واي فاي • موقع ممتاز</p><span class="badge">تفاصيل</span></div></div>`; }); });
+list.slice(0,12).forEach(d=>{ hotelListFor(d.name).slice(0,3).forEach(h=>{ hHtml+=`<div class="card" onclick="openHotel('${d.name}','${h}')"><img src="${IMGS[d.name]}"><div class="body"><h3>${h}</h3><p>${d.name} • إفطار • واي فاي • موقع ممتاز</p><span class="badge">تفاصيل</span></div></div>`; }); });
 document.getElementById('hotelGrid').innerHTML=hHtml||'<p>لا توجد فنادق مطابقة - جرّب بحث آخر.</p>';
 }
 function openDest(name){
@@ -289,7 +284,7 @@ const t=`مرحبا Five Oceans، بدي أصمم رحلة:%0Aالاسم: ${docu
 window.open('https://wa.me/972522404775?text='+encodeURIComponent(t),'_blank');
 }
 function visaCheck(){ const v=document.getElementById('visaInput').value.trim(); document.getElementById('visaOut').innerHTML=v?`للاستفسار عن تأشيرة <b>${v}</b>، ابعتلنا على الواتساب واسم البلد، وبنجهزلك قائمة الأوراق المطلوبة والخطوات.`:'اكتب اسم البلد لعرض الخطوات.'; }
-function setLang(l){ if(l==='he'){document.documentElement.dir='rtl';alert('النسخة العبرية والإنجليزية بتتفعّل من الواتساب - ابعتلنا وبنبعتلك التفاصيل بلغتك.');} if(l==='en'){alert('English version available on WhatsApp - message us and we will send details in English.');} if(l==='ar'){document.documentElement.dir='rtl';} }
+function setLang(l){ if(l==='he'){alert('النسخة العبرية والإنجليزية بتتفعّل من الواتساب - ابعتلنا وبنبعتلك التفاصيل بلغتك.');} if(l==='en'){alert('English version available on WhatsApp - message us and we will send details in English.');} }
 render();
 </script>
 </body>
