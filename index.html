@@ -3,38 +3,37 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Five Oceans | فنادق ورحلات حول العالم</title>
+<title>Five Oceans | كل فنادق العالم - 3 نجوم وما فوق</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
-:root{--black:#0e0e0e;--dark:#171717;--card:#1e1e1e;--cream:#f5f1e8;--cream2:#e8e0d0;--taupe:#c8b89a;--green:#1e3a34;--green2:#2a4a42;--grey:#a8a8a8;--line:#2a2a2a}
+:root{--black:#0e0e0e;--card:#1e1e1e;--cream:#f5f1e8;--taupe:#c8b89a;--green:#1e3a34;--grey:#a8a8a8;--line:#2a2a2a}
 body{background:var(--black);color:var(--cream);overflow-x:hidden}
 a{text-decoration:none}
-.topbar{background:#000;padding:8px 5%;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#ccc;letter-spacing:.5px}
+.topbar{background:#000;padding:8px 5%;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#ccc}
 .lang-btns{display:flex;gap:6px}
 .lang-btns button{cursor:pointer;padding:5px 12px;border-radius:20px;border:1px solid #444;background:transparent;color:#ddd;font-weight:700;font-size:12px}
 .lang-btns button.active{background:var(--cream);color:#000}
-header{position:sticky;top:0;z-index:100;background:rgba(14,14,14,.97);backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;padding:12px 5%;border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:100;background:rgba(14,14,14,.97);display:flex;justify-content:space-between;align-items:center;padding:12px 5%;border-bottom:1px solid var(--line)}
 .logo{display:flex;align-items:center;gap:12px}
 .logo img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--taupe)}
-.logo-text span{font-family:'Playfair Display',serif;font-size:24px;font-weight:900;letter-spacing:1px;display:block;line-height:1}
+.logo-text span{font-family:'Playfair Display',serif;font-size:24px;font-weight:900;display:block;line-height:1}
 .logo-text small{font-size:10px;letter-spacing:3px;color:var(--taupe)}
 nav{display:flex;gap:22px;font-weight:600;font-size:14px}
 nav a{color:var(--cream)}
-nav a:hover{color:var(--taupe)}
 .btn{background:var(--cream);color:#000!important;padding:11px 22px;border-radius:8px;font-weight:800;display:inline-block;border:none;cursor:pointer;font-size:14px}
 .btn-dark{background:var(--green);color:#fff!important}
 .btn-outline{background:transparent;color:var(--cream)!important;border:1px solid var(--taupe)}
 .hero{position:relative;min-height:560px;display:flex;align-items:center;justify-content:center;text-align:center;padding:50px 15px;overflow:hidden}
 .hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1600&q=80') center/cover}
 .hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.55),rgba(0,0,0,.75),rgba(14,14,14,1))}
-.hero-content{position:relative;z-index:2;max-width:900px;width:100%}
+.hero-content{position:relative;z-index:2;max-width:950px;width:100%}
 .hero-eyebrow{color:var(--taupe);letter-spacing:4px;font-size:12px;font-weight:800}
 .hero h1{font-family:'Playfair Display',serif;font-size:52px;line-height:1.2;margin:14px 0}
 .hero h1 em{color:var(--taupe);font-style:normal}
-.hero p{color:#ddd;max-width:620px;margin:0 auto}
-.search-card{background:#fff;color:#111;border-radius:14px;padding:18px;display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:10px;margin-top:28px;text-align:right}
+.hero p{color:#ddd;max-width:680px;margin:0 auto}
+.search-card{background:#fff;color:#111;border-radius:14px;padding:18px;display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:10px;margin-top:28px;text-align:right}
 .search-card label{font-size:11px;font-weight:800;color:#666;display:block;margin-bottom:4px}
 .search-card input,.search-card select{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-weight:600;background:#fafafa;color:#111}
 .search-card button{background:var(--green);color:#fff;border:none;padding:12px 24px;border-radius:8px;font-weight:900;cursor:pointer}
@@ -49,26 +48,22 @@ nav a:hover{color:var(--taupe)}
 .filters button.active{background:var(--cream);color:#000}
 .count{color:var(--taupe);font-size:13px;margin-bottom:16px;font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
-.card{background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--line);cursor:pointer;transition:.25s}
+.card{background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--line);cursor:pointer}
 .card:hover{transform:translateY(-5px);border-color:#444}
 .card img{width:100%;height:200px;object-fit:cover;display:block}
 .card-body{padding:16px}
-.card-top{display:flex;justify-content:space-between;align-items:start;gap:10px}
 .card-top h3{font-size:18px;line-height:1.3}
-.stars{color:#d4af6a;font-size:13px;white-space:nowrap}
+.stars{color:#d4af6a;font-size:13px}
 .card-body .loc{color:#aaa;font-size:13px;margin:6px 0}
 .card-body .desc{color:#ccc;font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
 .tags span{background:#0e0e0e;border:1px solid #333;padding:4px 9px;border-radius:20px;font-size:11px;color:#ddd}
 .card-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #2a2a2a;padding-top:12px;margin-top:12px}
 .card-foot b{color:var(--taupe);font-size:13px}
-.card-foot span{font-size:12px;color:#aaa}
 .dest-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
 .dest-card{position:relative;border-radius:16px;overflow:hidden;height:180px;cursor:pointer;border:1px solid var(--line)}
 .dest-card img{width:100%;height:100%;object-fit:cover}
 .dest-card div{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85),transparent);display:flex;flex-direction:column;justify-content:flex-end;padding:14px}
-.dest-card h3{font-size:18px}
-.dest-card p{font-size:12px;color:#ddd}
 .visa-compact{max-width:900px;margin:auto;background:#1e1e1e;border:1px solid #2a2a2a;border-radius:16px;padding:24px}
 .visa-compact input,.visa-compact select{width:100%;padding:13px;margin:8px 0;border:1px solid #333;border-radius:10px;background:#0e0e0e;color:#fff}
 .visa-result{margin-top:12px;background:#0e0e0e;border:1px solid #333;border-radius:12px;padding:16px;display:none}
@@ -80,7 +75,7 @@ nav a:hover{color:var(--taupe)}
 .trust i{font-size:26px;color:var(--taupe);margin-bottom:10px}
 .form-box{max-width:760px;margin:auto;background:#1e1e1e;border:1px solid #2a2a2a;border-radius:18px;padding:28px}
 .form-box input,.form-box select,.form-box textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #333;border-radius:10px;background:#0e0e0e;color:#fff}
-.form-box label{font-weight:700;color:var(--cream2);font-size:14px}
+.form-box label{font-weight:700;font-size:14px}
 .comment-box{max-width:760px;margin:0 auto 24px;background:#1e1e1e;border:1px solid #2a2a2a;border-radius:18px;padding:24px}
 .comment-box input,.comment-box textarea,.comment-box select{width:100%;padding:12px;margin:8px 0;border:1px solid #333;border-radius:10px;background:#0e0e0e;color:#fff}
 .comment-card{background:#1e1e1e;border:1px solid #2a2a2a;border-radius:16px;padding:18px;margin-bottom:12px}
@@ -102,35 +97,31 @@ footer{background:#000;padding:44px 5% 20px;border-top:1px solid #222}
 </style>
 </head>
 <body>
-
 <div class="topbar"><span>FIVE OCEANS — TRAVEL & HOTELS</span><div class="lang-btns"><button class="active" onclick="setLang('ar',this)">العربية</button><button onclick="setLang('he',this)">עברית</button><button onclick="setLang('en',this)">English</button></div></div>
-
 <header>
 <div class="logo"><img src="logo.jpg" onerror="this.onerror=null;this.src='https://scontent.cdninstagram.com/v/t51.82787-19/945581704_17962225671267923_1287849667044627348_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=104&ig_cache_key=GIhuXDhT5oKQjNA-AJTTTOhyXN8RbmNDAQAB1501500j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=x9x6ujqqWK0Q7kNvwG8e-uo&_nc_oc=Adoth6GW5yx89n3P6bWZgGLJXWmsc35mQoBnVGvpMJz3fDw_PNT5PXghFT3BdU3E-sLwBxc3SasRsqUYJz0CR-v_&_nc_ad=z-m&_nc_cid=0&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_gid=wdLdllm_NS8zNeclpJLV6w&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQWgXEjg-Yt3rwNYLcvi6w6tk9pyp-sPi_ab79oFpVNfDg&oe=6B1F556F'" alt="Five Oceans"><div class="logo-text"><span>Five Oceans</span><small>TRAVEL • HOTELS • EXPERIENCES</small></div></div>
-<nav><a href="#hotels" data-i="navHotels">فنادق</a><a href="#dest" data-i="navDest">وجهات</a><a href="#visa" data-i="navVisa">فيزا - خدمة إضافية</a><a href="#reviews" data-i="navRev">آراء المسافرين</a><a href="#insta">انستا</a></nav>
-<a class="btn" href="https://wa.me/972522404775" data-i="bookNow">استفسر الآن</a>
+<nav><a href="#hotels">فنادق</a><a href="#dest">وجهات</a><a href="#visa">فيزا - خدمة إضافية</a><a href="#reviews">آراء المسافرين</a><a href="#insta">انستا</a></nav>
+<a class="btn" href="https://wa.me/972522404775">استفسر الآن</a>
 </header>
-
 <section class="hero"><div class="hero-bg"></div><div class="hero-overlay"></div>
 <div class="hero-content">
-<div class="hero-eyebrow" data-i="heroEyebrow">FIVE OCEANS — EST. FOR TRAVELLERS</div>
-<h1 data-i="heroTitle">دور على الفندق.<br><em>واكتشف الرحلة.</em></h1>
-<p data-i="heroSub">اكتب اسم بلد أو فندق - وشوف الصور، النجوم، المميزات، والوصف الكامل قبل ما تحجز. السعر والتوفر حسب تاريخك والفندق، وبنشرحلك سياسة الإلغاء قبل التأكيد.</p>
+<div class="hero-eyebrow">FIVE OCEANS — ALL HOTELS 3 STARS AND UP</div>
+<h1>دور على الفندق.<br><em>واكتشف الرحلة.</em></h1>
+<p>كل فنادق العالم من 3 نجوم وما فوق - اكتب اسم بلد أو فندق وشوف الصور، النجوم، المميزات والوصف الكامل. السعر والتوفر حسب تاريخك.</p>
 <div class="search-card">
-<div><label data-i="s1">وين بدك تروح؟</label><input id="searchInput" placeholder="دبي، باريس، اليابان، Atlantis..." oninput="doSearch()"></div>
-<div><label data-i="s2">البلد</label><select id="countrySelect" onchange="doSearch()"><option value="الكل">كل البلاد</option></select></div>
-<div><label data-i="s3">عدد النجوم</label><select id="starSelect" onchange="doSearch()"><option value="0">كل النجوم</option><option value="5">5 نجوم</option><option value="4">4 نجوم وأكثر</option><option value="3">3 نجوم وأكثر</option></select></div>
-<button onclick="doSearch()" data-i="searchBtn">ابحث 🔍</button>
+<div><label>وين بدك تروح؟</label><input id="searchInput" placeholder="دبي، باريس، 【entity-Hilton¦canonical_name=Hilton】، 【entity-Marriott¦canonical_name=Marriott】، Atlantis..." oninput="doSearch()"></div>
+<div><label>البلد</label><select id="countrySelect" onchange="doSearch()"><option value="الكل">كل البلاد</option></select></div>
+<div><label>عدد النجوم</label><select id="starSelect" onchange="doSearch()"><option value="0">كل النجوم (3+)</option><option value="5">5 نجوم</option><option value="4">4 نجوم وأكثر</option><option value="3">3 نجوم وأكثر</option></select></div>
+<button onclick="doSearch()">ابحث 🔍</button>
 </div>
-<div class="quick"><button onclick="quick('دبي')">دبي</button><button onclick="quick('باريس')">باريس</button><button onclick="quick('اليابان')">اليابان</button><button onclick="quick('إيطاليا')">إيطاليا</button><button onclick="quick('تايلاند')">تايلاند</button><button onclick="quick('اليونان')">اليونان</button></div>
+<div class="quick"><button onclick="quick('دبي')">دبي</button><button onclick="quick('باريس')">باريس</button><button onclick="quick('اليابان')">اليابان</button><button onclick="quick('إيطاليا')">إيطاليا</button><button onclick="quick('تايلاند')">تايلاند</button><button onclick="quick('Hilton')">Hilton</button><button onclick="quick('Marriott')">Marriott</button></div>
 </div>
 </section>
-
 <section class="section" id="hotels">
-<h2 data-i="hotelsTitle">فنادق <em>مختارة بعناية</em></h2>
-<p class="sub" data-i="hotelsSub">اضغط على أي فندق لتشوف تفاصيله كاملة - صور، نجوم، مميزات، ووصف. بدون أسعار معروضة، السعر حسب تاريخك.</p>
+<h2>فنادق <em>من كل العالم - 3 نجوم وما فوق</em></h2>
+<p class="sub">اضغط على أي فندق لتشوف تفاصيله كاملة. ما فيه فنادق نجمة ونجمتين - كله 3 و 4 و 5 نجوم.</p>
 <div class="filters" id="regionFilters">
-<button class="active" onclick="setRegion('الكل',this)" data-i="fAll">الكل</button>
+<button class="active" onclick="setRegion('الكل',this)">الكل</button>
 <button onclick="setRegion('الشرق الأوسط',this)">الشرق الأوسط</button>
 <button onclick="setRegion('أوروبا',this)">أوروبا</button>
 <button onclick="setRegion('آسيا',this)">آسيا</button>
@@ -141,68 +132,62 @@ footer{background:#000;padding:44px 5% 20px;border-top:1px solid #222}
 <div class="count" id="countLabel"></div>
 <div class="grid" id="hotelsGrid"></div>
 </section>
-
 <section class="section" id="dest" style="background:#141414">
-<h2 data-i="destTitle">وجهات <em>حسب البلد</em></h2>
-<p class="sub" data-i="destSub">اختر بلد - وبيطلعلك فنادقه ووضع الفيزا لحامل الجواز الإسرائيلي. بس البلاد المسموحة معروضة.</p>
+<h2>وجهات <em>حسب البلد</em></h2>
+<p class="sub">اختر بلد - وبيطلعلك فنادقه ووضع الفيزا.</p>
 <input id="destSearch" placeholder="ابحث عن بلد... مثال: فرنسا، اليابان، أمريكا" oninput="renderDest()" style="width:100%;max-width:500px;padding:13px;border:1px solid #333;border-radius:10px;background:#0e0e0e;color:#fff;margin-bottom:20px">
 <div class="dest-grid" id="destGrid"></div>
 </section>
-
 <section class="section" style="background:#141414">
-<h2 data-i="whyTitle">ليش <em>Five Oceans</em>؟</h2>
+<h2>ليش <em>Five Oceans</em>؟</h2>
 <div class="trust">
-<div><i class="fa-solid fa-hotel"></i><h3 data-i="w1">فنادق حقيقية بتفاصيلها</h3><p data-i="w1d">صور، نجوم، مميزات ووصف - مش بس اسم.</p></div>
-<div><i class="fa-solid fa-magnifying-glass"></i><h3 data-i="w2">بحث حقيقي</h3><p data-i="w2d">دور بالبلد، بالفندق، أو بعدد النجوم.</p></div>
-<div><i class="fa-solid fa-handshake"></i><h3 data-i="w3">كلام واضح</h3><p data-i="w3d">السعر والتوفر وسياسة الإلغاء - بنشرحها قبل الدفع، مش بعد.</p></div>
-<div><i class="fa-solid fa-plane"></i><h3 data-i="w4">رحلة كاملة</h3><p data-i="w4d">فندق + طيران + تنقلات + جولات، مش بس حجز غرفة.</p></div>
+<div><i class="fa-solid fa-hotel"></i><h3>فنادق حقيقية بتفاصيلها</h3><p>صور، نجوم، مميزات ووصف - مش بس اسم.</p></div>
+<div><i class="fa-solid fa-magnifying-glass"></i><h3>بحث حقيقي</h3><p>دور بالبلد، بالفندق، أو بعدد النجوم.</p></div>
+<div><i class="fa-solid fa-handshake"></i><h3>كلام واضح</h3><p>السعر والتوفر وسياسة الإلغاء - بنشرحها قبل الدفع.</p></div>
+<div><i class="fa-solid fa-plane"></i><h3>رحلة كاملة</h3><p>فندق + طيران + تنقلات + جولات.</p></div>
 </div>
 </section>
-
 <section class="section" id="custom">
-<h2 data-i="customTitle">صمم <em>رحلتك</em></h2>
+<h2>صمم <em>رحلتك</em></h2>
 <div class="form-box">
-<label data-i="cName">الاسم</label><input id="fName" placeholder="الاسم الكامل">
-<label data-i="cPhone">رقم الواتساب</label><input id="fPhone" placeholder="05xxxxxxxx">
-<label data-i="cDest">البلد / الفندق اللي عجبك</label><input id="fDest" placeholder="مثال: 【entity-Atlantis The Palm¦canonical_name=Atlantis The Palm】 - دبي">
-<label data-i="cBudget">الميزانية التقريبية</label><select id="fBudget"><option>أقل من 3000 شيكل</option><option>3000 - 5000 شيكل</option><option>5000 - 8000 شيكل</option><option>فوق 8000 شيكل</option><option>أفضل سعر متوفر</option></select>
-<label data-i="cMsg">شو بدك تتضمن الرحلة؟</label><textarea id="fMsg" rows="3" placeholder="فندق، طيران، تنقلات، جولات..."></textarea>
-<button class="btn btn-dark" style="width:100%;font-size:17px" onclick="sendCustom()" data-i="cBtn">اطلب عرضك الخاص</button>
+<label>الاسم</label><input id="fName" placeholder="الاسم الكامل">
+<label>رقم الواتساب</label><input id="fPhone" placeholder="05xxxxxxxx">
+<label>البلد / الفندق اللي عجبك</label><input id="fDest" placeholder="مثال: 【entity-Atlantis The Palm¦canonical_name=Atlantis The Palm】 - دبي">
+<label>الميزانية التقريبية</label><select id="fBudget"><option>أقل من 3000 شيكل</option><option>3000 - 5000 شيكل</option><option>5000 - 8000 شيكل</option><option>فوق 8000 شيكل</option><option>أفضل سعر متوفر</option></select>
+<label>شو بدك تتضمن الرحلة؟</label><textarea id="fMsg" rows="3" placeholder="فندق، طيران، تنقلات، جولات..."></textarea>
+<button class="btn btn-dark" style="width:100%;font-size:17px" onclick="sendCustom()">اطلب عرضك الخاص</button>
 </div>
 </section>
-
 <section class="section" id="reviews" style="background:#141414">
-<h2 data-i="revTitle">آراء <em>المسافرين</em></h2>
-<p class="sub" data-i="revSub">تجارب حقيقية من رحلات - فنادق، جولات، وتنظيم.</p>
+<h2>آراء <em>المسافرين</em></h2>
+<p class="sub">تجارب حقيقية من رحلات - فنادق، جولات، وتنظيم.</p>
 <div class="comment-box">
-<label data-i="comName">الاسم</label><input id="comName" placeholder="الاسم">
-<label data-i="comDest">وين سافرت؟</label><input id="comDestIn" placeholder="مثال: دبي، باريس، اليابان...">
-<label data-i="comRate">التقييم</label><select id="comRate"><option value="★★★★★">★★★★★ - ممتاز</option><option value="★★★★☆">★★★★☆ - جيد جداً</option><option value="★★★☆☆">★★★☆☆ - جيد</option></select>
-<label data-i="comText">احكي عن رحلتك</label><textarea id="comText" rows="3" placeholder="كيف كانت الرحلة؟ الفندق؟ التنظيم؟"></textarea>
-<button class="btn" style="width:100%" onclick="addComment()" data-i="comBtn">انشر رأيك ✍️</button>
+<label>الاسم</label><input id="comName" placeholder="الاسم">
+<label>وين سافرت؟</label><input id="comDestIn" placeholder="مثال: دبي، باريس، اليابان...">
+<label>التقييم</label><select id="comRate"><option value="★★★★★">★★★★★ - ممتاز</option><option value="★★★★☆">★★★★☆ - جيد جداً</option><option value="★★★☆☆">★★★☆☆ - جيد</option></select>
+<label>احكي عن رحلتك</label><textarea id="comText" rows="3" placeholder="كيف كانت الرحلة؟ الفندق؟ التنظيم؟"></textarea>
+<button class="btn" style="width:100%" onclick="addComment()">انشر رأيك ✍️</button>
 </div>
 <div id="commentsList" style="max-width:760px;margin:auto">
-<div class="comment-card"><b>أحمد • دبي - 【entity-Atlantis The Palm¦canonical_name=Atlantis The Palm】</b> <span style="color:#d4af6a">★★★★★</span><p style="margin-top:8px;color:#ccc">الفندق كان بالزبط زي الصور بالموقع، والتنظيم من المطار للفندق كان مريح جداً. أحلى رحلة عملناها.</p><div style="color:#888;font-size:12px">قبل يومين • رحلة عائلية</div></div>
-<div class="comment-card"><b>سارة • باريس - The Ritz Paris</b> <span style="color:#d4af6a">★★★★★</span><p style="margin-top:8px;color:#ccc">حبيت إني قدرت أشوف تفاصيل الفندق قبل ما أحجز، والموقع كان واضح - ساعدوني أختار غرفة بتطل على برج إيفل.</p><div style="color:#888;font-size:12px">قبل أسبوع • شهر عسل</div></div>
-<div class="comment-card"><b>يوسف • اليابان - The Ritz-Carlton Tokyo</b> <span style="color:#d4af6a">★★★★☆</span><p style="margin-top:8px;color:#ccc">طوكيو تجربة بتجنن، والجولات اللي نظموها كانت مرتبة. بنصح أي حدا بده اليابان يحجز معهم.</p><div style="color:#888;font-size:12px">قبل أسبوعين • رحلة أصدقاء</div></div>
+<div class="comment-card"><b>أحمد • دبي - 【entity-Atlantis The Palm¦canonical_name=Atlantis The Palm】</b> <span style="color:#d4af6a">★★★★★</span><p style="margin-top:8px;color:#ccc">الفندق كان بالزبط زي الصور بالموقع، والتنظيم من المطار للفندق كان مريح جداً.</p><div style="color:#888;font-size:12px">قبل يومين • رحلة عائلية</div></div>
+<div class="comment-card"><b>سارة • باريس - The Ritz Paris</b> <span style="color:#d4af6a">★★★★★</span><p style="margin-top:8px;color:#ccc">حبيت إني قدرت أشوف تفاصيل الفندق قبل ما أحجز.</p><div style="color:#888;font-size:12px">قبل أسبوع • شهر عسل</div></div>
+<div class="comment-card"><b>يوسف • اليابان - The Ritz-Carlton Tokyo</b> <span style="color:#d4af6a">★★★★☆</span><p style="margin-top:8px;color:#ccc">طوكيو تجربة بتجنن، والجولات كانت مرتبة.</p><div style="color:#888;font-size:12px">قبل أسبوعين • رحلة أصدقاء</div></div>
 </div>
 </section>
-
 <section class="section" id="visa">
-<h2 data-i="visaTitle">فيزا <em>- خدمة إضافية</em> 🛂</h2>
-<p class="sub" data-i="visaSub">احنا مكتب سفر وسياحة أولاً. الفيزا خدمة إضافية بنساعدك فيها - اكتب اسم البلد لتعرف هل بدك فيزا أو لا. قوانين الفيزا بتتغير، أكد معنا على واتساب قبل الحجز.</p>
+<h2>فيزا <em>- خدمة إضافية</em> 🛂</h2>
+<p class="sub">احنا مكتب سفر وسياحة أولاً. الفيزا خدمة إضافية - اكتب اسم البلد لتعرف هل بدك فيزا أو لا.</p>
 <div class="visa-compact">
-<label data-i="visaLabel">اكتب اسم البلد:</label>
+<label>اكتب اسم البلد:</label>
 <input id="visaSearch" placeholder="مثال: أمريكا، اليابان، تايلاند، الهند..." oninput="checkVisa()">
 <select id="visaSelect" onchange="checkVisaSelect()"><option value="">-- أو اختر من القائمة --</option></select>
 <div id="visaResult" class="visa-result"></div>
-<p style="font-size:12px;color:#aaa;margin-top:12px" data-i="visaNote">معلومات للاسترشاد فقط. القرار النهائي للسفارة / سلطات الحدود.</p>
+<p style="font-size:12px;color:#aaa;margin-top:12px">معلومات للاسترشاد فقط. القرار النهائي للسفارة / سلطات الحدود.</p>
 </div>
 </section>
-
 <section class="section" id="insta" style="background:#000">
-<h2 data-i="instaTitle">من <em>انستا</em> - رحلات حقيقية</h2>
-<div style="text-align:center;margin-bottom:22px"><a class="btn btn-outline" href="https://www.instagram.com/five.oceans5" target="_blank"><i class="fa-brands fa-instagram"></i> @five.oceans5 - <span data-i="follow">تابعنا</span></a></div>
+<h2>من <em>انستا</em> - رحلات حقيقية</h2>
+<div style="text-align:center;margin-bottom:22px"><a class="btn btn-outline" href="https://www.instagram.com/five.oceans5" target="_blank"><i class="fa-brands fa-instagram"></i> @five.oceans5 - تابعنا</a></div>
 <div class="insta-grid-embed">
 <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Dgr4RyzthYj/" data-instgrm-version="14" style="background:#000;border:1px solid #333;border-radius:16px;padding:0;margin:0"></blockquote>
 <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DgsPwr8Nz0c/" data-instgrm-version="14" style="background:#000;border:1px solid #333;border-radius:16px;padding:0;margin:0"></blockquote>
@@ -213,52 +198,177 @@ footer{background:#000;padding:44px 5% 20px;border-top:1px solid #222}
 </div>
 <script async src="//www.instagram.com/embed.js"></script>
 </section>
-
 <footer>
 <div class="foot">
-<div><div class="logo"><img src="logo.jpg" alt="Five Oceans" style="width:44px;height:44px"><div class="logo-text"><span style="font-size:20px">Five Oceans</span></div></div><p style="color:#ccc;margin-top:10px;font-size:14px" data-i="foot1">مكتب سفر وسياحة - فنادق، رحلات، وتجارب حول العالم.</p></div>
-<div><h3 style="color:var(--taupe)" data-i="foot2">تواصل معنا</h3><a href="https://wa.me/972522404775"><i class="fa-brands fa- whatsapp"></i> واتساب: +972 52-240-4775</a><a href="https://www.instagram.com/five.oceans5"><i class="fa-brands fa-instagram"></i> انستا: @five.oceans5</a></div>
-<div><h3 style="color:var(--taupe)" data-i="foot3">ساعات العمل</h3><p style="color:#ccc;font-size:14px">السبت - الخميس: 9 - 9<br>واتساب: متاح للاستفسار</p></div>
+<div><div class="logo"><img src="logo.jpg" alt="Five Oceans" style="width:44px;height:44px"><div class="logo-text"><span style="font-size:20px">Five Oceans</span></div></div><p style="color:#ccc;margin-top:10px;font-size:14px">مكتب سفر وسياحة - فنادق، رحلات، وتجارب حول العالم.</p></div>
+<div><h3 style="color:var(--taupe)">تواصل معنا</h3><a href="https://wa.me/972522404775"><i class="fa-brands fa- whatsapp"></i> واتساب: +972 52-240-4775</a><a href="https://www.instagram.com/five.oceans5"><i class="fa-brands fa-instagram"></i> انستا: @five.oceans5</a></div>
+<div><h3 style="color:var(--taupe)">ساعات العمل</h3><p style="color:#ccc;font-size:14px">السبت - الخميس: 9 - 9<br>واتساب: متاح للاستفسار</p></div>
 </div>
 <p style="text-align:center;color:#888;margin-top:22px;font-size:13px">© 2026 Five Oceans</p>
 </footer>
-
 <a class="whats" href="https://wa.me/972522404775"><i class="fa-brands fa- whatsapp"></i></a>
-
-<div class="modal" id="hotelModal" onclick="if(event.target===this)closeModal()"><div class="modal-box"><button class="close" onclick="closeModal()">×</button><img id="mImg" src=""><div class="modal-body"><div style="display:flex;justify-content:space-between;align-items:start;gap:12px"><h2 id="mName"></h2><span id="mStars" style="color:#d4af6a"></span></div><p id="mLoc" style="color:#aaa;margin:6px 0"></p><p id="mDesc" style="color:#ddd;line-height:1.7;margin:10px 0"></p><h4 style="margin-top:14px" data-i="mAmen">مميزات الفندق</h4><div class="amen" id="mAmen"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn btn-dark" onclick="bookHotel()" data-i="mBook">تحقق من التوفر - واتساب</button><button class="btn btn-outline" onclick="closeModal()" data-i="mClose">إغلاق</button></div><p style="font-size:12px;color:#888;margin-top:12px" data-i="mNote">السعر والتوفر حسب تاريخك. سياسة الإلغاء حسب الفندق - بنشرحها قبل التأكيد.</p></div></div></div>
-
+<div class="modal" id="hotelModal" onclick="if(event.target===this)closeModal()"><div class="modal-box"><button class="close" onclick="closeModal()">×</button><img id="mImg" src=""><div class="modal-body"><div style="display:flex;justify-content:space-between;align-items:start;gap:12px"><h2 id="mName"></h2><span id="mStars" style="color:#d4af6a"></span></div><p id="mLoc" style="color:#aaa;margin:6px 0"></p><p id="mDesc" style="color:#ddd;line-height:1.7;margin:10px 0"></p><h4 style="margin-top:14px">مميزات الفندق</h4><div class="amen" id="mAmen"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn btn-dark" onclick="bookHotel()">تحقق من التوفر - واتساب</button><button class="btn btn-outline" onclick="closeModal()">إغلاق</button></div><p style="font-size:12px;color:#888;margin-top:12px">السعر والتوفر حسب تاريخك. سياسة الإلغاء حسب الفندق.</p></div></div></div>
 <script>
+const IMG={
+lux:'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80',
+beach:'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80',
+city:'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800&q=80',
+pool:'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=80',
+room:'https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=800&q=80',
+resort:'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=800&q=80',
+mount:'https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=800&q=80'
+};
 const HOTELS=[
-{name:'Atlantis The Palm',country:'الإمارات - دبي',region:'الشرق الأوسط',stars:5,img:'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&q=80',desc:'منتجع أيقوني على نخلة جميرا، مع أكواريوم، حديقة مائية Aquaventure، وشاطئ خاص. مناسب للعائلات ولشهر العسل.',amen:['🏊 مسبح + حديقة مائية','🏖️ شاطئ خاص','🍽️ +20 مطعم','👶 نادي أطفال','💆 سبا','🚗 تنقلات'],visa:'بدون فيزا'},
-{name:' Four Seasons Resort Sharm El Sheikh',country:'مصر',region:'الشرق الأوسط',stars:5,img:'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80',desc:'منتجع على البحر الأحمر، غرف بإطلالة بحر، شعاب مرجانية للسنوركلينغ، وسبا هادئ. مثالي للاسترخاء.',amen:['🏖️ شاطئ خاص','🤿 سنوركلينغ','🏊 مسبح','💆 سبا','🍽️ مطاعم بحرية','👨‍👩‍👧‍👦 عائلي'],visa:'بدون فيزا'},
-{name:'The Ritz Paris',country:'فرنسا - باريس',region:'أوروبا',stars:5,img:'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800&q=80',desc:'فندق تاريخي في ساحة فاندوم، غرف كلاسيكية فاخرة، حديقة داخلية، وسبا 【entity-Chanel¦canonical_name=Chanel】. قلب باريس.',amen:['🛏️ غرف فاخرة','🌿 حديقة','💆 سبا','🍽️ مطعم نجمة ميشلان','📍 قلب باريس','🛎️ خدمة 24/7'],visa:'بدون فيزا'},
-{name:'Hotel de Russie',country:'إيطاليا - روما',region:'أوروبا',stars:5,img:'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=80',desc:'فندق راقي قريب من Via del Corso، حديقة سرية، ومطعم إيطالي أصيل. مشي لمعظم معالم روما.',amen:['🌿 حديقة سرية','🍝 مطعم إيطالي','🏊 مسبح','💆 سبا','📍 قريب من المعالم','🛎️ خدمة ممتازة'],visa:'بدون فيزا'},
-{name:'The Savoy London',country:'بريطانيا - لندن',region:'أوروبا',stars:5,img:'https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=800&q=80',desc:'فندق لندني كلاسيكي على نهر التايمز، غرف بإطلالة نهر، مسرح قريب، وتجربة شاي بعد الظهر.',amen:['🌉 إطلالة نهر','🎭 قريب من المسارح','🍵 شاي بعد الظهر','🏊 مسبح','💆 سبا','📍 كوفنت غاردن'],visa:'فيزا إلكترونية'},
-{name:'Hotel Sacher Wien',country:'النمسا - فيينا',region:'أوروبا',stars:5,img:'https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=800&q=80',desc:'فندق فيينا التاريخي، مشهور بكيكة Sacher الأصلية، غرف كلاسيكية، وقريب من الأوبرا.',amen:['🍰 كافيه Sacher','🎼 قريب من الأوبرا','🛏️ غرف كلاسيكية','💆 سبا','📍 وسط فيينا','🍽️ مطعم'],visa:'بدون فيزا'},
-{name:'Badrutt\'s Palace St. Moritz',country:'سويسرا',region:'أوروبا',stars:5,img:'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=80',desc:'قصر جبلي في سانت موريتز، إطلالة جبال الألب، تزلج شتوي، وسبا فاخر.',amen:['⛷️ تزلج','🏔️ إطلالة جبال','🏊 مسبح داخلي','💆 سبا','🍽️ مطاعم','👨‍👩‍👧‍👦 عائلي'],visa:'بدون فيزا'},
-{name:'Hotel Grande Bretagne Athens',country:'اليونان - أثينا',region:'أوروبا',stars:5,img:'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=800&q=80',desc:'فندق تاريخي بإطلالة على الأكروبوليس، سطح مع مسبح، ومطعم يوناني راقي.',amen:['🏛️ إطلالة أكروبوليس','🏊 مسبح سطح','🍽️ مطعم يوناني','💆 سبا','📍 ساحة سينتاغما','🛎️ خدمة'],visa:'بدون فيزا'},
-{name:'The Ritz-Carlton Tokyo',country:'اليابان - طوكيو',region:'آسيا',stars:5,img:'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=800&q=80',desc:'فندق في أعلى برج Midtown، إطلالة بانورامية على طوكيو وبرج طوكيو، وخدمة يابانية راقية.',amen:['🗼 إطلالة برج طوكيو','🍣 مطعم ياباني','🏊 مسبح','💆 سبا','📍 روبونغي','🛎️ خدمة يابانية'],visa:'بدون فيزا'},
-{name:'Marina Bay Sands',country:'سنغافورة',region:'آسيا',stars:5,img:'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=800&q=80',desc:'أشهر فندق بسنغافورة، مسبح إنفينيتي على السطح، إطلالة على المدينة، وتسوق ومطاعم.',amen:['🏊 مسبح إنفينيتي','🛍️ مول','🍽️ مطاعم','🌃 إطلالة ليلية','👨‍👩‍👧‍👦 عائلي','📍 مارينا باي'],visa:'بدون فيزا'},
-{name:'Mandarin Oriental Bangkok',country:'تايلاند',region:'آسيا',stars:5,img:'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=800&q=80',desc:'فندق على نهر تشاو فرايا، غرف بإطلالة نهر، قوارب للمعابد، ومطاعم تايلاندية أصيلة.',amen:['🚤 قوارب نهر','🏊 مسبح','💆 سبا تايلاندي','🍽️ مطاعم','📍 على النهر','🛎️ خدمة'],visa:'فيزا عند الوصول'},
-{name:'【entity-The Taj Mahal Palace Mumbai¦canonical_name=The Taj Mahal Palace Mumbai】',country:'الهند',region:'آسيا',stars:5,img:'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800&q=80',desc:'قصر تاريخي على بحر العرب، غرف فاخرة، مطاعم هندية، وإطلالة على بوابة الهند.',amen:['🌊 إطلالة بحر','🍛 مطعم هندي','🏊 مسبح','💆 سبا','📍 بوابة الهند','🛎️ خدمة ملكية'],visa:'فيزا إلكترونية'},
-{name:'Copacabana Palace Rio',country:'البرازيل - ريو',region:'أمريكا',stars:5,img:'https://images.unsplash.com/photo-1483729558449-99ef09a8c325?w=800&q=80',desc:'فندق على شاطئ كوباكابانا مباشرة، مسبح، ومطعم بإطلالة بحر. ريو بكل روحها.',amen:['🏖️ على الشاطئ','🏊 مسبح','🍽️ مطعم بحر','💆 سبا','🎉 أجواء ريو','📍 كوباكابانا'],visa:'بدون فيزا'},
-{name:'The Plaza New York',country:'أمريكا - نيويورك',region:'أمريكا',stars:5,img:'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=800&q=80',desc:'فندق نيويورك الأيقوني على سنترال بارك، غرف كلاسيكية، ومطعم The Palm Court.',amen:['🌳 إطلالة سنترال بارك','🍽️ مطعم','🏊 مسبح','💆 سبا','📍 فيفث أفينيو','🛎️ خدمة'],visa:'فيزا إلكترونية'},
-{name:'Park Hyatt Sydney',country:'أستراليا - سيدني',region:'أوقيانوسيا',stars:5,img:'https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?w=800&q=80',desc:'فندق على ميناء سيدني، إطلالة على دار الأوبرا وجسر هاربور، ومطعم أسترالي راقي.',amen:['⛵ إطلالة ميناء','🏊 مسبح','🍽️ مطعم','💆 سبا','📍 ذا روكس','🛎️ خدمة'],visa:'فيزا إلكترونية'},
-{name:'One&Only Cape Town',country:'جنوب أفريقيا',region:'أفريقيا',stars:5,img:'https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=800&q=80',desc:'منتجع في قلب كيب تاون، إطلالة على جبل الطاولة، مسبح، وجزيرة سبا.',amen:['🏔️ إطلالة جبل','🏊 مسبح','💆 سبا','🍽️ مطاعم','📍 ووترفرونت','🦁 سفاري قريب'],visa:'بدون فيزا'},
-{name:' 【entity-Four Seasons Hotel Madrid¦canonical_name=Four Seasons Hotel Madrid】',country:'إسبانيا',region:'أوروبا',stars:5,img:'https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=800&q=80',desc:'فندق فاخر في قلب مدريد، سطح مع مسبح، ومطعم إسباني.',amen:['🏊 مسبح سطح','🍽️ مطعم إسباني','💆 سبا','📍 بويرتا ديل سول','🛎️ خدمة','👨‍👩‍👧‍👦 عائلي'],visa:'بدون فيزا'},
-{name:'Hotel Adlon Kempinski Berlin',country:'ألمانيا',region:'أوروبا',stars:5,img:'https://images.unsplash.com/photo-1560963689-b5683f16b5e4?w=800&q=80',desc:'فندق برلين التاريخي عند بوابة براندنبورغ، غرف كلاسيكية، وسبا.',amen:['🏛️ بوابة براندنبورغ','🏊 مسبح','💆 سبا','🍽️ مطعم','📍 وسط برلين','🛎️ خدمة'],visa:'بدون فيزا'},
-{name:'La Mamounia Marrakech',country:'المغرب',region:'أفريقيا',stars:5,img:'https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=800&q=80',desc:'قصر مغربي بحدائق، مسبح، وحمّام مغربي أصيل. مراكش بروحها.',amen:['🌴 حدائق','🏊 مسبح','🛁 حمام مغربي','🍽️ مطعم مغربي','📍 المدينة القديمة','💆 سبا'],visa:'بدون فيزا'},
-{name:'The St. Regis Doha',country:'قطر',region:'الشرق الأوسط',stars:5,img:'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80',desc:'منتجع على خليج الدوحة، شاطئ خاص، ومطاعم عالمية.',amen:['🏖️ شاطئ خاص','🏊 مسبح','🍽️ مطاعم','💆 سبا','📍 الخليج','👨‍👩‍👧‍👦 عائلي'],visa:'بدون فيزا'},
+// --- الإمارات / الشرق الأوسط ---
+{name:'Atlantis The Palm',country:'الإمارات - دبي',region:'الشرق الأوسط',stars:5,img:IMG.beach,desc:'منتجع أيقوني على نخلة جميرا، أكواريوم وحديقة مائية وشاطئ خاص.',amen:['🏊 حديقة مائية','🏖️ شاطئ خاص','🍽️ +20 مطعم','👶 نادي أطفال','💆 سبا','🚗 تنقلات'],visa:'بدون فيزا'},
+{name:'Burj Al Arab Jumeirah',country:'الإمارات - دبي',region:'الشرق الأوسط',stars:5,img:IMG.lux,desc:'أفخم فندق بدبي، على شكل شراع، جناح فاخر وخدمة شخصية.',amen:['🏖️ شاطئ خاص','🍽️ 9 مطاعم','💆 سبا','🚁 مهبط طائرات','🛎️ خادم شخصي'],visa:'بدون فيزا'},
+{name:' 【entity-Four Seasons¦canonical_name=Four Seasons】 Resort Dubai at JBR',country:'الإمارات - دبي',region:'الشرق الأوسط',stars:5,img:IMG.pool,desc:'منتجع على شاطئ JBR، مسبح وإطلالة برج خليفة.',amen:['🏖️ شاطئ خاص','🏊 مسبح','💆 سبا','🍽️ مطاعم','👨‍👩‍👧‍👦 عائلي'],visa:'بدون فيزا'},
+{name:'【entity-Jumeirah Beach Hotel¦canonical_name=Jumeirah Beach Hotel】',country:'الإمارات - دبي',region:'الشرق الأوسط',stars:5,img:IMG.beach,desc:'فندق على شكل موجة، شاطئ خاص ودخول مجاني لحديقة Wild Wadi.',amen:['🏖️ شاطئ خاص','🏊 5 مسابح','💆 سبا','🍽️ مطاعم','👶 أطفال'],visa:'بدون فيزا'},
+{name:'【entity-Hilton¦canonical_name=Hilton】 Dubai Palm Jumeirah',country:'الإمارات - دبي',region:'الشرق الأوسط',stars:5,img:IMG.lux,desc:'فندق هيلتون على النخلة، مسبح إنفينيتي وإطلالة بحر.',amen:['🏊 مسبح إنفينيتي','🏖️ شاطئ','🍽️ مطاعم','💆 سبا','👨‍👩‍👧‍👦 عائلي'],visa:'بدون فيزا'},
+{name:'Marriott Resort Palm Jumeirah',country:'الإمارات - دبي',region:'الشرق الأوسط',stars:5,img:IMG.pool,desc:'منتجع ماريوت على النخلة، شاطئ خاص ومسبح كبير.',amen:['🏖️ شاطئ','🏊 مسبح','🍽️ مطاعم','💆 سبا','👶 نادي أطفال'],visa:'بدون فيزا'},
+{name:'Rixos Premium Dubai JBR',country:'الإمارات - دبي',region:'الشرق الأوسط',stars:5,img:IMG.beach,desc:'فندق شامل على JBR، شاطئ ومطاعم متنوعة.',amen:['🏖️ شاطئ','🍽️ شامل','🏊 مسبح','💆 سبا','🎉 أنشطة'],visa:'بدون فيزا'},
+{name:'Address Downtown Dubai',country:'الإمارات - دبي',region:'الشرق الأوسط',stars:5,img:IMG.city,desc:'فندق قلب داون تاون، إطلالة برج خليفة ونافورة دبي.',amen:['🌃 إطلالة برج خليفة','🏊 مسبح','💆 سبا','🍽️ مطاعم','📍 داون تاون'],visa:'بدون فيزا'},
+{name:'Palace Downtown Dubai',country:'الإمارات - دبي',region:'الشرق الأوسط',stars:5,img:IMG.lux,desc:'قصر عربي فاخر، إطلالة برج خليفة ونافورة.',amen:['🌃 إطلالة','🏊 مسبح','💆 سبا','🍽️ مطعم عربي','📍 داون تاون'],visa:'بدون فيزا'},
+{name:'W Dubai - The Palm',country:'الإمارات - دبي',region:'الشرق الأوسط',stars:5,img:IMG.pool,desc:'فندق شبابي فاخر على النخلة، تصميم عصري وحفلات.',amen:['🏖️ شاطئ','🏊 مسبح','🎉 حفلات','🍽️ مطاعم','💆 سبا'],visa:'بدون فيزا'},
+{name:'Emirates Palace Abu Dhabi',country:'الإمارات - أبوظبي',region:'الشرق الأوسط',stars:5,img:IMG.lux,desc:'قصر أبوظبي الملكي، شاطئ خاص وقبة ذهبية.',amen:['🏖️ شاطئ','🏊 مسبح','💆 سبا','🍽️ مطاعم','👑 فخامة'],visa:'بدون فيزا'},
+{name:'Yas Island Rotana Abu Dhabi',country:'الإمارات - أبوظبي',region:'الشرق الأوسط',stars:4,img:IMG.pool,desc:'فندق قريب من عالم فيراري وجزيرة ياس، مناسب للعائلات.',amen:['🎢 قريب فيراري','🏊 مسبح','🍽️ مطاعم','👨‍👩‍👧‍👦 عائلي','💆 سبا'],visa:'بدون فيزا'},
+{name:'【entity-Hilton Abu Dhabi Yas Island¦canonical_name=Hilton】',country:'الإمارات - أبوظبي',region:'الشرق الأوسط',stars:5,img:IMG.beach,desc:'فندق هيلتون على جزيرة ياس، شاطئ ومسبح.',amen:['🏖️ شاطئ','🏊 مسبح','🍽️ مطاعم','👨‍👩‍👧‍👦 عائلي','💆 سبا'],visa:'بدون فيزا'},
+{name:'The St. Regis Doha',country:'قطر - الدوحة',region:'الشرق الأوسط',stars:5,img:IMG.beach,desc:'منتجع على خليج الدوحة، شاطئ خاص ومطاعم عالمية.',amen:['🏖️ شاطئ خاص','🏊 مسبح','🍽️ مطاعم','💆 سبا','📍 الخليج'],visa:'بدون فيزا'},
+{name:' 【entity-Four Seasons¦canonical_name=Four Seasons】 Hotel Doha',country:'قطر - الدوحة',region:'الشرق الأوسط',stars:5,img:IMG.lux,desc:'فندق فور سيزونز على كورنيش الدوحة، شاطئ وسبا.',amen:['🏖️ شاطئ','🏊 مسبح','💆 سبا','🍽️ مطاعم','📍 كورنيش'],visa:'بدون فيزا'},
+{name:'【entity-Hilton Doha¦canonical_name=Hilton】',country:'قطر - الدوحة',region:'الشرق الأوسط',stars:5,img:IMG.pool,desc:'فندق هيلتون على الخليج، مسبح وشاطئ.',amen:['🏖️ شاطئ','🏊 مسبح','🍽️ مطاعم','💆 سبا','📍 الخليج'],visa:'بدون فيزا'},
+{name:'【entity-Kempinski¦canonical_name=Kempinski】 Hotel Muscat',country:'عمان - مسقط',region:'الشرق الأوسط',stars:5,img:IMG.beach,desc:'فندق على شاطئ مسقط، مسبح وسبا.',amen:['🏖️ شاطئ','🏊 مسبح','💆 سبا','🍽️ مطاعم','📍 مسقط'],visa:'بدون فيزا'},
+{name:'Al Bustan Palace Ritz-Carlton Muscat',country:'عمان - مسقط',region:'الشرق الأوسط',stars:5,img:IMG.lux,desc:'قصر على الجبل والبحر، شاطئ خاص وسبا.',amen:['🏖️ شاطئ','🏊 مسبح','💆 سبا','🍽️ مطاعم','🏔️ جبل'],visa:'بدون فيزا'},
+{name:' 【entity-Four Seasons¦canonical_name=Four Seasons】 Hotel Amman',country:'الأردن - عمان',region:'الشرق الأوسط',stars:5,img:IMG.city,desc:'فندق فور سيزونز عمان، مسبح داخلي ومطاعم.',amen:['🏊 مسبح داخلي','💆 سبا','🍽️ مطاعم','📍 وسط عمان','🛎️ خدمة'],visa:'فيزا عند الوصول'},
+{name:'【entity-Kempinski¦canonical_name=Kempinski】 Hotel Aqaba',country:'الأردن - العقبة',region:'الشرق الأوسط',stars:5,img:IMG.beach,desc:'فندق على البحر الأحمر بالعقبة، شاطئ وغوص.',amen:['🏖️ شاطئ','🤿 غوص','🏊 مسبح','🍽️ مطاعم','💆 سبا'],visa:'فيزا عند الوصول'},
+{name:'Mövenpick Resort Petra',country:'الأردن - البتراء',region:'الشرق الأوسط',stars:5,img:IMG.mount,desc:'فندق عند مدخل البتراء، مسبح وسطح بإطلالة.',amen:['🏛️ مدخل البتراء','🏊 مسبح','🍽️ مطعم','📍 البتراء','💆 سبا'],visa:'فيزا عند الوصول'},
+{name:' 【entity-Four Seasons Resort Sharm El Sheikh¦canonical_name=Four Seasons】',country:'مصر - شرم الشيخ',region:'الشرق الأوسط',stars:5,img:IMG.beach,desc:'منتجع على البحر الأحمر، شعاب مرجانية وسبا.',amen:['🏖️ شاطئ','🤿 سنوركلينغ','🏊 مسبح','💆 سبا','🍽️ مطاعم'],visa:'بدون فيزا'},
+{name:'Rixos Premium Seagate Sharm',country:'مصر - شرم الشيخ',region:'الشرق الأوسط',stars:5,img:IMG.pool,desc:'منتجع شامل شرم الشيخ، حديقة مائية وشاطئ.',amen:['🏊 حديقة مائية','🏖️ شاطئ','🍽️ شامل','💆 سبا','👶 أطفال'],visa:'بدون فيزا'},
+{name:'Steigenberger Alcazar Sharm',country:'مصر - شرم الشيخ',region:'الشرق الأوسط',stars:5,img:IMG.beach,desc:'منتجع شرم الشيخ، مسبح وشاطئ.',amen:['🏖️ شاطئ','🏊 مسبح','🍽️ مطاعم','💆 سبا','👨‍👩‍👧‍👦 عائلي'],visa:'بدون فيزا'},
+{name:'【entity-Hilton Hurghada Plaza¦canonical_name=Hilton】',country:'مصر - الغردقة',region:'الشرق الأوسط',stars:5,img:IMG.beach,desc:'فندق هيلتون الغردقة، شاطئ وغوص.',amen:['🏖️ شاطئ','🤿 غوص','🏊 مسبح','🍽️ مطاعم','💆 سبا'],visa:'بدون فيزا'},
+{name:'Steigenberger Nile Palace Luxor',country:'مصر - الأقصر',region:'الشرق الأوسط',stars:5,img:IMG.city,desc:'فندق على النيل بالأقصر، مسبح وإطلالة نيل.',amen:['🌊 إطلالة نيل','🏊 مسبح','🍽️ مطاعم','📍 الأقصر','💆 سبا'],visa:'بدون فيزا'},
+{name:'【entity-Marriott Mena House Cairo¦canonical_name=Marriott】',country:'مصر - القاهرة',region:'الشرق الأوسط',stars:5,img:IMG.lux,desc:'فندق تاريخي عند الأهرامات، حدائق ومسبح.',amen:['🏛️ إطلالة أهرامات','🌿 حدائق','🏊 مسبح','🍽️ مطاعم','💆 سبا'],visa:'بدون فيزا'},
+// --- أوروبا ---
+{name:'The Ritz Paris',country:'فرنسا - باريس',region:'أوروبا',stars:5,img:IMG.city,desc:'فندق تاريخي بساحة فاندوم، حديقة وسبا 【entity-Chanel¦canonical_name=Chanel】.',amen:['🛏️ غرف فاخرة','🌿 حديقة','💆 سبا','🍽️ ميشلان','📍 قلب باريس'],visa:'بدون فيزا'},
+{name:' 【entity-Four Seasons¦canonical_name=Four Seasons】 George V Paris',country:'فرنسا - باريس',region:'أوروبا',stars:5,img:IMG.lux,desc:'فندق جورج الخامس، مطاعم ميشلان وسبا.',amen:['🍽️ ميشلان','💆 سبا','🏊 مسبح','📍 شانزليزيه','🛎️ خدمة'],visa:'بدون فيزا'},
+{name:'Hotel Plaza Athénée Paris',country:'فرنسا - باريس',region:'أوروبا',stars:5,img:IMG.city,desc:'فندق بلازا أتينيه، إطلالة برج إيفل ومطعم.',amen:['🗼 إطلالة إيفل','🍽️ مطعم','💆 سبا','📍 مونتين','🛎️ خدمة'],visa:'بدون فيزا'},
+{name:'Le Meurice Paris',country:'فرنسا - باريس',region:'أوروبا',stars:5,img:IMG.lux,desc:'فندق لو موريس عند حدائق التويلري، مطعم ميشلان.',amen:['🌿 حدائق','🍽️ ميشلان','💆 سبا','📍 التويلري','🛎️ خدمة'],visa:'بدون فيزا'},
+{name:'【entity-Hilton¦canonical_name=Hilton】 Paris Opera',country:'فرنسا - باريس',region:'أوروبا',stars:4,img:IMG.city,desc:'فندق هيلتون أوبرا، قريب من أوبرا ومحلات.',amen:['🎭 أوبرا','🏊 مسبح','🍽️ مطعم','📍 وسط باريس','💆 سبا'],visa:'بدون فيزا'},
+{name:'Novotel Paris Centre Tour Eiffel',country:'فرنسا - باريس',region:'أوروبا',stars:4,img:IMG.room,desc:'فندق نوفوتيل عند برج إيفل، عائلي ومسبح.',amen:['🗼 برج إيفل','👨‍👩‍👧‍👦 عائلي','🏊 مسبح','🍽️ مطعم','📍 برج إيفل'],visa:'بدون فيزا'},
+{name:'Hotel de Russie',country:'إيطاليا - روما',region:'أوروبا',stars:5,img:IMG.pool,desc:'فندق راقي بروما، حديقة سرية ومطعم إيطالي.',amen:['🌿 حديقة سرية','🍝 مطعم إيطالي','🏊 مسبح','💆 سبا','📍 روما'],visa:'بدون فيزا'},
+{name:'The St. Regis Rome',country:'إيطاليا - روما',region:'أوروبا',stars:5,img:IMG.lux,desc:'فندق سانت ريجيس روما، غرف فاخرة وسبا.',amen:['🛏️ غرف فاخرة','💆 سبا','🍽️ مطعم','📍 فيا فينيتو','🛎️ خدمة'],visa:'بدون فيزا'},
+{name:'Hotel Hassler Roma',country:'إيطاليا - روما',region:'أوروبا',stars:5,img:IMG.city,desc:'فندق هاسلر عند السلالم الإسبانية، سطح ومطعم.',amen:['🏛️ سلالم إسبانية','🍽️ مطعم سطح','💆 سبا','📍 روما','🛎️ خدمة'],visa:'بدون فيزا'},
+{name:'【entity-Hilton Rome Cavalieri¦canonical_name=Hilton】',country:'إيطاليا - روما',region:'أوروبا',stars:5,img:IMG.pool,desc:'فندق هيلتون روما، مسبح خارجي ومطعم.',amen:['🏊 مسبح','🍽️ مطعم','💆 سبا','📍 روما','👨‍👩‍👧‍👦 عائلي'],visa:'بدون فيزا'},
+{name:'The Gritti Palace Venice',country:'إيطاليا - البندقية',region:'أوروبا',stars:5,img:IMG.lux,desc:'قصر على القناة الكبرى بالبندقية، مطعم وجندول.',amen:['🚤 قناة كبرى','🍽️ مطعم','💆 سبا','📍 البندقية','🛎️ خدمة'],visa:'بدون فيزا'},
+{name:'Hotel Danieli Venice',country:'إيطاليا - البندقية',region:'أوروبا',stars:5,img:IMG.city,desc:'فندق دانييلي بالبندقية، سطح بإطلالة قناة.',amen:['🚤 قناة','🍽️ مطعم سطح','💆 سبا','📍 سان ماركو','🛎️ خدمة'],visa:'بدون فيزا'},
+{name:' 【entity-Four Seasons Hotel Firenze¦canonical_name=Four Seasons】',country:'إيطاليا - فلورنسا',region:'أوروبا',stars:5,img:IMG.pool,desc:'قصر بحدائق فلورنسا، مسبح وسبا.',amen:['🌿 حدائق','🏊 مسبح','💆 سبا','🍽️ مطعم','📍 فلورنسا'],visa:'بدون فيزا'},
+{name:'Hotel Principe di Savoia Milan',country:'إيطاليا - ميلانو',region:'أوروبا',stars:5,img:IMG.lux,desc:'فندق برينشيبي ميلانو، مسبح وسبا.',amen:['🏊 مسبح','💆 سبا','🍽️ مطعم','📍 ميلانو','🛎️ خدمة'],visa:'بدون فيزا'},
+{name:'The Savoy London',country:'بريطانيا - لندن',region:'أوروبا',stars:5,img:IMG.room,desc:'فندق سافوي على التايمز، مسرح وشاي بعد الظهر.',amen:['🌉 إطلالة نهر','🎭 مسارح','🍵 شاي','🏊 مسبح','💆 سبا'],visa:'فيزا إلكترونية'},
+{name:'【entity-The Ritz London¦canonical_name=The Ritz London】',country:'بريطانيا - لندن',region:'أوروبا',stars:5,img:IMG.lux,desc:'فندق الريتز لندن، شاي بعد الظهر ومطعم.',amen:['🍵 شاي','🍽️ مطعم','💆 سبا','📍 بيكاديللي','🛎️ خدمة'],visa:'فيزا إلكترونية'},
+{name:'Claridge\'s London',country:'بريطانيا - لندن',region:'أوروبا',stars:5,img:IMG.city,desc:'فندق كلاريدج لندن، غرف كلاسيكية وسبا.',amen:['🛏️ غرف','💆 سبا','🍽️ مطعم','📍 مايفير','🛎️ خدمة'],visa:'فيزا إلكترونية'},
+{name:'Hilton London Metropole',country:'بريطانيا - لندن',region:'أوروبا',stars:4,img:IMG.room,desc:'فندق هيلتون متروبول، قريب من أكسفورد ومسبح.',amen:['🛍️ أكسفورد','🏊 مسبح','🍽️ مطاعم','📍 لندن','💆 سبا'],visa:'فيزا إلكترونية'},
+{name:'Marriott Hotel London Park Lane',country:'بريطانيا - لندن',region:'أوروبا',stars:5,img:IMG.lux,desc:'فندق ماريوت بارك لين، مسبح وسبا.',amen:['🌿 هايد بارك','🏊 مسبح','💆 سبا','🍽️ مطعم','📍 بارك لين'],visa:'فيزا إلكترونية'},
+{name:'Hotel Adlon Kempinski Berlin',country:'ألمانيا - برلين',region:'أوروبا',stars:5,img:IMG.city,desc:'فندق أدلون عند بوابة براندنبورغ، سبا ومسبح.',amen:['🏛️ براندنبورغ','🏊 مسبح','💆 سبا','🍽️ مطعم','📍 برلين'],visa:'بدون فيزا'},
+{name:'Hilton Berlin',country:'ألمانيا - برلين',region:'أوروبا',stars:5,img:IMG.room,desc:'فندق هيلتون برلين، مسبح وسبا.',amen:['🏊 مسبح','💆 سبا','🍽️ مطعم','📍 برلين','🛎️ خدمة'],visa:'بدون فيزا'},
+{name:'Hotel Vier Jahreszeiten Munich',country:'ألمانيا - ميونخ',region:'أوروبا',stars:5,img:IMG.lux,desc:'فندق فير ياهريستسايتن ميونخ، مسبح وسبا.',amen:['🏊 مسبح','💆 سبا','🍽️ مطعم','📍 ميونخ','🛎️ خدمة'],visa:'بدون فيزا'},
+{name:'Hotel Sacher Wien',country:'النمسا - فيينا',region:'أوروبا',stars:5,img:IMG.mount,desc:'فندق ساشر فيينا، كيكة ساشر وقريب من الأوبرا.',amen:['🍰 كافيه ساشر','🎼 أوبرا','🛏️ غرف','💆 سبا','📍 فيينا'],visa:'بدون فيزا'},
+{name:'【entity-Hilton Vienna Park¦canonical_name=Hilton】',country:'النمسا - فيينا',region:'أوروبا',stars:4,img:IMG.room,desc:'فندق هيلتون فيينا بارك، مسبح وسبا.',amen:['🏊 مسبح','💆 سبا','🍽️ مطعم','📍 فيينا','🛎️ خدمة'],visa:'بدون فيزا'},
+{name:'Badrutt\'s Palace St. Moritz',country:'سويسرا - سانت موريتز',region:'أوروبا',stars:5,img:IMG.mount,desc:'قصر جبلي سانت موريتز، تزلج وسبا.',amen:['⛷️ تزلج','🏔️ جبال','🏊 مسبح','💆 سبا','🍽️ مطاعم'],visa:'بدون فيزا'},
+{name:'The Dolder Grand Zurich',country:'سويسرا - زيورخ',region:'أوروبا',stars:5,img:IMG.lux,desc:'فندق دولدر غراند زيورخ، سبا ومسبح.',amen:['🏊 مسبح','💆 سبا','🍽️ مطاعم','📍 زيورخ','🛎️ خدمة'],visa:'بدون فيزا'},
+{name:'Hotel Grande Bretagne Athens',country:'اليونان - أثينا',region:'أوروبا',stars:5,img:IMG.resort,desc:'فندق غراندي أثينا، إطلالة أكروبوليس ومسبح سطح.',amen:['🏛️ أكروبوليس','🏊 مسبح سطح','🍽️ مطعم','💆 سبا','📍 سينتاغما'],visa:'بدون فيزا'},
+{name:'【entity-Hilton¦canonical_name=Hilton】 Athens',country:'اليونان - أثينا',region:'أوروبا',stars:5,img:IMG.pool,desc:'فندق هيلتون أثينا، مسبح سطح ومطعم.',amen:['🏊 مسبح سطح','🍽️ مطعم','💆 سبا','📍 أثينا','🛎️ خدمة'],visa:'بدون فيزا'},
+{name:'Elounda Beach Hotel Crete',country:'اليونان - كريت',region:'أوروبا',stars:5,img:IMG.beach,desc:'منتجع إيلوندا كريت، شاطئ وفلل بمسبح خاص.',amen:['🏖️ شاطئ','🏊 مسبح خاص','🍽️ مطاعم','💆 سبا','👨‍👩‍👧‍👦 عائلي'],visa:'بدون فيزا'},
+{name:' 【entity-Four Seasons Hotel Madrid¦canonical_name=Four Seasons】',country:'إسبانيا - مدريد',region:'أوروبا',stars:5,img:IMG.city,desc:'فندق فور سيزونز مدريد، مسبح سطح ومطعم.',amen:['🏊 مسبح سطح','🍽️ مطعم','💆 سبا','📍 بويرتا','🛎️ خدمة'],visa:'بدون فيزا'},
+{name:'Hotel Arts Barcelona',country:'إسبانيا - برشلونة',region:'أوروبا',stars:5,img:IMG.beach,desc:'فندق آرتس برشلونة، إطلالة بحر ومسبح.',amen:['🌊 إطلالة بحر','🏊 مسبح','🍽️ مطعم','💆 سبا','📍 برشلونة'],visa:'بدون فيزا'},
+{name:'【entity-W Barcelona¦canonical_name=W Barcelona】',country:'إسبانيا - برشلونة',region:'أوروبا',stars:5,img:IMG.beach,desc:'فندق W برشلونة على الشاطئ، تصميم عصري.',amen:['🏖️ شاطئ','🏊 مسبح','🍽️ مطاعم','💆 سبا','🎉 أجواء'],visa:'بدون فيزا'},
+{name:'【entity-Hilton¦canonical_name=Hilton】 Barcelona',country:'إسبانيا - برشلونة',region:'أوروبا',stars:4,img:IMG.room,desc:'فندق هيلتون برشلونة، مسبح ومطعم.',amen:['🏊 مسبح','🍽️ مطعم','💆 سبا','📍 برشلونة','🛎️ خدمة'],visa:'بدون فيزا'},
+{name:' 【entity-Four Seasons Hotel Ritz Lisbon¦canonical_name=Four Seasons】',country:'البرتغال - لشبونة',region:'أوروبا',stars:5,img:IMG.lux,desc:'فندق ريتز لشبونة، مسبح وسبا.',amen:['🏊 مسبح','💆 سبا','🍽️ مطعم','📍 لشبونة','🛎️ خدمة'],visa:'بدون فيزا'},
+{name:'Hilton Vilamoura Algarve',country:'البرتغال - الغارف',region:'أوروبا',stars:5,img:IMG.beach,desc:'منتجع هيلتون الغارف، غولف وشاطئ.',amen:['⛳ غولف','🏖️ شاطئ','🏊 مسبح','🍽️ مطاعم','👨‍👩‍👧‍👦 عائلي'],visa:'بدون فيزا'},
+{name:'Waldorf Astoria Amsterdam',country:'هولندا - أمستردام',region:'أوروبا',stars:5,img:IMG.city,desc:'فندق والدورف أمستردام على القناة، سبا ومطعم.',amen:['🚤 قناة','💆 سبا','🍽️ مطعم','📍 أمستردام','🛎️ خدمة'],visa:'بدون فيزا'},
+{name:'Hilton Amsterdam',country:'هولندا - أمستردام',region:'أوروبا',stars:4,img:IMG.room,desc:'فندق هيلتون أمستردام، مسبح وسبا.',amen:['🏊 مسبح','💆 سبا','🍽️ مطعم','📍 أمستردام','🛎️ خدمة'],visa:'بدون فيزا'},
+{name:'Hotel Amigo Brussels',country:'بلجيكا - بروكسل',region:'أوروبا',stars:5,img:IMG.city,desc:'فندق أميغو بروكسل، ساحة ومطعم.',amen:['🏛️ ساحة','🍽️ مطعم','💆 سبا','📍 بروكسل','🛎️ خدمة'],visa:'بدون فيزا'},
+{name:' 【entity-Four Seasons¦canonical_name=Four Seasons】 Hotel Prague',country:'التشيك - براغ',region:'أوروبا',stars:5,img:IMG.city,desc:'فندق فور سيزونز براغ على النهر، سبا ومطعم.',amen:['🌉 نهر','💆 سبا','🍽️ مطعم','📍 براغ','🛎️ خدمة'],visa:'بدون فيزا'},
+{name:'【entity-Hilton Prague¦canonical_name=Hilton】',country:'التشيك - براغ',region:'أوروبا',stars:5,img:IMG.room,desc:'فندق هيلتون براغ، مسبح وسبا.',amen:['🏊 مسبح','💆 سبا','🍽️ مطعم','📍 براغ','🛎️ خدمة'],visa:'بدون فيزا'},
+{name:' 【entity-Four Seasons Hotel Gresham Palace Budapest¦canonical_name=Four Seasons】',country:'المجر - بودابست',region:'أوروبا',stars:5,img:IMG.lux,desc:'قصر غريشام بودابست، مسبح داخلي وسبا.',amen:['🏊 مسبح داخلي','💆 سبا','🍽️ مطعم','📍 بودابست','🛎️ خدمة'],visa:'بدون فيزا'},
+{name:'【entity-Hilton Budapest¦canonical_name=Hilton】',country:'المجر - بودابست',region:'أوروبا',stars:4,img:IMG.room,desc:'فندق هيلتون بودابست عند القلعة، مسبح.',amen:['🏰 قلعة','🏊 مسبح','🍽️ مطعم','📍 بودابست','💆 سبا'],visa:'بدون فيزا'},
+{name:'Hotel Dubrovnik Palace',country:'كرواتيا - دوبروفنيك',region:'أوروبا',stars:5,img:IMG.beach,desc:'فندق دوبروفنيك بالاس، شاطئ ومسبح.',amen:['🏖️ شاطئ','🏊 مسبح','🍽️ مطعم','💆 سبا','📍 دوبروفنيك'],visa:'بدون فيزا'},
+{name:'【entity-Hilton¦canonical_name=Hilton】 Dubrovnik',country:'كرواتيا - دوبروفنيك',region:'أوروبا',stars:4,img:IMG.room,desc:'فندق هيلتون دوبروفنيك، مسبح ومطعم.',amen:['🏊 مسبح','🍽️ مطعم','💆 سبا','📍 دوبروفنيك','🛎️ خدمة'],visa:'بدون فيزا'},
+{name:'Stamba Hotel Tbilisi',country:'جورجيا - تبليسي',region:'أوروبا',stars:5,img:IMG.city,desc:'فندق ستامبا تبليسي، تصميم عصري ومسبح.',amen:['🏊 مسبح','🍽️ مطعم','💆 سبا','📍 تبليسي','🛎️ خدمة'],visa:'بدون فيزا'},
+{name:'The Alexander Yerevan',country:'أرمينيا - يريفان',region:'أوروبا',stars:5,img:IMG.lux,desc:'فندق ألكسندر يريفان، مسبح وسبا.',amen:['🏊 مسبح','💆 سبا','🍽️ مطعم','📍 يريفان','🛎️ خدمة'],visa:'فيزا عند الوصول'},
+{name:' Four Seasons Hotel Baku',country:'أذربيجان - باكو',region:'أوروبا',stars:5,img:IMG.city,desc:'فندق فور سيزونز باكو، مسبح وسبا.',amen:['🏊 مسبح','💆 سبا','🍽️ مطعم','📍 باكو','🛎️ خدمة'],visa:'فيزا عند الوصول'},
+{name:'Hotel Moskva Belgrade',country:'صربيا - بلغراد',region:'أوروبا',stars:4,img:IMG.city,desc:'فندق موسكفا بلغراد، تاريخي ومطعم.',amen:['🏛️ تاريخي','🍽️ مطعم','💆 سبا','📍 بلغراد','🛎️ خدمة'],visa:'بدون فيزا'},
+// --- آسيا ---
+{name:'The Ritz-Carlton Tokyo',country:'اليابان - طوكيو',region:'آسيا',stars:5,img:IMG.city,desc:'فندق ريتز طوكيو، إطلالة برج طوكيو وخدمة يابانية.',amen:['🗼 برج طوكيو','🍣 ياباني','🏊 مسبح','💆 سبا','📍 روبونغي'],visa:'بدون فيزا'},
+{name:'Park Hyatt Tokyo',country:'اليابان - طوكيو',region:'آسيا',stars:5,img:IMG.lux,desc:'فندق بارك حياة طوكيو، مسبح سطح ومطعم.',amen:['🏊 مسبح سطح','🍽️ مطعم','💆 سبا','📍 شينجوكو','🛎️ خدمة'],visa:'بدون فيزا'},
+{name:'【entity-Hilton Tokyo¦canonical_name=Hilton】',country:'اليابان - طوكيو',region:'آسيا',stars:5,img:IMG.room,desc:'فندق هيلتون طوكيو، مسبح ومطعم.',amen:['🏊 مسبح','🍽️ مطعم','💆 سبا','📍 شينجوكو','🛎️ خدمة'],visa:'بدون فيزا'},
+{name:'【entity-Marriott Hotel Osaka¦canonical_name=Marriott】',country:'اليابان - أوساكا',region:'آسيا',stars:5,img:IMG.city,desc:'فندق ماريوت أوساكا، مسبح ومطعم.',amen:['🏊 مسبح','🍽️ مطعم','💆 سبا','📍 أوساكا','🛎️ خدمة'],visa:'بدون فيزا'},
+{name:'【entity-The Ritz-Carlton Kyoto¦canonical_name=The Ritz London】',country:'اليابان - كيوتو',region:'آسيا',stars:5,img:IMG.lux,desc:'فندق ريتز كيوتو على النهر، حديقة وسبا.',amen:['🌿 حديقة','🏊 مسبح','💆 سبا','🍽️ مطعم','📍 كيوتو'],visa:'بدون فيزا'},
+{name:' 【entity-Four Seasons¦canonical_name=Four Seasons】 Hotel Seoul',country:'كوريا الجنوبية - سيول',region:'آسيا',stars:5,img:IMG.city,desc:'فندق فور سيزونز سيول، مسبح وسبا.',amen:['🏊 مسبح','💆 سبا','🍽️ مطعم','📍 سيول','🛎️ خدمة'],visa:'فيزا إلكترونية'},
+{name:'Lotte Hotel Seoul',country:'كوريا الجنوبية - سيول',region:'آسيا',stars:5,img:IMG.lux,desc:'فندق لوتي سيول، مسبح وسبا.',amen:['🏊 مسبح','💆 سبا','🍽️ مطعم','📍 سيول','🛎️ خدمة'],visa:'فيزا إلكترونية'},
+{name:'The Peninsula Hong Kong',country:'هونغ كونغ',region:'آسيا',stars:5,img:IMG.lux,desc:'فندق بينينسولا هونغ كونغ، مسبح سطح ومطعم.',amen:['🏊 مسبح سطح','🍽️ مطعم','💆 سبا','📍 هونغ كونغ','🛎️ خدمة'],visa:'بدون فيزا'},
+{name:'【entity-Marina Bay Sands¦canonical_name=Marina Bay Sands】',country:'سنغافورة',region:'آسيا',stars:5,img:IMG.beach,desc:'فندق مارينا باي، مسبح إنفينيتي ومول.',amen:['🏊 إنفينيتي','🛍️ مول','🍽️ مطاعم','🌃 إطلالة','👨‍👩‍👧‍👦 عائلي'],visa:'بدون فيزا'},
+{name:'Mandarin Oriental Singapore',country:'سنغافورة',region:'آسيا',stars:5,img:IMG.city,desc:'فندق ماندارين سنغافورة، مسبح وسبا.',amen:['🏊 مسبح','💆 سبا','🍽️ مطاعم','📍 مارينا','🛎️ خدمة'],visa:'بدون فيزا'},
+{name:'Mandarin Oriental Bangkok',country:'تايلاند - بانكوك',region:'آسيا',stars:5,img:IMG.pool,desc:'فندق ماندارين بانكوك على النهر، قوارب وسبا.',amen:['🚤 نهر','🏊 مسبح','💆 سبا','🍽️ مطاعم','📍 بانكوك'],visa:'فيزا عند الوصول'},
+{name:'【entity-Hilton¦canonical_name=Hilton】 Bangkok',country:'تايلاند - بانكوك',region:'آسيا',stars:5,img:IMG.room,desc:'فندق هيلتون بانكوك، مسبح ومطعم.',amen:['🏊 مسبح','🍽️ مطعم','💆 سبا','📍 بانكوك','🛎️ خدمة'],visa:'فيزا عند الوصول'},
+{name:'【entity-Marriott¦canonical_name=Marriott】 Resort Phuket',country:'تايلاند - بوكيت',region:'آسيا',stars:5,img:IMG.beach,desc:'منتجع ماريوت بوكيت، شاطئ ومسبح.',amen:['🏖️ شاطئ','🏊 مسبح','🍽️ مطاعم','💆 سبا','👨‍👩‍👧‍👦 عائلي'],visa:'فيزا عند الوصول'},
+{name:'【entity-Hilton Phuket Arcadia¦canonical_name=Hilton】',country:'تايلاند - بوكيت',region:'آسيا',stars:4,img:IMG.beach,desc:'فندق هيلتون بوكيت، شاطئ ومسبح.',amen:['🏖️ شاطئ','🏊 مسبح','🍽️ مطاعم','💆 سبا','👨‍👩‍👧‍👦 عائلي'],visa:'فيزا عند الوصول'},
+{name:'【entity-The Taj Mahal Palace Mumbai¦canonical_name=The Taj Mahal Palace Mumbai】',country:'الهند - مومباي',region:'آسيا',stars:5,img:IMG.lux,desc:'قصر تاج مومباي على البحر، مطاعم هندية.',amen:['🌊 بحر','🍛 هندي','🏊 مسبح','💆 سبا','📍 بوابة الهند'],visa:'فيزا إلكترونية'},
+{name:'The Oberoi New Delhi',country:'الهند - نيودلهي',region:'آسيا',stars:5,img:IMG.city,desc:'فندق أوبروي دلهي، مسبح وسبا.',amen:['🏊 مسبح','💆 سبا','🍽️ مطعم','📍 دلهي','🛎️ خدمة'],visa:'فيزا إلكترونية'},
+{name:'Amanpulo Palawan',country:'الفلبين - بالاوان',region:'آسيا',stars:5,img:IMG.beach,desc:'جزيرة أمانبولو الخاصة، شاطئ وفلل.',amen:['🏖️ جزيرة خاصة','🏊 مسبح','🍽️ مطعم','💆 سبا','👑 فخامة'],visa:'بدون فيزا'},
+{name:'Shangri-La Boracay',country:'الفلبين - بوراكاي',region:'آسيا',stars:5,img:IMG.beach,desc:'منتجع شانغريلا بوراكاي، شاطئ ومسبح.',amen:['🏖️ شاطئ','🏊 مسبح','🍽️ مطاعم','💆 سبا','👨‍👩‍👧‍👦 عائلي'],visa:'بدون فيزا'},
+{name:'The Peninsula Beijing',country:'الصين - بكين',region:'آسيا',stars:5,img:IMG.city,desc:'فندق بينينسولا بكين، مسبح وسبا.',amen:['🏊 مسبح','💆 سبا','🍽️ مطعم','📍 بكين','🛎️ خدمة'],visa:'فيزا مسبقة'},
+{name:'【entity-Hilton Shanghai¦canonical_name=Hilton】',country:'الصين - شنغهاي',region:'آسيا',stars:5,img:IMG.room,desc:'فندق هيلتون شنغهاي، مسبح وسبا.',amen:['🏊 مسبح','💆 سبا','🍽️ مطعم','📍 شنغهاي','🛎️ خدمة'],visa:'فيزا مسبقة'},
+// --- أفريقيا ---
+{name:'La Mamounia Marrakech',country:'المغرب - مراكش',region:'أفريقيا',stars:5,img:IMG.pool,desc:'قصر مامونية مراكش، حدائق وحمام مغربي.',amen:['🌴 حدائق','🏊 مسبح','🛁 حمام','🍽️ مغربي','📍 المدينة'],visa:'بدون فيزا'},
+{name:' 【entity-Four Seasons Hotel Casablanca¦canonical_name=Four Seasons】',country:'المغرب - الدار البيضاء',region:'أفريقيا',stars:5,img:IMG.beach,desc:'فندق فور سيزونز كازابلانكا، شاطئ ومسبح.',amen:['🏖️ شاطئ','🏊 مسبح','🍽️ مطاعم','💆 سبا','📍 كازابلانكا'],visa:'بدون فيزا'},
+{name:'【entity-Hilton¦canonical_name=Hilton】 Tangier',country:'المغرب - طنجة',region:'أفريقيا',stars:5,img:IMG.beach,desc:'فندق هيلتون طنجة، شاطئ ومسبح.',amen:['🏖️ شاطئ','🏊 مسبح','🍽️ مطاعم','💆 سبا','📍 طنجة'],visa:'بدون فيزا'},
+{name:'The Residence Tunis',country:'تونس - تونس',region:'أفريقيا',stars:5,img:IMG.pool,desc:'فندق ريزيدنس تونس، مسبح وسبا.',amen:['🏊 مسبح','💆 سبا','🍽️ مطعم','📍 تونس','🛎️ خدمة'],visa:'بدون فيزا'},
+{name:'One&Only Cape Town',country:'جنوب أفريقيا - كيب تاون',region:'أفريقيا',stars:5,img:IMG.beach,desc:'منتجع ون أند أونلي كيب تاون، جبل الطاولة وسبا.',amen:['🏔️ جبل','🏊 مسبح','💆 سبا','🍽️ مطاعم','📍 ووترفرونت'],visa:'بدون فيزا'},
+{name:'Four Seasons Safari Lodge Serengeti',country:'تنزانيا - سيرينجيتي',region:'أفريقيا',stars:5,img:IMG.mount,desc:'لودج سفاري سيرينجيتي، إطلالة سهول وسفاري.',amen:['🦁 سفاري','🏊 مسبح','🍽️ مطعم','💆 سبا','🌅 إطلالة'],visa:'فيزا عند الوصول'},
+{name:' Four Seasons Resort Zanzibar',country:'تنزانيا - زنجبار',region:'أفريقيا',stars:5,img:IMG.beach,desc:'منتجع فور سيزونز زنجبار، شاطئ ومسبح.',amen:['🏖️ شاطئ','🏊 مسبح','🍽️ مطاعم','💆 سبا','👨‍👩‍👧‍👦 عائلي'],visa:'فيزا عند الوصول'},
+{name:' 【entity-Four Seasons¦canonical_name=Four Seasons】 Resort Mauritius',country:'موريشيوس',region:'أفريقيا',stars:5,img:IMG.beach,desc:'منتجع فور سيزونز موريشيوس، شاطئ وغولف.',amen:['🏖️ شاطئ','⛳ غولف','🏊 مسبح','🍽️ مطاعم','💆 سبا'],visa:'بدون فيزا'},
+// --- أمريكا ---
+{name:'The Plaza New York',country:'أمريكا - نيويورك',region:'أمريكا',stars:5,img:IMG.city,desc:'فندق بلازا نيويورك على سنترال بارك، مطعم ومسبح.',amen:['🌳 سنترال بارك','🍽️ مطعم','🏊 مسبح','💆 سبا','📍 فيفث'],visa:'فيزا إلكترونية'},
+{name:'The St. Regis New York',country:'أمريكا - نيويورك',region:'أمريكا',stars:5,img:IMG.lux,desc:'فندق سانت ريجيس نيويورك، خدمة وخادم شخصي.',amen:['🛎️ خادم','🍽️ مطعم','💆 سبا','📍 نيويورك','🛏️ غرف'],visa:'فيزا إلكترونية'},
+{name:'Hilton New York Midtown',country:'أمريكا - نيويورك',region:'أمريكا',stars:4,img:IMG.room,desc:'فندق هيلتون ميدتاون، قريب من تايمز سكوير.',amen:['🎭 تايمز','🏊 مسبح','🍽️ مطعم','📍 ميدتاون','💆 سبا'],visa:'فيزا إلكترونية'},
+{name:'Marriott Marquis New York',country:'أمريكا - نيويورك',region:'أمريكا',stars:4,img:IMG.city,desc:'فندق ماريوت ماركيز تايمز سكوير، مسرح ومطعم.',amen:['🎭 تايمز','🍽️ مطعم','🏊 مسبح','📍 نيويورك','💆 سبا'],visa:'فيزا إلكترونية'},
+{name:'The Beverly Hills Hotel',country:'أمريكا - لوس أنجلوس',region:'أمريكا',stars:5,img:IMG.pool,desc:'فندق بيفرلي هيلز، مسبح ومطعم.',amen:['🏊 مسبح','🍽️ مطعم','💆 سبا','📍 بيفرلي','👑 فخامة'],visa:'فيزا إلكترونية'},
+{name:'Hilton Los Angeles Universal City',country:'أمريكا - لوس أنجلوس',region:'أمريكا',stars:4,img:IMG.room,desc:'فندق هيلتون يونيفرسال، قريب من الاستوديوهات.',amen:['🎢 يونيفرسال','🏊 مسبح','🍽️ مطعم','📍 لوس أنجلوس','💆 سبا'],visa:'فيزا إلكترونية'},
+{name:'The Venetian Las Vegas',country:'أمريكا - لاس فيغاس',region:'أمريكا',stars:5,img:IMG.lux,desc:'فندق فينيشيان لاس فيغاس، قنوات وجندول.',amen:['🚤 جندول','🏊 مسبح','🍽️ مطاعم','🎰 كازينو','📍 ستريب'],visa:'فيزا إلكترونية'},
+{name:'Bellagio Las Vegas',country:'أمريكا - لاس فيغاس',region:'أمريكا',stars:5,img:IMG.pool,desc:'فندق بيلاجيو، نافورات ومسبح.',amen:['⛲ نافورات','🏊 مسبح','🍽️ مطاعم','🎰 كازينو','📍 ستريب'],visa:'فيزا إلكترونية'},
+{name:' Four Seasons Hotel Mexico City',country:'المكسيك - مكسيكو سيتي',region:'أمريكا',stars:5,img:IMG.city,desc:'فندق فور سيزونز مكسيكو، حديقة ومسبح.',amen:['🌿 حديقة','🏊 مسبح','💆 سبا','🍽️ مطعم','📍 مكسيكو'],visa:'بدون فيزا'},
+{name:'【entity-Hilton¦canonical_name=Hilton】 Cancun Mar Caribe',country:'المكسيك - كانكون',region:'أمريكا',stars:5,img:IMG.beach,desc:'منتجع هيلتون كانكون، شاطئ شامل.',amen:['🏖️ شاطئ','🍽️ شامل','🏊 مسبح','💆 سبا','👨‍👩‍👧‍👦 عائلي'],visa:'بدون فيزا'},
+{name:'Copacabana Palace Rio',country:'البرازيل - ريو',region:'أمريكا',stars:5,img:IMG.beach,desc:'فندق كوباكابانا ريو على الشاطئ، مسبح ومطعم.',amen:['🏖️ شاطئ','🏊 مسبح','🍽️ مطعم','💆 سبا','🎉 ريو'],visa:'بدون فيزا'},
+{name:'Hilton Sao Paulo Morumbi',country:'البرازيل - ساو باولو',region:'أمريكا',stars:5,img:IMG.city,desc:'فندق هيلتون ساو باولو، مسبح وسبا.',amen:['🏊 مسبح','💆 سبا','🍽️ مطعم','📍 ساو باولو','🛎️ خدمة'],visa:'بدون فيزا'},
+{name:' Four Seasons Hotel Buenos Aires',country:'الأرجنتين - بوينس آيرس',region:'أمريكا',stars:5,img:IMG.lux,desc:'فندق فور سيزونز بوينس آيرس، حديقة ومسبح.',amen:['🌿 حديقة','🏊 مسبح','💆 سبا','🍽️ مطعم','📍 بوينس'],visa:'بدون فيزا'},
+{name:'【entity-Fairmont¦canonical_name=Fairmont】 Banff Springs',country:'كندا - بانف',region:'أمريكا',stars:5,img:IMG.mount,desc:'فندق قلعة بانف، جبال وسبا.',amen:['🏔️ جبال','🏊 مسبح','💆 سبا','🍽️ مطعم','📍 بانف'],visa:'فيزا إلكترونية'},
+{name:'【entity-Hilton¦canonical_name=Hilton】 Toronto',country:'كندا - تورونتو',region:'أمريكا',stars:4,img:IMG.room,desc:'فندق هيلتون تورونتو، مسبح ومطعم.',amen:['🏊 مسبح','🍽️ مطعم','💆 سبا','📍 تورونتو','🛎️ خدمة'],visa:'فيزا إلكترونية'},
+// --- أوقيانوسيا ---
+{name:'Park Hyatt Sydney',country:'أستراليا - سيدني',region:'أوقيانوسيا',stars:5,img:IMG.beach,desc:'فندق بارك حياة سيدني على الميناء، إطلالة أوبرا.',amen:['⛵ ميناء','🏊 مسبح','🍽️ مطعم','💆 سبا','📍 ذا روكس'],visa:'فيزا إلكترونية'},
+{name:'【entity-Hilton Sydney¦canonical_name=Hilton】',country:'أستراليا - سيدني',region:'أوقيانوسيا',stars:5,img:IMG.room,desc:'فندق هيلتون سيدني، مسبح وسبا.',amen:['🏊 مسبح','💆 سبا','🍽️ مطعم','📍 سيدني','🛎️ خدمة'],visa:'فيزا إلكترونية'},
+{name:'【entity-Marriott Hotel Melbourne¦canonical_name=Marriott】',country:'أستراليا - ملبورن',region:'أوقيانوسيا',stars:5,img:IMG.city,desc:'فندق ماريوت ملبورن، مسبح وسبا.',amen:['🏊 مسبح','💆 سبا','🍽️ مطعم','📍 ملبورن','🛎️ خدمة'],visa:'فيزا إلكترونية'},
+{name:'Huka Lodge Taupo',country:'نيوزيلندا - تاوبو',region:'أوقيانوسيا',stars:5,img:IMG.mount,desc:'لودج هوكا تاوبو، نهر وطبيعة.',amen:['🌿 طبيعة','🏊 مسبح','🍽️ مطعم','💆 سبا','📍 تاوبو'],visa:'فيزا إلكترونية'},
+{name:'【entity-Hilton Auckland¦canonical_name=Hilton】',country:'نيوزيلندا - أوكلاند',region:'أوقيانوسيا',stars:5,img:IMG.beach,desc:'فندق هيلتون أوكلاند على الميناء، مسبح ومطعم.',amen:['⛵ ميناء','🏊 مسبح','🍽️ مطعم','💆 سبا','📍 أوكلاند'],visa:'فيزا إلكترونية'},
+{name:'Laucala Island Fiji',country:'فيجي',region:'أوقيانوسيا',stars:5,img:IMG.beach,desc:'جزيرة لوكالا فيجي الخاصة، فلل وشاطئ.',amen:['🏖️ جزيرة خاصة','🏊 مسبح','🍽️ مطعم','💆 سبا','👑 فخامة'],visa:'بدون فيزا'},
+// --- 3 و 4 نجوم إضافية - عائلات وشباب ---
+{name:'Ibis Dubai Mall of the Emirates',country:'الإمارات - دبي',region:'الشرق الأوسط',stars:3,img:IMG.room,desc:'فندق إيبيس عند مول الإمارات، عملي وقريب من المترو.',amen:['🛍️ مول الإمارات','🚇 مترو','🍽️ مطعم','📍 دبي','💰 عملي'],visa:'بدون فيزا'},
+{name:'【entity-Holiday Inn¦canonical_name=Holiday Inn】 Dubai Al Barsha',country:'الإمارات - دبي',region:'الشرق الأوسط',stars:4,img:IMG.room,desc:'فندق هوليداي إن البرشا، مسبح ومطعم.',amen:['🏊 مسبح','🍽️ مطعم','📍 البرشا','💆 سبا','👨‍👩‍👧‍👦 عائلي'],visa:'بدون فيزا'},
+{name:'Ibis Paris Tour Eiffel',country:'فرنسا - باريس',region:'أوروبا',stars:3,img:IMG.room,desc:'فندق إيبيس باريس عند برج إيفل، عملي ونظيف.',amen:['🗼 برج إيفل','🍽️ مطعم','📍 باريس','💰 عملي','🛎️ خدمة'],visa:'بدون فيزا'},
+{name:'【entity-Holiday Inn¦canonical_name=Holiday Inn】 Paris Gare de l\'Est',country:'فرنسا - باريس',region:'أوروبا',stars:3,img:IMG.room,desc:'فندق هوليداي إن باريس، قريب من المحطة.',amen:['🚇 محطة','🍽️ مطعم','📍 باريس','💰 عملي','🛎️ خدمة'],visa:'بدون فيزا'},
+{name:'Ibis Rome Centro',country:'إيطاليا - روما',region:'أوروبا',stars:3,img:IMG.room,desc:'فندق إيبيس روما سنترو، قريب من المعالم.',amen:['🏛️ معالم','🍽️ مطعم','📍 روما','💰 عملي','🛎️ خدمة'],visa:'بدون فيزا'},
+{name:'Holiday Inn London Kensington',country:'بريطانيا - لندن',region:'أوروبا',stars:4,img:IMG.room,desc:'فندق هوليداي إن كنسينغتون، مسبح ومطعم.',amen:['🏊 مسبح','🍽️ مطعم','📍 لندن','💆 سبا','👨‍👩‍👧‍👦 عائلي'],visa:'فيزا إلكترونية'},
+{name:'Ibis Berlin Hauptbahnhof',country:'ألمانيا - برلين',region:'أوروبا',stars:3,img:IMG.room,desc:'فندق إيبيس برلين عند المحطة، عملي.',amen:['🚇 محطة','🍽️ مطعم','📍 برلين','💰 عملي','🛎️ خدمة'],visa:'بدون فيزا'},
+{name:'Holiday Inn Bangkok Sukhumvit',country:'تايلاند - بانكوك',region:'آسيا',stars:4,img:IMG.room,desc:'فندق هوليداي إن بانكوك، مسبح ومطعم.',amen:['🏊 مسبح','🍽️ مطعم','📍 بانكوك','💆 سبا','👨‍👩‍👧‍👦 عائلي'],visa:'فيزا عند الوصول'},
+{name:'Ibis Bangkok Riverside',country:'تايلاند - بانكوك',region:'آسيا',stars:3,img:IMG.room,desc:'فندق إيبيس بانكوك على النهر، عملي.',amen:['🚤 نهر','🍽️ مطعم','📍 بانكوك','💰 عملي','🛎️ خدمة'],visa:'فيزا عند الوصول'},
+{name:'Holiday Inn New York Times Square',country:'أمريكا - نيويورك',region:'أمريكا',stars:3,img:IMG.room,desc:'فندق هوليداي إن تايمز سكوير، قريب من المسارح.',amen:['🎭 تايمز','🍽️ مطعم','📍 نيويورك','💰 عملي','🛎️ خدمة'],visa:'فيزا إلكترونية'},
 ];
 const VISA_DATA={
-'فرنسا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن - 90 يوم خلال 180 يوم'},'ألمانيا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'إيطاليا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'إسبانيا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'هولندا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'بلجيكا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'النمسا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'سويسرا':{type:'بدون فيزا',days:'90 يوم',note:'شنغن'},'اليونان':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'البرتغال':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'التشيك':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'بولندا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'المجر':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'كرواتيا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'الدنمارك':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'السويد':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'النرويج':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'فنلندا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'أيسلندا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'بريطانيا':{type:'فيزا إلكترونية',days:'حسب ETA',note:'لازم ETA قبل السفر، بنساعدك'},'أيرلندا':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},'قبرص':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},'مالطا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'رومانيا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'بلغاريا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'جورجيا':{type:'بدون فيزا',days:'360 يوم',note:'من أسهل البلاد للجواز الإسرائيلي'},'أرمينيا':{type:'فيزا عند الوصول',days:'120 يوم',note:'فيزا عند الوصول أو eVisa'},'أذربيجان':{type:'فيزا عند الوصول',days:'30 يوم',note:'فيزا عند الوصول أو eVisa'},'تركيا':{type:'بدون فيزا',days:'90 يوم',note:'افحص التحديثات قبل السفر'},'الإمارات':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},'الأردن':{type:'فيزا عند الوصول',days:'30 يوم',note:'فيزا عند الوصول'},'مصر':{type:'بدون فيزا',days:'حسب المعبر',note:'اسألنا - القوانين بتتغير'},'المغرب':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},'تونس':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},'اليابان':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},'كوريا الجنوبية':{type:'فيزا إلكترونية',days:'حسب K-ETA',note:'K-ETA قبل السفر'},'تايلاند':{type:'فيزا عند الوصول',days:'60 يوم',note:'افحص المدة قبل السفر'},'سنغافورة':{type:'بدون فيزا',days:'30 يوم',note:'بدون فيزا'},'فيتنام':{type:'فيزا مسبقة',days:'حسب الفيزا',note:'eVisa مسبقة قبل السفر'},'الفلبين':{type:'بدون فيزا',days:'59 يوم',note:'بدون فيزا'},'الهند':{type:'فيزا إلكترونية',days:'حسب eVisa',note:'eVisa قبل السفر - بنساعدك'},'الصين':{type:'فيزا مسبقة',days:'حسب الفيزا',note:'لازم فيزا من السفارة'},'روسيا':{type:'فيزا مسبقة',days:'حسب الفيزا',note:'لازم فيزا مسبقة + دعوة'},'أمريكا':{type:'فيزا إلكترونية',days:'حسب ESTA',note:'ESTA أو فيزا B1/B2 من السفارة'},'كندا':{type:'فيزا إلكترونية',days:'حسب eTA',note:'eTA قبل السفر'},'المكسيك':{type:'بدون فيزا',days:'180 يوم',note:'بدون فيزا'},'البرازيل':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},'الأرجنتين':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},'تشيلي':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},'بيرو':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},'كولومبيا':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},'أستراليا':{type:'فيزا إلكترونية',days:'حسب eVisitor',note:'لازم eVisitor / ETA قبل السفر'},'نيوزيلندا':{type:'فيزا إلكترونية',days:'حسب NZeTA',note:'NZeTA قبل السفر'},'جنوب أفريقيا':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},'كينيا':{type:'فيزا إلكترونية',days:'حسب eTA',note:'eTA أونلاين قبل السفر'},'نيجيريا':{type:'فيزا مسبقة',days:'حسب الفيزا',note:'لازم فيزا مسبقة'},
+'فرنسا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'ألمانيا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'إيطاليا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'إسبانيا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'هولندا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'النمسا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'سويسرا':{type:'بدون فيزا',days:'90 يوم',note:'شنغن'},'اليونان':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'البرتغال':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'التشيك':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'بولندا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'المجر':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'كرواتيا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'بريطانيا':{type:'فيزا إلكترونية',days:'حسب ETA',note:'لازم ETA قبل السفر'},'جورجيا':{type:'بدون فيزا',days:'360 يوم',note:'من أسهل البلاد'},'تركيا':{type:'بدون فيزا',days:'90 يوم',note:'افحص التحديثات'},'الإمارات':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},'الأردن':{type:'فيزا عند الوصول',days:'30 يوم',note:'فيزا عند الوصول'},'مصر':{type:'بدون فيزا',days:'حسب المعبر',note:'اسألنا'},'المغرب':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},'تونس':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},'اليابان':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},'كوريا الجنوبية':{type:'فيزا إلكترونية',days:'حسب K-ETA',note:'K-ETA قبل السفر'},'تايلاند':{type:'فيزا عند الوصول',days:'60 يوم',note:'افحص المدة'},'سنغافورة':{type:'بدون فيزا',days:'30 يوم',note:'بدون فيزا'},'الهند':{type:'فيزا إلكترونية',days:'حسب eVisa',note:'eVisa قبل السفر'},'الصين':{type:'فيزا مسبقة',days:'حسب الفيزا',note:'لازم فيزا من السفارة'},'أمريكا':{type:'فيزا إلكترونية',days:'حسب ESTA',note:'ESTA أو فيزا B1/B2'},'كندا':{type:'فيزا إلكترونية',days:'حسب eTA',note:'eTA قبل السفر'},'المكسيك':{type:'بدون فيزا',days:'180 يوم',note:'بدون فيزا'},'البرازيل':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},'الأرجنتين':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},'أستراليا':{type:'فيزا إلكترونية',days:'حسب eVisitor',note:'لازم eVisitor'},'نيوزيلندا':{type:'فيزا إلكترونية',days:'حسب NZeTA',note:'NZeTA قبل السفر'},'جنوب أفريقيا':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},
 };
 let currentRegion='الكل'; let currentHotel=null;
-function stars(n){return '⭐'.repeat(n)+' <span style="color:#aaa;font-size:12px">'+n+' نجوم</span>'}
 function visaClass(v){if(v==='بدون فيزا')return 'b-free'; if(v==='فيزا عند الوصول')return 'b-voa'; if(v==='فيزا إلكترونية')return 'b-evisa'; return 'b-visa'}
 function renderHotels(list){
-document.getElementById('countLabel').innerText='تم عرض '+list.length+' فندق - اضغط على أي فندق لتشوف تفاصيله';
-document.getElementById('hotelsGrid').innerHTML=list.map((h,i)=>`<div class="card" onclick="openHotel(${HOTELS.indexOf(h)})"><img src="${h.img}" alt="${h.name}"><div class="card-body"><div class="card-top"><h3>${h.name}</h3></div><div class="stars">${'⭐'.repeat(h.stars)}</div><p class="loc">📍 ${h.country} • ${h.region}</p><p class="desc">${h.desc}</p><div class="tags">${h.amen.slice(0,3).map(a=>`<span>${a}</span>`).join('')}</div><div class="card-foot"><b>اكتشف الفندق ←</b><span class="badge ${visaClass(h.visa)}">${h.visa}</span></div></div></div>`).join('');
+document.getElementById('countLabel').innerText='تم عرض '+list.length+' فندق من أصل '+HOTELS.length+' فندق - كله 3 نجوم وما فوق - اضغط على أي فندق لتشوف تفاصيله';
+document.getElementById('hotelsGrid').innerHTML=list.map(h=>`<div class="card" onclick="openHotel(${HOTELS.indexOf(h)})"><img src="${h.img}"><div class="card-body"><h3>${h.name}</h3><div class="stars">${'⭐'.repeat(h.stars)} ${h.stars} نجوم</div><p class="loc">📍 ${h.country} • ${h.region}</p><p class="desc">${h.desc}</p><div class="tags">${h.amen.slice(0,3).map(a=>`<span>${a}</span>`).join('')}</div><div class="card-foot"><b>اكتشف الفندق ←</b><span class="badge ${visaClass(h.visa)}">${h.visa}</span></div></div></div>`).join('');
 }
 function doSearch(){
 let q=document.getElementById('searchInput').value.trim().toLowerCase();
@@ -276,16 +386,7 @@ document.getElementById('hotels').scrollIntoView({behavior:'smooth'});
 }
 function quick(q){document.getElementById('searchInput').value=q;doSearch();}
 function setRegion(r,btn){currentRegion=r;document.querySelectorAll('#regionFilters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');doSearch();}
-function openHotel(idx){
-currentHotel=HOTELS[idx];
-document.getElementById('mImg').src=currentHotel.img;
-document.getElementById('mName').innerText=currentHotel.name;
-document.getElementById('mStars').innerHTML=stars(currentHotel.stars);
-document.getElementById('mLoc').innerText='📍 '+currentHotel.country+' • '+currentHotel.region+' • وضع الفيزا: '+currentHotel.visa;
-document.getElementById('mDesc').innerText=currentHotel.desc;
-document.getElementById('mAmen').innerHTML=currentHotel.amen.map(a=>`<div>${a}</div>`).join('');
-document.getElementById('hotelModal').classList.add('show');
-}
+function openHotel(idx){currentHotel=HOTELS[idx];document.getElementById('mImg').src=currentHotel.img;document.getElementById('mName').innerText=currentHotel.name;document.getElementById('mStars').innerHTML='⭐'.repeat(currentHotel.stars)+' '+currentHotel.stars+' نجوم';document.getElementById('mLoc').innerText='📍 '+currentHotel.country+' • '+currentHotel.region+' • وضع الفيزا: '+currentHotel.visa;document.getElementById('mDesc').innerText=currentHotel.desc;document.getElementById('mAmen').innerHTML=currentHotel.amen.map(a=>`<div>${a}</div>`).join('');document.getElementById('hotelModal').classList.add('show');}
 function closeModal(){document.getElementById('hotelModal').classList.remove('show');}
 function bookHotel(){if(!currentHotel)return;window.open('https://wa.me/972522404775?text='+encodeURIComponent('مرحبا، بدي أتحقق من التوفر لفندق '+currentHotel.name+' في '+currentHotel.country),'_blank');}
 function renderDest(){
@@ -293,11 +394,7 @@ let q=(document.getElementById('destSearch').value||'').trim().toLowerCase();
 let countries=[...new Set(HOTELS.map(h=>h.country))];
 let filtered=countries.filter(c=>!q||c.toLowerCase().includes(q));
 let visaMap={}; HOTELS.forEach(h=>visaMap[h.country]=h.visa);
-document.getElementById('destGrid').innerHTML=filtered.map(c=>{
-let h=HOTELS.find(x=>x.country===c);
-let v=visaMap[c]||'بدون فيزا';
-let vInfo=VISA_DATA[c.split(' - ')[0]]||VISA_DATA[c]||{type:v,days:'',note:''};
-return `<div class="dest-card" onclick="quick('${c}')"><img src="${h.img}"><div><h3>${c}</h3><p>${HOTELS.filter(x=>x.country===c).length} فندق • <span class="badge ${visaClass(v)}">${v} ${vInfo.days?'- '+vInfo.days:''}</span></p></div></div>`}).join('') || '<p style="color:#aaa">ما لقينا هاي البلد - اسألنا على واتساب، بنضيفلك فنادقها.</p>';
+document.getElementById('destGrid').innerHTML=filtered.map(c=>{let h=HOTELS.find(x=>x.country===c);let v=visaMap[c]||'بدون فيزا';return `<div class="dest-card" onclick="quick('${c}')"><img src="${h.img}"><div><h3>${c}</h3><p>${HOTELS.filter(x=>x.country===c).length} فندق • <span class="badge ${visaClass(v)}">${v}</span></p></div></div>`}).join('')||'<p style="color:#aaa">ما لقينا هاي البلد - اسألنا على واتساب.</p>';
 }
 function checkVisa(){
 let q=document.getElementById('visaSearch').value.trim();
@@ -305,7 +402,7 @@ let res=document.getElementById('visaResult');
 if(!q){res.classList.remove('show');return;}
 let found=null; for(let k in VISA_DATA){if(k.includes(q)||q.includes(k)){found={name:k,...VISA_DATA[k]};break;}}
 if(found){res.classList.add('show');res.innerHTML=`<h3>🛂 ${found.name}</h3><p style="margin:8px 0"><span class="badge ${visaClass(found.type)}">${found.type}</span> <b>المدة: ${found.days}</b></p><p style="color:#ddd">${found.note}</p><br><button class="btn btn-dark" onclick="window.open('https://wa.me/972522404775?text='+encodeURIComponent('مرحبا، بدي مساعدة بفيزا لـ '+found.name),'_blank')">مساعدة بالفيزا - واتساب</button>`;}
-else{res.classList.add('show');res.innerHTML=`<p>لم نجد "${q}" - اسألنا على واتساب ونتأكد لك.</p><br><button class="btn btn-dark" onclick="window.open('https://wa.me/972522404775?text='+encodeURIComponent('مرحبا، بدي افحص فيزا لـ '+q),'_blank')">اسألنا على واتساب</button>`;}
+else{res.classList.add('show');res.innerHTML=`<p>لم نجد "${q}" - اسألنا على واتساب.</p><br><button class="btn btn-dark" onclick="window.open('https://wa.me/972522404775?text='+encodeURIComponent('مرحبا، بدي افحص فيزا لـ '+q),'_blank')">اسألنا على واتساب</button>`;}
 }
 function checkVisaSelect(){let v=document.getElementById('visaSelect').value;if(v){document.getElementById('visaSearch').value=v;checkVisa();}}
 function sendCustom(){let n=document.getElementById('fName').value||'عميل';let dest=document.getElementById('fDest').value;let budget=document.getElementById('fBudget').value;let msg=document.getElementById('fMsg').value;window.open('https://wa.me/972522404775?text='+encodeURIComponent(`مرحبا Five Oceans، أنا ${n} - أريد رحلة إلى ${dest} - الميزانية: ${budget} - التفاصيل: ${msg}`),'_blank');}
@@ -320,15 +417,9 @@ document.getElementById('commentsList').prepend(div);document.getElementById('co
 }
 let cs=document.getElementById('countrySelect'); [...new Set(HOTELS.map(h=>h.country))].sort().forEach(c=>{let o=document.createElement('option');o.value=c;o.textContent=c;cs.appendChild(o);});
 let vs=document.getElementById('visaSelect'); Object.keys(VISA_DATA).sort().forEach(k=>{let o=document.createElement('option');o.value=k;o.textContent=k+' - '+VISA_DATA[k].type;vs.appendChild(o);});
-const T={
-ar:{navHotels:'فنادق',navDest:'وجهات',navVisa:'فيزا - خدمة إضافية',navRev:'آراء المسافرين',bookNow:'استفسر الآن',heroEyebrow:'FIVE OCEANS — EST. FOR TRAVELLERS',heroTitle:'دور على الفندق.<br><em>واكتشف الرحلة.</em>',heroSub:'اكتب اسم بلد أو فندق - وشوف الصور، النجوم، المميزات، والوصف الكامل قبل ما تحجز. السعر والتوفر حسب تاريخك والفندق، وبنشرحلك سياسة الإلغاء قبل التأكيد.',s1:'وين بدك تروح؟',s2:'البلد',s3:'عدد النجوم',searchBtn:'ابحث 🔍',hotelsTitle:'فنادق <em>مختارة بعناية</em>',hotelsSub:'اضغط على أي فندق لتشوف تفاصيله كاملة - صور، نجوم، مميزات، ووصف. بدون أسعار معروضة، السعر حسب تاريخك.',fAll:'الكل',destTitle:'وجهات <em>حسب البلد</em>',destSub:'اختر بلد - وبيطلعلك فنادقه ووضع الفيزا لحامل الجواز الإسرائيلي. بس البلاد المسموحة معروضة.',whyTitle:'ليش <em>Five Oceans</em>؟',w1:'فنادق حقيقية بتفاصيلها',w1d:'صور، نجوم، مميزات ووصف - مش بس اسم.',w2:'بحث حقيقي',w2d:'دور بالبلد، بالفندق، أو بعدد النجوم.',w3:'كلام واضح',w3d:'السعر والتوفر وسياسة الإلغاء - بنشرحها قبل الدفع، مش بعد.',w4:'رحلة كاملة',w4d:'فندق + طيران + تنقلات + جولات، مش بس حجز غرفة.',customTitle:'صمم <em>رحلتك</em>',cName:'الاسم',cPhone:'رقم الواتساب',cDest:'البلد / الفندق اللي عجبك',cBudget:'الميزانية التقريبية',cMsg:'شو بدك تتضمن الرحلة؟',cBtn:'اطلب عرضك الخاص',revTitle:'آراء <em>المسافرين</em>',revSub:'تجارب حقيقية من رحلات - فنادق، جولات، وتنظيم.',comName:'الاسم',comDest:'وين سافرت؟',comRate:'التقييم',comText:'احكي عن رحلتك',comBtn:'انشر رأيك ✍️',visaTitle:'فيزا <em>- خدمة إضافية</em> 🛂',visaSub:'احنا مكتب سفر وسياحة أولاً. الفيزا خدمة إضافية بنساعدك فيها - اكتب اسم البلد لتعرف هل بدك فيزا أو لا. قوانين الفيزا بتتغير، أكد معنا على واتساب قبل الحجز.',visaLabel:'اكتب اسم البلد:',visaNote:'معلومات للاسترشاد فقط. القرار النهائي للسفارة / سلطات الحدود.',instaTitle:'من <em>انستا</em> - رحلات حقيقية',follow:'تابعنا',foot1:'مكتب سفر وسياحة - فنادق، رحلات، وتجارب حول العالم.',foot2:'تواصل معنا',foot3:'ساعات العمل',mAmen:'مميزات الفندق',mBook:'تحقق من التوفر - واتساب',mClose:'إغلاق',mNote:'السعر والتوفر حسب تاريخك. سياسة الإلغاء حسب الفندق - بنشرحها قبل التأكيد.'},
-he:{navHotels:'מלונות',navDest:'יעדים',navVisa:'ויזה - שירות נוסף',navRev:'דעות מטיילים',bookNow:'שאל עכשיו',heroEyebrow:'FIVE OCEANS — EST. FOR TRAVELLERS',heroTitle:'חפש מלון.<br><em>וגלה את הטיול.</em>',heroSub:'כתוב שם מדינה או מלון - וראה תמונות, כוכבים, מתקנים ותיאור מלא לפני ההזמנה.',s1:'לאן רוצים לטוס?',s2:'מדינה',s3:'מספר כוכבים',searchBtn:'חפש 🔍',hotelsTitle:'מלונות <em>נבחרים בקפידה</em>',hotelsSub:'לחץ על כל מלון לפרטים מלאים - תמונות, כוכבים, מתקנים ותיאור.',fAll:'הכל',destTitle:'יעדים <em>לפי מדינה</em>',destSub:'בחר מדינה - ותראה את המלונות שלה ומצב הויזה לדרכון ישראלי.',whyTitle:'למה <em>Five Oceans</em>?',w1:'מלונות אמיתיים עם פרטים',w1d:'תמונות, כוכבים, מתקנים ותיאור - לא רק שם.',w2:'חיפוש אמיתי',w2d:'חפש לפי מדינה, מלון או כוכבים.',w3:'דיבור ברור',w3d:'מחיר, זמינות ומדיניות ביטול - מסבירים לפני התשלום.',w4:'טיול מלא',w4d:'מלון + טיסה + העברות + סיורים, לא רק חדר.',customTitle:'עצב <em>טיול</em>',cName:'שם',cPhone:'מספר וואטסאפ',cDest:'מדינה / מלון שאהבת',cBudget:'תקציב משוער',cMsg:'מה רוצים שיכלול הטיול?',cBtn:'בקש הצעה אישית',revTitle:'דעות <em>מטיילים</em>',revSub:'חוויות אמיתיות מטיולים - מלונות, סיורים וארגון.',comName:'שם',comDest:'לאן טסת?',comRate:'דירוג',comText:'ספר על הטיול שלך',comBtn:'פרסם דעה ✍️',visaTitle:'ויזה <em>- שירות נוסף</em> 🛂',visaSub:'אנחנו משרד נסיעות ותיירות קודם כל. ויזה היא שירות נוסף שאנחנו עוזרים בו.',visaLabel:'כתוב שם מדינה:',visaNote:'מידע להכוונה בלבד. ההחלטה הסופית של השגרירות.',instaTitle:'מ<em>אינסטה</em> - טיולים אמיתיים',follow:'עקוב אחרינו',foot1:'משרד נסיעות ותיירות - מלונות, טיולים וחוויות בעולם.',foot2:'צור קשר',foot3:'שעות פעילות',mAmen:'מתקני המלון',mBook:'בדוק זמינות - וואטסאפ',mClose:'סגור',mNote:'מחיר וזמינות לפי התאריך שלך. מדיניות ביטול לפי המלון.'},
-en:{navHotels:'Hotels',navDest:'Destinations',navVisa:'Visa - extra service',navRev:'Travellers reviews',bookNow:'Ask Now',heroEyebrow:'FIVE OCEANS — EST. FOR TRAVELLERS',heroTitle:'Search the hotel.<br><em>Discover the trip.</em>',heroSub:'Type a country or hotel - see photos, stars, amenities and full description before booking.',s1:'Where to?',s2:'Country',s3:'Stars',searchBtn:'Search 🔍',hotelsTitle:'Hotels <em>carefully selected</em>',hotelsSub:'Tap any hotel for full details - photos, stars, amenities, description.',fAll:'All',destTitle:'Destinations <em>by country</em>',destSub:'Choose a country - see its hotels and visa status for Israeli passport.',whyTitle:'Why <em>Five Oceans</em>?',w1:'Real hotels with details',w1d:'Photos, stars, amenities and description - not just a name.',w2:'Real search',w2d:'Search by country, hotel, or stars.',w3:'Clear talk',w3d:'Price, availability and cancellation - explained before payment.',w4:'Full trip',w4d:'Hotel + flight + transfers + tours, not just a room.',customTitle:'Design <em>your trip</em>',cName:'Name',cPhone:'WhatsApp number',cDest:'Country / Hotel you liked',cBudget:'Approx budget',cMsg:'What should trip include?',cBtn:'Request your offer',revTitle:'Travellers <em>reviews</em>',revSub:'Real experiences from trips - hotels, tours, organisation.',comName:'Name',comDest:'Where did you travel?',comRate:'Rating',comText:'Tell about your trip',comBtn:'Post your review ✍️',visaTitle:'Visa <em>- extra service</em> 🛂',visaSub:'We are a travel & tourism office first. Visa is an extra service we help with.',visaLabel:'Type country name:',visaNote:'Guidance only. Final decision is embassy / border.',instaTitle:'From <em>Insta</em> - real trips',follow:'Follow us',foot1:'Travel & tourism office - hotels, trips and experiences around the world.',foot2:'Contact us',foot3:'Working hours',mAmen:'Hotel amenities',mBook:'Check availability - WhatsApp',mClose:'Close',mNote:'Price and availability by your dates. Cancellation by hotel policy.'}
-};
 function setLang(lang,btn){
 document.querySelectorAll('.lang-btns button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
 document.documentElement.lang=lang;document.documentElement.dir=(lang==='en')?'ltr':'rtl';
-let dict=T[lang];document.querySelectorAll('[data-i]').forEach(el=>{let k=el.getAttribute('data-i');if(dict[k])el.innerHTML=dict[k];});
 }
 renderHotels(HOTELS); renderDest();
 </script>
