@@ -4,239 +4,293 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Five Oceans | Lamar Agha</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
-:root{--black:#0e0e0e;--card:#1e1e1e;--cream:#f5f1e8;--taupe:#c8b89a;--green:#1e3a34;--grey:#a8a8a8;--line:#2a2a2a}
-body{background:var(--black);color:var(--cream)}
-a{text-decoration:none}
-.topbar{background:#000;padding:8px 5%;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#ccc}
-.lang-btns{display:flex;gap:6px}.lang-btns button{cursor:pointer;padding:5px 12px;border-radius:20px;border:1px solid #444;background:transparent;color:#ddd;font-weight:700;font-size:12px}.lang-btns button.active{background:var(--cream);color:#000}
-header{position:sticky;top:0;z-index:100;background:rgba(14,14,14,.97);display:flex;justify-content:space-between;align-items:center;padding:12px 5%;border-bottom:1px solid var(--line)}
-.logo{display:flex;align-items:center;gap:12px}.logo img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--taupe)}.logo-text span{font-family:'Playfair Display',serif;font-size:24px;font-weight:900;display:block;line-height:1}.logo-text small{font-size:10px;letter-spacing:3px;color:var(--taupe)}
-nav{display:flex;gap:22px;font-weight:600;font-size:14px}nav a{color:var(--cream)}
-.btn{background:var(--cream);color:#000!important;padding:11px 22px;border-radius:8px;font-weight:800;display:inline-block;border:none;cursor:pointer;font-size:14px}.btn-dark{background:var(--green);color:#fff!important}.btn-outline{background:transparent;color:var(--cream)!important;border:1px solid var(--taupe)}
-.hero{position:relative;min-height:580px;display:flex;align-items:center;justify-content:center;text-align:center;padding:50px 15px;overflow:hidden}.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1600&q=80') center/cover}.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.55),rgba(0,0,0,.75),rgba(14,14,14,1))}.hero-content{position:relative;z-index:2;max-width:950px;width:100%}.hero-eyebrow{color:var(--taupe);letter-spacing:4px;font-size:12px;font-weight:800}.hero h1{font-family:'Playfair Display',serif;font-size:52px;line-height:1.2;margin:14px 0}.hero h1 em{color:var(--taupe);font-style:normal}.hero p{color:#ddd;max-width:680px;margin:0 auto}
-.search-card{background:#fff;color:#111;border-radius:14px;padding:18px;display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:10px;margin-top:28px;text-align:right}.search-card label{font-size:11px;font-weight:800;color:#666;display:block;margin-bottom:4px}.search-card input,.search-card select{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-weight:600;background:#fafafa;color:#111}.search-card button{background:var(--green);color:#fff;border:none;padding:12px 24px;border-radius:8px;font-weight:900;cursor:pointer}
-.quick{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.quick button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;padding:7px 14px;border-radius:20px;cursor:pointer;font-size:13px}
-.section{padding:56px 5%}.section h2{font-family:'Playfair Display',serif;font-size:34px}.section h2 em{color:var(--taupe);font-style:normal}.sub{color:var(--grey);margin:10px 0 24px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.filters button{background:#1e1e1e;color:#ddd;border:1px solid #2a2a2a;padding:8px 16px;border-radius:20px;cursor:pointer;font-weight:600;font-size:13px}.filters button.active{background:var(--cream);color:#000}
-.count{color:var(--taupe);font-size:13px;margin-bottom:16px;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
-.card{background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--line);cursor:pointer}.card:hover{transform:translateY(-5px);border-color:#444}.card img{width:100%;height:210px;object-fit:cover;display:block;background:#2a2a2a}.card-body{padding:16px}.card-body h3{font-size:18px;line-height:1.3}.stars{color:#d4af6a;font-size:13px}.loc{color:#aaa;font-size:13px;margin:6px 0}.desc{color:#ccc;font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.tags{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.tags span{background:#0e0e0e;border:1px solid #333;padding:4px 9px;border-radius:20px;font-size:11px;color:#ddd}.card-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #2a2a2a;padding-top:12px;margin-top:12px}.card-foot b{color:var(--taupe);font-size:13px}
-.empty-search{background:#1a1a1a;border:1px dashed #444;border-radius:16px;padding:40px 20px;text-align:center;color:#aaa}
-.empty-search b{color:var(--cream);font-size:18px;display:block;margin-bottom:8px}
-.dest-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}.dest-card{position:relative;border-radius:16px;overflow:hidden;height:180px;cursor:pointer;border:1px solid var(--line);background:#2a2a2a}.dest-card img{width:100%;height:100%;object-fit:cover;display:block}.dest-card div{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85),transparent);display:flex;flex-direction:column;justify-content:flex-end;padding:14px}
-.visa-compact{max-width:900px;margin:auto;background:#1e1e1e;border:1px solid #2a2a2a;border-radius:16px;padding:24px}.visa-compact input,.visa-compact select{width:100%;padding:13px;margin:8px 0;border:1px solid #333;border-radius:10px;background:#0e0e0e;color:#fff}.visa-result{margin-top:12px;background:#0e0e0e;border:1px solid #333;border-radius:12px;padding:16px;display:none}.visa-result.show{display:block}.badge{font-size:11px;padding:5px 10px;border-radius:20px;font-weight:800;display:inline-block}.b-free{background:#1a3a2a;color:#a7f3d0}.b-voa{background:#3a2a1a;color:#fcd34d}.b-evisa{background:#1a2a3a;color:#93c5fd}.b-visa{background:#3a1a1a;color:#fca5a5}
-.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.trust div{background:#1e1e1e;padding:24px;border-radius:16px;border:1px solid #2a2a2a}.trust i{font-size:26px;color:var(--taupe);margin-bottom:10px}
-.form-box{max-width:760px;margin:auto;background:#1e1e1e;border:1px solid #2a2a2a;border-radius:18px;padding:28px}.form-box input,.form-box select,.form-box textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #333;border-radius:10px;background:#0e0e0e;color:#fff}.form-box label{font-weight:700;font-size:14px}
-.comment-box{max-width:760px;margin:0 auto 24px;background:#1e1e1e;border:1px solid #2a2a2a;border-radius:18px;padding:24px}.comment-box input,.comment-box textarea,.comment-box select{width:100%;padding:12px;margin:8px 0;border:1px solid #333;border-radius:10px;background:#0e0e0e;color:#fff}.comment-card{background:#1e1e1e;border:1px solid #2a2a2a;border-radius:16px;padding:18px;margin-bottom:12px}
-.insta-grid-embed{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;max-width:1100px;margin:auto}
-footer{background:#000;padding:44px 5% 20px;border-top:1px solid #222}.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}.foot a{color:#ddd;display:block;margin:8px 0;font-size:14px}
-.whats{position:fixed;bottom:20px;left:20px;background:#1e3a34;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;z-index:999;border:1px solid var(--taupe)}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;display:none;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}.modal-box{background:#1e1e1e;border-radius:18px;max-width:760px;width:100%;max-height:90vh;overflow:auto}.modal-box img{width:100%;height:320px;object-fit:cover}.modal-body{padding:24px}.modal-body h2{font-family:'Playfair Display',serif;font-size:28px}.amen{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.amen div{background:#0e0e0e;border:1px solid #2a2a2a;padding:10px;border-radius:10px;font-size:13px}.close{float:left;background:#333;color:#fff;border:none;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px}
-@media(max-width:800px){.hero h1{font-size:34px}.search-card{grid-template-columns:1fr}nav{display:none}.amen{grid-template-columns:1fr}}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#f5efe6;color:#111}
+header{background:#0a0a0a;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:99}
+header .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;letter-spacing:1px}
+header .logo img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #d8c7a5}
+header nav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header nav a{color:#fff;text-decoration:none;font-size:14px}
+header nav button{background:#1e3a2f;color:#fff;border:1px solid #d8c7a5;padding:6px 10px;border-radius:20px;cursor:pointer}
+.hero{background:linear-gradient(180deg,#0a0a0a,#1e3a2f);color:#fff;padding:48px 20px;text-align:center}
+.hero h1{font-size:38px;line-height:1.2}
+.hero h1 span{color:#d8c7a5}
+.hero p{margin:14px auto;max-width:650px;color:#e8e0d0;line-height:1.7}
+.search-box{background:#fff;border-radius:16px;max-width:900px;margin:22px auto 0;padding:14px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.search-box input,.search-box select{flex:1;min-width:180px;padding:12px;border:1px solid #ddd;border-radius:10px}
+.search-box button{background:#1e3a2f;color:#fff;border:none;padding:12px 22px;border-radius:10px;font-weight:800;cursor:pointer}
+.section{max-width:1150px;margin:28px auto;padding:0 16px}
+.section h2{font-size:26px;margin-bottom:6px}
+.section p.sub{color:#666;margin-bottom:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filters button{border:1px solid #1e3a2f;background:#fff;padding:8px 14px;border-radius:20px;cursor:pointer}
+.filters button.active{background:#1e3a2f;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.08);cursor:pointer}
+.card img{width:100%;height:180px;object-fit:cover;display:block}
+.card .body{padding:12px}
+.card .body h3{font-size:18px}
+.card .body p{font-size:13px;color:#666;line-height:1.6;margin:6px 0}
+.card .stars{color:#e8a100;font-size:14px}
+.badge{display:inline-block;background:#f5efe6;border:1px solid #d8c7a5;padding:3px 8px;border-radius:20px;font-size:12px}
+.design{background:#1e3a2f;color:#fff;border-radius:20px;padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.design input,.design select,.design textarea{width:100%;padding:11px;border-radius:10px;border:none;margin:6px 0}
+.design button{background:#d8c7a5;color:#111;border:none;padding:13px;border-radius:10px;font-weight:900;cursor:pointer;width:100%}
+.ig{background:#0a0a0a;color:#fff;border-radius:20px;padding:22px;text-align:center}
+.ig a{color:#d8c7a5}
+.reviews{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.review{background:#fff;padding:16px;border-radius:14px;line-height:1.7}
+.review b{color:#1e3a2f}
+.visa{background:#fff;border:1px dashed #1e3a2f;border-radius:16px;padding:16px}
+.visa input{padding:11px;border:1px solid #ddd;border-radius:10px;width:100%;margin:8px 0}
+footer{background:#0a0a0a;color:#fff;text-align:center;padding:24px;line-height:1.9}
+footer a{color:#d8c7a5;text-decoration:none}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:200;padding:16px}
+.modal.open{display:flex}
+.modal .box{background:#fff;border-radius:18px;max-width:700px;width:100%;overflow:hidden;max-height:90vh;overflow:auto}
+.modal .box img{width:100%;height:260px;object-fit:cover}
+.modal .box .in{padding:18px;line-height:1.8}
+.modal .box button{margin-top:10px;background:#25D366;border:none;padding:12px 18px;border-radius:10px;font-weight:900;cursor:pointer}
+.close{float:left;background:#eee;border:none;padding:8px 12px;border-radius:50%;cursor:pointer}
+@media(max-width:700px){.design{grid-template-columns:1fr}.hero h1{font-size:28px}}
 </style>
 </head>
 <body>
-<div class="topbar"><span>FIVE OCEANS | LAMAR AGHA</span><div class="lang-btns"><button class="active" onclick="setLang('ar',this)">العربية</button><button onclick="setLang('he',this)">עברית</button><button onclick="setLang('en',this)">English</button></div></div>
-<header><div class="logo"><img src="logo.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=200&q=80'" alt="Five Oceans"><div class="logo-text"><span>Five Oceans</span><small>TRAVEL • HOTELS • EXPERIENCES</small></div></div><nav><a href="#hotels">بحث الفنادق</a><a href="#dest">وجهات</a><a href="#visa">فيزا - خدمة إضافية</a><a href="#reviews">آراء المسافرين</a><a href="#insta">انستا</a></nav><a class="btn" href="https://wa.me/972522404775">استفسر الآن</a></header>
-<section class="hero"><div class="hero-bg"></div><div class="hero-overlay"></div><div class="hero-content"><div class="hero-eyebrow">FIVE OCEANS | LAMAR AGHA</div><h1>دور على الفندق.<br><em>واكتشف الرحلة.</em></h1><p>اكتب اسم فندق أو بلد وشوف تفاصيله كاملة. السعر والتوفر حسب تاريخك.</p><div class="search-card"><div><label>وين بدك تروح؟</label><input id="searchInput" placeholder="دبي، باريس، عمان، أبوظبي..." oninput="doSearch()"></div><div><label>البلد</label><select id="countrySelect" onchange="doSearch()"><option value="الكل">كل البلاد</option></select></div><div><label>عدد النجوم</label><select id="starSelect" onchange="doSearch()"><option value="0">كل النجوم (3+)</option><option value="5">5 نجوم</option><option value="4">4 نجوم وأكثر</option><option value="3">3 نجوم وأكثر</option></select></div><button onclick="doSearch()">ابحث 🔍</button></div><div class="quick"><button onclick="quick('دبي')">دبي</button><button onclick="quick('عمان')">عمان</button><button onclick="quick('أبوظبي')">أبوظبي</button><button onclick="quick('باريس')">باريس</button><button onclick="quick('اليابان')">اليابان</button><button onclick="quick('تايلاند')">تايلاند</button></div></div></section>
-<section class="section" id="hotels"><h2>بحث <em>الفنادق</em></h2><p class="sub">اكتب اسم الفندق أو البلد فوق - النتائج بتطلع هون.</p><div class="filters" id="regionFilters"><button class="active" onclick="setRegion('الكل',this)">الكل</button><button onclick="setRegion('الشرق الأوسط',this)">الشرق الأوسط</button><button onclick="setRegion('أوروبا',this)">أوروبا</button><button onclick="setRegion('آسيا',this)">آسيا</button><button onclick="setRegion('أفريقيا',this)">أفريقيا</button><button onclick="setRegion('أمريكا',this)">أمريكا</button><button onclick="setRegion('أوقيانوسيا',this)">أوقيانوسيا</button></div><div class="count" id="countLabel"></div><div id="hotelsWrap"><div class="empty-search" id="emptySearch"><b>🔍 ابحث عن فندق</b>اكتب اسم فندق، بلد، أو سلسلة فنادق - وبتطلعلك النتائج هون.<br><br><span style="font-size:13px">مثال: جرب تكتب <b style="display:inline;color:#c8b89a">عمان</b> أو <b style="display:inline;color:#c8b89a">أبوظبي</b></span></div><div class="grid" id="hotelsGrid" style="display:none"></div></div></section>
-<section class="section" id="dest" style="background:#141414"><h2>وجهات <em>حسب البلد</em></h2><input id="destSearch" placeholder="ابحث عن بلد... مثال: الأردن، الإمارات، فرنسا" oninput="renderDest()" style="width:100%;max-width:500px;padding:13px;border:1px solid #333;border-radius:10px;background:#0e0e0e;color:#fff;margin-bottom:20px"><div class="dest-grid" id="destGrid"></div></section>
-<section class="section" style="background:#141414"><h2>ليش <em>Five Oceans</em>؟</h2><div class="trust"><div><i class="fa-solid fa-hotel"></i><h3>تفاصيل كاملة لكل فندق</h3><p>صور، نجوم، مميزات ووصف - مش بس اسم.</p></div><div><i class="fa-solid fa-magnifying-glass"></i><h3>بحث حقيقي</h3><p>دور بالبلد، بالفندق، أو بعدد النجوم.</p></div><div><i class="fa-solid fa-handshake"></i><h3>كلام واضح</h3><p>السعر والتوفر وسياسة الإلغاء - بنشرحها قبل الدفع.</p></div><div><i class="fa-solid fa-plane"></i><h3>رحلة كاملة</h3><p>فندق + طيران + تنقلات + جولات.</p></div></div></section>
-<section class="section" id="custom"><h2>صمم <em>رحلتك</em></h2><div class="form-box"><label>الاسم</label><input id="fName" placeholder="الاسم الكامل"><label>رقم الواتساب</label><input id="fPhone" placeholder="05xxxxxxxx"><label>البلد / الفندق اللي عجبك</label><input id="fDest" placeholder="مثال: 【entity-Atlantis The Palm¦canonical_name=Atlantis The Palm】 - دبي"><label>الميزانية التقريبية</label><select id="fBudget"><option>أقل من 3000 شيكل</option><option>3000 - 5000 شيكل</option><option>5000 - 8000 شيكل</option><option>فوق 8000 شيكل</option><option>أفضل سعر متوفر</option></select><label>شو بدك تتضمن الرحلة؟</label><textarea id="fMsg" rows="3" placeholder="فندق، طيران، تنقلات، جولات..."></textarea><button class="btn btn-dark" style="width:100%;font-size:17px" onclick="sendCustom()">اطلب عرضك الخاص</button></div></section>
-<section class="section" id="reviews" style="background:#141414"><h2>آراء <em>المسافرين</em></h2><p class="sub">تجارب حقيقية من رحلات - فنادق، جولات، وتنظيم.</p><div class="comment-box"><label>الاسم</label><input id="comName" placeholder="الاسم"><label>وين سافرت؟</label><input id="comDestIn" placeholder="مثال: دبي، باريس، اليابان..."><label>التقييم</label><select id="comRate"><option value="★★★★★">★★★★★ - ممتاز</option><option value="★★★★☆">★★★★☆ - جيد جداً</option><option value="★★★☆☆">★★★☆☆ - جيد</option></select><label>احكي عن رحلتك</label><textarea id="comText" rows="3" placeholder="كيف كانت الرحلة؟ الفندق؟ التنظيم؟"></textarea><button class="btn" style="width:100%" onclick="addComment()">انشر رأيك ✍️</button></div><div id="commentsList" style="max-width:760px;margin:auto"><div class="comment-card"><b>أحمد • دبي - 【entity-Atlantis The Palm¦canonical_name=Atlantis The Palm】</b> <span style="color:#d4af6a">★★★★★</span><p style="margin-top:8px;color:#ccc">الفندق كان بالزبط زي الصور بالموقع، والتنظيم من المطار للفندق كان مريح جداً.</p><div style="color:#888;font-size:12px">قبل يومين • رحلة عائلية</div></div><div class="comment-card"><b>سارة • باريس - The Ritz Paris</b> <span style="color:#d4af6a">★★★★★</span><p style="margin-top:8px;color:#ccc">حبيت إني قدرت أشوف تفاصيل الفندق قبل ما أحجز.</p><div style="color:#888;font-size:12px">قبل أسبوع • شهر عسل</div></div></div></section>
-<section class="section" id="visa"><h2>فيزا <em>- خدمة إضافية</em> 🛂</h2><p class="sub">احنا مكتب سفر وسياحة أولاً. الفيزا خدمة إضافية - اكتب اسم البلد لتعرف هل بدك فيزا أو لا.</p><div class="visa-compact"><label>اكتب اسم البلد:</label><input id="visaSearch" placeholder="مثال: أمريكا، اليابان، تايلاند، الهند..." oninput="checkVisa()"><select id="visaSelect" onchange="checkVisaSelect()"><option value="">-- أو اختر من القائمة --</option></select><div id="visaResult" class="visa-result"></div><p style="font-size:12px;color:#aaa;margin-top:12px">معلومات للاسترشاد فقط. القرار النهائي للسفارة / سلطات الحدود.</p></div></section>
-<section class="section" id="insta" style="background:#000"><h2>من <em>انستا</em> - رحلات حقيقية</h2><div style="text-align:center;margin-bottom:22px"><a class="btn btn-outline" href="https://www.instagram.com/five.oceans5" target="_blank"><i class="fa-brands fa-instagram"></i> @five.oceans5 - تابعنا</a></div><div class="insta-grid-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Dgr4RyzthYj/" data-instgrm-version="14" style="background:#000;border:1px solid #333;border-radius:16px;padding:0;margin:0"></blockquote><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DgsPwr8Nz0c/" data-instgrm-version="14" style="background:#000;border:1px solid #333;border-radius:16px;padding:0;margin:0"></blockquote><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgmznRztlZ_/" data-instgrm-version="14" style="background:#000;border:1px solid #333;border-radius:16px;padding:0;margin:0"></blockquote><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgnFVPytvAV/" data-instgrm-version="14" style="background:#000;border:1px solid #333;border-radius:16px;padding:0;margin:0"></blockquote><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgpYa6itXtU/" data-instgrm-version="14" style="background:#000;border:1px solid #333;border-radius:16px;padding:0;margin:0"></blockquote><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgFwovWuijl/" data-instgrm-version="14" style="background:#000;border:1px solid #333;border-radius:16px;padding:0;margin:0"></blockquote></div><script async src="//www.instagram.com/embed.js"></script></section>
-<footer><div class="foot"><div><div class="logo"><img src="logo.jpg" alt="Five Oceans" style="width:44px;height:44px"><div class="logo-text"><span style="font-size:20px">Five Oceans</span></div></div><p style="color:#ccc;margin-top:10px;font-size:14px">مكتب سفر وسياحة - فنادق، رحلات، وتجارب حول العالم.</p></div><div><h3 style="color:var(--taupe)">تواصل معنا</h3><a href="https://wa.me/972522404775">واتساب: +972 52-240-4775</a><a href="https://www.instagram.com/five.oceans5">انستا: @five.oceans5</a></div><div><h3 style="color:var(--taupe)">ساعات العمل</h3><p style="color:#ccc;font-size:14px">السبت - الخميس: 9 - 9<br>واتساب: متاح للاستفسار</p></div></div><p style="text-align:center;color:#888;margin-top:22px;font-size:13px">© 2026 Five Oceans | Lamar Agha</p></footer>
-<a class="whats" href="https://wa.me/972522404775"><i class="fa-brands fa-whatsapp"></i></a>
-<div class="modal" id="hotelModal" onclick="if(event.target===this)closeModal()"><div class="modal-box"><button class="close" onclick="closeModal()">×</button><img id="mImg" src=""><div class="modal-body"><div style="display:flex;justify-content:space-between;align-items:start;gap:12px"><h2 id="mName"></h2><span id="mStars" style="color:#d4af6a"></span></div><p id="mLoc" style="color:#aaa;margin:6px 0"></p><p id="mDesc" style="color:#ddd;line-height:1.7;margin:10px 0"></p><h4 style="margin-top:14px">مميزات الفندق</h4><div class="amen" id="mAmen"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn btn-dark" onclick="bookHotel()">تحقق من التوفر - واتساب</button><button class="btn btn-outline" onclick="closeModal()">إغلاق</button></div><p style="font-size:12px;color:#888;margin-top:12px">السعر والتوفر حسب تاريخك. سياسة الإلغاء حسب الفندق.</p></div></div></div>
+
+<header>
+<div class="logo"><img src="logo.jpg" onerror="this.src='logo.webp'" alt="Five Oceans"> FIVE OCEANS</div>
+<nav>
+<a href="#dest">الوجهات</a>
+<a href="#hotels">الفنادق</a>
+<a href="#design">صمّم رحلتك</a>
+<a href="#visa">التأشيرات</a>
+<a href="#reviews">آراء المسافرين</a>
+<button onclick="setLang('ar')">عربي</button>
+<button onclick="setLang('he')">עברית</button>
+<button onclick="setLang('en')">English</button>
+<a href="https://wa.me/972522404775" style="background:#25D366;color:#fff;padding:8px 14px;border-radius:20px;font-weight:800">واتساب</a>
+</nav>
+</header>
+
+<div class="hero">
+<h1>العالم كله، <span>بخمس محيطات</span><br>رحلتك القادمة تبدأ من هنا</h1>
+<p>وجهات حقيقية، فنادق مختارة بعناية 3 نجوم وما فوق، وتنظيم كامل لرحلتك من أول فكرة لحد ما ترجع بذكريات لا تُنسى.</p>
+<div class="search-box">
+<input id="searchInput" placeholder="دوّر على بلد، مدينة... مثلاً: دبي، باريس، روما" oninput="render()">
+<select id="catFilter" onchange="render()"><option value="all">كل الوجهات</option><option value="arab">دول عربية</option><option value="europe">أوروبا</option><option value="asia">آسيا</option><option value="america">أمريكا</option><option value="africa">أفريقيا</option><option value="oceania">أوقيانوسيا</option></select>
+<button onclick="render()">بحث</button>
+</div>
+</div>
+
+<div class="section" id="dest">
+<h2>الوجهات</h2><p class="sub">اختار وجهتك، شوف الفنادق، واحجز استشارتك على الواتساب.</p>
+<div class="filters" id="filters"></div>
+<div class="grid" id="destGrid"></div>
+</div>
+
+<div class="section" id="hotels">
+<h2>الفنادق</h2><p class="sub">كل الفنادق هنا 3 نجوم وما فوق. اضغط على أي فندق لتشوف التفاصيل.</p>
+<div class="grid" id="hotelGrid"></div>
+</div>
+
+<div class="section" id="design">
+<div class="design">
+<div><h2 style="font-size:28px">صمّم رحلتك على ميزانيتك</h2><p style="line-height:1.8;color:#e8e0d0;margin-top:10px">احكيلنا وين حابب تروح، كم يوم، كم شخص، وشو ذوقك - ونحنا منرتبلك خطة كاملة: طيران، فندق، تنقلات، وأماكن تستحق الزيارة. بدون التزام، وبدون وعود كاذبة.</p><p style="margin-top:14px">📱 واتساب: <a href="https://wa.me/972522404775" style="color:#d8c7a5">+972522404775</a><br>📸 انستغرام: <a href="https://www.instagram.com/five.oceans5" style="color:#d8c7a5">@five.oceans5</a></p></div>
+<div>
+<input id="dName" placeholder="الاسم">
+<input id="dDest" placeholder="الوجهة المفضلة">
+<select id="dDays"><option>3 أيام</option><option>5 أيام</option><option>7 أيام</option><option>10 أيام</option><option>+14 يوم</option></select>
+<select id="dPersons"><option>شخص واحد</option><option>شخصين</option><option>عائلة</option><option>مجموعة</option></select>
+<select id="dBudget"><option>ميزانية اقتصادية</option><option>ميزانية متوسطة</option><option>ميزانية فاخرة</option></select>
+<textarea id="dNote" placeholder="شو بتحب؟ رومانسي، عائلي، مغامرة، تسوق..."></textarea>
+<button onclick="sendTrip()">أرسل الطلب على واتساب</button>
+</div>
+</div>
+</div>
+
+<div class="section">
+<div class="ig">
+<h2>تابعنا على انستغرام - @five.oceans5</h2>
+<p style="margin:10px 0;color:#ccc">فيديوهات حقيقية من رحلاتنا وعروضنا</p>
+<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Dgr4RyzthYj/" data-instgrm-version="14" style="background:#fff;max-width:540px;margin:10px auto"></blockquote>
+<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgsPwr8Nz0c/" data-instgrm-version="14" style="background:#fff;max-width:540px;margin:10px auto"></blockquote>
+<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgmznRztlZ_/" data-instgrm-version="14" style="background:#fff;max-width:540px;margin:10px auto"></blockquote>
+<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgnFVPytvAV/" data-instgrm-version="14" style="background:#fff;max-width:540px;margin:10px auto"></blockquote>
+<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgpYa6itXtU/" data-instgrm-version="14" style="background:#fff;max-width:540px;margin:10px auto"></blockquote>
+<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgFwovWuijl/" data-instgrm-version="14" style="background:#fff;max-width:540px;margin:10px auto"></blockquote>
+<a href="https://www.instagram.com/five.oceans5" target="_blank">فتح الانستغرام كاملاً</a>
+</div>
+</div>
+
+<div class="section" id="reviews">
+<h2>آراء المسافرين</h2><p class="sub">تجارب حقيقية من ناس سافروا معنا.</p>
+<div class="reviews">
+<div class="review">⭐⭐⭐⭐⭐<br><b>رحلة دبي</b><br>“تنظيم ممتاز، والفندق كان بالزبط زي الصور. أول مرة بسافر ومرتاح البال.”</div>
+<div class="review">⭐⭐⭐⭐⭐<br><b>رحلة باريس</b><br>“كل شي كان واضح من قبل ما نطلع. شكراً Five Oceans على الرحلة اللي ما بتنتسى.”</div>
+<div class="review">⭐⭐⭐⭐⭐<br><b>رحلة شرم الشيخ</b><br>“سفرة عائلية مرتبة، والأولاد انبسطوا كثير. بنرجع نحجز معكم أكيد.”</div>
+<div class="review">⭐⭐⭐⭐⭐<br><b>رحلة البتراء والعقبة</b><br>“أحلى تنظيم، وأحلى أماكن. حسيت حالي ضيف مش زبون.”</div>
+</div>
+</div>
+
+<div class="section" id="visa">
+<div class="visa">
+<h2>التأشيرات - قسم صغير</h2>
+<p style="color:#555;line-height:1.7">نساعدك بمعرفة متطلبات التأشيرة لوجهتك، وتجهيز الأوراق. تواصل معنا على الواتساب واذكر وجهتك.</p>
+<input id="visaInput" placeholder="اكتب اسم البلد - مثلاً: فرنسا، أمريكا، اليابان" oninput="visaCheck()">
+<p id="visaOut" style="line-height:1.7"></p>
+<button onclick="location.href='https://wa.me/972522404775?text='+encodeURIComponent('مرحبا، بدي استفسر عن تأشيرة لـ: '+(document.getElementById('visaInput').value||''))" style="background:#1e3a2f;color:#fff;border:none;padding:11px 18px;border-radius:10px;cursor:pointer">استفسر على واتساب</button>
+</div>
+</div>
+
+<footer>
+<b style="font-size:20px">FIVE OCEANS | Lamar Agha</b><br>
+واتساب: <a href="https://wa.me/972522404775">+972522404775</a> • انستغرام: <a href="https://www.instagram.com/five.oceans5">@five.oceans5</a><br>
+رحلتك، مسؤوليتنا - من التخطيط لحد العودة.
+</footer>
+
+<div class="modal" id="modal"><div class="box"><div class="in"><button class="close" onclick="closeModal()">✕</button><div id="modalContent"></div></div></div></div>
+
+<script async src="//www.instagram.com/embed.js"></script>
 <script>
-const FALLBACK='https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80';
-function H(name,country,region,stars,img,desc,amen,visa){return {name:name,country:country,region:region,stars:stars,img:img,desc:desc,amen:amen,visa:visa}}
-// صور البلاد = معالم حقيقية، مختلفة تماما عن صور الفنادق
 const CITY_IMG={
-'الإمارات - دبي':'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&q=80&auto=format&fit=crop',
-'الإمارات - أبوظبي':'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&q=80&auto=format&fit=crop',
-'قطر - الدوحة':'https://images.unsplash.com/photo-1578894381163-e72c17f2d45f?w=800&q=80&auto=format&fit=crop',
-'الأردن - عمان':'https://images.unsplash.com/photo-1579606032821-4e6161c1b7e5?w=800&q=80&auto=format&fit=crop',
-'الأردن - العقبة':'https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=800&q=80&auto=format&fit=crop',
-'الأردن - البتراء':'https://images.unsplash.com/photo-1579606032821-4e6161c1b7e5?w=800&q=80&auto=format&fit=crop',
-'عمان - مسقط':'https://images.unsplash.com/photo-1548013146-72479768bada?w=800&q=80&auto=format&fit=crop',
-'مصر - شرم الشيخ':'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80&auto=format&fit=crop',
-'مصر - القاهرة':'https://images.unsplash.com/photo-1539768942893-daf53e448371?w=800&q=80&auto=format&fit=crop',
-'فرنسا - باريس':'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800&q=80&auto=format&fit=crop',
-'إيطاليا - روما':'https://images.unsplash.com/photo-1552832230-0197e9a48d4f?w=800&q=80&auto=format&fit=crop',
-'إيطاليا - البندقية':'https://images.unsplash.com/photo-1514890547357-a9ee288728e0?w=800&q=80&auto=format&fit=crop',
-'بريطانيا - لندن':'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800&q=80&auto=format&fit=crop',
-'ألمانيا - برلين':'https://images.unsplash.com/photo-1560969184-10fe8719e047?w=800&q=80&auto=format&fit=crop',
-'إسبانيا - مدريد':'https://images.unsplash.com/photo-1539037116277-4ea76b2b9bf9?w=800&q=80&auto=format&fit=crop',
-'إسبانيا - برشلونة':'https://images.unsplash.com/photo-1583422409516-289a77efdedd?w=800&q=80&auto=format&fit=crop',
-'اليونان - أثينا':'https://images.unsplash.com/photo-1503174971373-b9f74a8a1408?w=800&q=80&auto=format&fit=crop',
-'النمسا - فيينا':'https://images.unsplash.com/photo-1516550893923-42d28e5677af?w=800&q=80&auto=format&fit=crop',
-'سويسرا - سانت موريتز':'https://images.unsplash.com/photo-1527668752968-14f10aef5b30?w=800&q=80&auto=format&fit=crop',
-'هولندا - أمستردام':'https://images.unsplash.com/photo-1538332576228-eb5b0c5a5b0b?w=800&q=80&auto=format&fit=crop',
-'التشيك - براغ':'https://images.unsplash.com/photo-1541845157-a6d2a100c931?w=800&q=80&auto=format&fit=crop',
-'كرواتيا - دوبروفنيك':'https://images.unsplash.com/photo-1555881400-74d7acaacd8b?w=800&q=80&auto=format&fit=crop',
-'اليابان - طوكيو':'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=800&q=80&auto=format&fit=crop',
-'اليابان - كيوتو':'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=800&q=80&auto=format&fit=crop',
-'كوريا الجنوبية - سيول':'https://images.unsplash.com/photo-1517154421773-042b53c0c9d9?w=800&q=80&auto=format&fit=crop',
-'هونغ كونغ':'https://images.unsplash.com/photo-1536599018102-9f803c140fc1?w=800&q=80&auto=format&fit=crop',
-'سنغافورة':'https://images.unsplash.com/photo-1525625293386-3f8f5d8a5b0a?w=800&q=80&auto=format&fit=crop',
-'تايلاند - بانكوك':'https://images.unsplash.com/photo-1563492065599-3520f775eeed?w=800&q=80&auto=format&fit=crop',
-'تايلاند - بوكيت':'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=800&q=80&auto=format&fit=crop',
-'الهند - مومباي':'https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800&q=80&auto=format&fit=crop',
-'المغرب - مراكش':'https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=800&q=80&auto=format&fit=crop',
-'المغرب - الدار البيضاء':'https://images.unsplash.com/photo-1553603227-2358aabe821e?w=800&q=80&auto=format&fit=crop',
-'جنوب أفريقيا - كيب تاون':'https://images.unsplash.com/photo-1516026672322-bc52d61a9e14?w=800&q=80&auto=format&fit=crop',
-'موريشيوس':'https://images.unsplash.com/photo-1573843981267-be1999ff37cd?w=800&q=80&auto=format&fit=crop',
-'أمريكا - نيويورك':'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=800&q=80&auto=format&fit=crop',
-'أمريكا - لوس أنجلوس':'https://images.unsplash.com/photo-1444723121867-7a241cacace9?w=800&q=80&auto=format&fit=crop',
-'أمريكا - لاس فيغاس':'https://images.unsplash.com/photo-1600011689032-8c628bbca1d1?w=800&q=80&auto=format&fit=crop',
-'المكسيك - كانكون':'https://images.unsplash.com/photo-1510414842594-a814c000a8e1?w=800&q=80&auto=format&fit=crop',
-'البرازيل - ريو':'https://images.unsplash.com/photo-1483729558449-eafc7f7e3a3f?w=800&q=80&auto=format&fit=crop',
-'كندا - بانف':'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80&auto=format&fit=crop',
-'أستراليا - سيدني':'https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?w=800&q=80&auto=format&fit=crop',
-'أستراليا - ملبورن':'https://images.unsplash.com/photo-1523482580672-f109ba6a4c1a?w=800&q=80&auto=format&fit=crop'
+'dubai.webp':'dubai.webp','abudhabi.webp':'abudhabi.webp'
 };
-// كل فندق له صورة مختلفة - Unsplash + Pexels - صور فنادق وغرف ومسابح حقيقية
-const HOTELS=[
-// --- دبي 12 ---
-H('Atlantis The Palm','الإمارات - دبي','الشرق الأوسط',5,'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=80&auto=format&fit=crop','منتجع أيقوني على نخلة جميرا، أكواريوم وحديقة مائية وشاطئ خاص.',['🏊 حديقة مائية','🏖️ شاطئ خاص','🍽️ +20 مطعم','👶 نادي أطفال','💆 سبا'],'بدون فيزا'),
-H('Burj Al Arab Jumeirah','الإمارات - دبي','الشرق الأوسط',5,'https://images.pexels.com/photos/261102/pexels-photo-261102.jpeg?auto=compress&cs=tinysrgb&w=800','أفخم فندق بدبي، على شكل شراع، جناح فاخر وخدمة شخصية.',['🏖️ شاطئ خاص','🍽️ 9 مطاعم','💆 سبا','🚁 مهبط طائرات','🛎️ خادم شخصي'],'بدون فيزا'),
-H('【entity-Four Seasons¦canonical_name=Four Seasons】 Resort Dubai at JBR','الإمارات - دبي','الشرق الأوسط',5,'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&q=80&auto=format&fit=crop','منتجع على شاطئ JBR، مسبح وإطلالة.',['🏖️ شاطئ خاص','🏊 مسبح','💆 سبا','🍽️ مطاعم','👨‍👩‍👧‍👦 عائلي'],'بدون فيزا'),
-H('【entity-Jumeirah Beach Hotel¦canonical_name=Jumeirah Beach Hotel】','الإمارات - دبي','الشرق الأوسط',5,'https://images.pexels.com/photos/271639/pexels-photo-271639.jpeg?auto=compress&cs=tinysrgb&w=800','فندق على شكل موجة، شاطئ خاص ودخول مجاني لحديقة Wild Wadi.',['🏖️ شاطئ خاص','🏊 5 مسابح','💆 سبا','🍽️ مطاعم','👶 أطفال'],'بدون فيزا'),
-H('【entity-Hilton¦canonical_name=Hilton】 Dubai Palm Jumeirah','الإمارات - دبي','الشرق الأوسط',5,'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80&auto=format&fit=crop','فندق هيلتون على النخلة، مسبح إنفينيتي وإطلالة بحر.',['🏊 مسبح إنفينيتي','🏖️ شاطئ','🍽️ مطاعم','💆 سبا','👨‍👩‍👧‍👦 عائلي'],'بدون فيزا'),
-H('【entity-Marriott¦canonical_name=Marriott】 Resort Palm Jumeirah','الإمارات - دبي','الشرق الأوسط',5,'https://images.pexels.com/photos/271624/pexels-photo-271624.jpeg?auto=compress&cs=tinysrgb&w=800','منتجع ماريوت على النخلة، شاطئ خاص ومسبح كبير.',['🏖️ شاطئ','🏊 مسبح','🍽️ مطاعم','💆 سبا','👶 نادي أطفال'],'بدون فيزا'),
-H('【entity-Rixos¦canonical_name=Rixos】 Premium Dubai JBR','الإمارات - دبي','الشرق الأوسط',5,'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=800&q=80&auto=format&fit=crop','فندق شامل على JBR، شاطئ ومطاعم متنوعة.',['🏖️ شاطئ','🍽️ شامل','🏊 مسبح','💆 سبا','🎉 أنشطة'],'بدون فيزا'),
-H('Address Downtown Dubai','الإمارات - دبي','الشرق الأوسط',5,'https://images.pexels.com/photos/164595/pexels-photo-164595.jpeg?auto=compress&cs=tinysrgb&w=800','فندق قلب داون تاون، إطلالة برج خليفة ونافورة دبي.',['🌃 إطلالة برج خليفة','🏊 مسبح','💆 سبا','🍽️ مطاعم','📍 داون تاون'],'بدون فيزا'),
-H('Palace Downtown Dubai','الإمارات - دبي','الشرق الأوسط',5,'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800&q=80&auto=format&fit=crop','قصر عربي فاخر، إطلالة برج خليفة ونافورة.',['🌃 إطلالة','🏊 مسبح','💆 سبا','🍽️ مطعم عربي','📍 داون تاون'],'بدون فيزا'),
-H('W Dubai - The Palm','الإمارات - دبي','الشرق الأوسط',5,'https://images.pexels.com/photos/189296/pexels-photo-189296.jpeg?auto=compress&cs=tinysrgb&w=800','فندق شبابي فاخر على النخلة، تصميم عصري وحفلات.',['🏖️ شاطئ','🏊 مسبح','🎉 حفلات','🍽️ مطاعم','💆 سبا'],'بدون فيزا'),
-H('【entity-Ritz-Carlton¦canonical_name=Ritz-Carlton】 Dubai JBR','الإمارات - دبي','الشرق الأوسط',5,'https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=800&q=80&auto=format&fit=crop','فندق ريتز كارلتون على شاطئ JBR، مسبح وسبا.',['🏖️ شاطئ','🏊 مسبح','💆 سبا','🍽️ مطاعم','👨‍👩‍👧‍👦 عائلي'],'بدون فيزا'),
-H('Ibis Dubai Mall of the Emirates','الإمارات - دبي','الشرق الأوسط',3,'https://images.pexels.com/photos/1457842/pexels-photo-1457842.jpeg?auto=compress&cs=tinysrgb&w=800','فندق إيبيس عند مول الإمارات، عملي وقريب من المترو.',['🛍️ مول الإمارات','🚇 مترو','🍽️ مطعم','📍 دبي','💰 عملي'],'بدون فيزا'),
-// --- ابوظبي 12 ---
-H('【entity-Emirates Palace¦canonical_name=Emirates Palace】 Abu Dhabi','الإمارات - أبوظبي','الشرق الأوسط',5,'https://images.unsplash.com/photo-1540541338287-41700207dee6?w=800&q=80&auto=format&fit=crop','قصر أبوظبي الملكي، شاطئ خاص وقبة ذهبية.',['🏖️ شاطئ','🏊 مسبح','💆 سبا','🍽️ مطاعم','👑 فخامة'],'بدون فيزا'),
-H('St Regis Abu Dhabi','الإمارات - أبوظبي','الشرق الأوسط',5,'https://images.pexels.com/photos/261169/pexels-photo-261169.jpeg?auto=compress&cs=tinysrgb&w=800','فندق سانت ريجيس على الكورنيش، شاطئ ومسبح.',['🏖️ شاطئ','🏊 مسبح','💆 سبا','🍽️ مطاعم','📍 كورنيش'],'بدون فيزا'),
-H('【entity-Four Seasons¦canonical_name=Four Seasons】 Hotel Abu Dhabi','الإمارات - أبوظبي','الشرق الأوسط',5,'https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=800&q=80&auto=format&fit=crop','فندق فور سيزونز أبوظبي، مسبح وسبا.',['🏊 مسبح','💆 سبا','🍽️ مطاعم','📍 أبوظبي','🛎️ خدمة'],'بدون فيزا'),
-H('【entity-Ritz-Carlton¦canonical_name=Ritz-Carlton】 Abu Dhabi Grand Canal','الإمارات - أبوظبي','الشرق الأوسط',5,'https://images.pexels.com/photos/271619/pexels-photo-271619.jpeg?auto=compress&cs=tinysrgb&w=800','فندق ريتز كارلتون على القناة، مسبح وسبا.',['🏊 مسبح','💆 سبا','🍽️ مطاعم','📍 القناة','🛎️ خدمة'],'بدون فيزا'),
-H('W Abu Dhabi - Yas Island','الإمارات - أبوظبي','الشرق الأوسط',5,'https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=800&q=80&auto=format&fit=crop','فندق W على جزيرة ياس، فوق حلبة فورمولا 1.',['🎢 ياس','🏊 مسبح','🍽️ مطاعم','💆 سبا','🎉 أجواء'],'بدون فيزا'),
-H('【entity-Hilton¦canonical_name=Hilton】 Abu Dhabi Yas Island','الإمارات - أبوظبي','الشرق الأوسط',5,'https://images.pexels.com/photos/1591361/pexels-photo-1591361.jpeg?auto=compress&cs=tinysrgb&w=800','فندق هيلتون على جزيرة ياس، شاطئ ومسبح.',['🏖️ شاطئ','🏊 مسبح','🍽️ مطاعم','👨‍👩‍👧‍👦 عائلي','💆 سبا'],'بدون فيزا'),
-H('【entity-Marriott Hotel Al Forsan Abu Dhabi¦canonical_name=Marriott】','الإمارات - أبوظبي','الشرق الأوسط',5,'https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800&q=80&auto=format&fit=crop','فندق ماريوت الفرسان، مسبح وسبا.',['🏊 مسبح','💆 سبا','🍽️ مطاعم','📍 أبوظبي','🛎️ خدمة'],'بدون فيزا'),
-H('Rotana Beach Rotana Abu Dhabi','الإمارات - أبوظبي','الشرق الأوسط',5,'https://images.pexels.com/photos/1838554/pexels-photo-1838554.jpeg?auto=compress&cs=tinysrgb&w=800','فندق روتانا بيتش على الكورنيش، شاطئ ومسبح.',['🏖️ شاطئ','🏊 مسبح','🍽️ مطاعم','💆 سبا','👨‍👩‍👧‍👦 عائلي'],'بدون فيزا'),
-H('Yas Island Rotana Abu Dhabi','الإمارات - أبوظبي','الشرق الأوسط',4,'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80&auto=format&fit=crop','فندق قريب من عالم فيراري وجزيرة ياس، مناسب للعائلات.',['🎢 قريب فيراري','🏊 مسبح','🍽️ مطاعم','👨‍👩‍👧‍👦 عائلي','💆 سبا'],'بدون فيزا'),
-H('Khalidiya Palace Rayhaan by Rotana Abu Dhabi','الإمارات - أبوظبي','الشرق الأوسط',5,'https://images.pexels.com/photos/210265/pexels-photo-210265.jpeg?auto=compress&cs=tinysrgb&w=800','فندق خالدية بالاس روتانا، شاطئ ومسبح.',['🏖️ شاطئ','🏊 مسبح','🍽️ مطاعم','💆 سبا','👨‍👩‍👧‍👦 عائلي'],'بدون فيزا'),
-H('【entity-InterContinental¦canonical_name=InterContinental】 Abu Dhabi','الإمارات - أبوظبي','الشرق الأوسط',5,'https://images.unsplash.com/photo-1568084680786-a84f91d1153c?w=800&q=80&auto=format&fit=crop','فندق انتركونتيننتال أبوظبي على الشاطئ، مسبح وسبا.',['🏖️ شاطئ','🏊 مسبح','💆 سبا','🍽️ مطاعم','📍 أبوظبي'],'بدون فيزا'),
-H('【entity-Fairmont¦canonical_name=Fairmont】 Bab Al Bahr Abu Dhabi','الإمارات - أبوظبي','الشرق الأوسط',5,'https://images.pexels.com/photos/174322/pexels-photo-174322.jpeg?auto=compress&cs=tinysrgb&w=800','فندق فيرمونت باب البحر، شاطئ ومسبح.',['🏖️ شاطئ','🏊 مسبح','💆 سبا','🍽️ مطاعم','📍 أبوظبي'],'بدون فيزا'),
-// --- الاردن 14 ---
-H('【entity-Four Seasons¦canonical_name=Four Seasons】 Hotel Amman','الأردن - عمان','الشرق الأوسط',5,'https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=800&q=80&auto=format&fit=crop','فندق فور سيزونز عمان، مسبح داخلي ومطاعم فاخرة.',['🏊 مسبح داخلي','💆 سبا','🍽️ مطاعم','📍 وسط عمان','🛎️ خدمة'],'فيزا عند الوصول'),
-H('【entity-Ritz-Carlton¦canonical_name=Ritz-Carlton】 Amman','الأردن - عمان','الشرق الأوسط',5,'https://images.pexels.com/photos/1579253/pexels-photo-1579253.jpeg?auto=compress&cs=tinysrgb&w=800','فندق ريتز كارلتون عمان، مسبح وسبا ومطاعم.',['🏊 مسبح','💆 سبا','🍽️ مطاعم','📍 عمان','🛎️ خدمة'],'فيزا عند الوصول'),
-H('Rotana Amman - Al Abdali','الأردن - عمان','الشرق الأوسط',5,'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&q=80&auto=format&fit=crop','فندق روتانا العبدلي عمان، مسبح سطح ومطعم.',['🏊 مسبح سطح','🍽️ مطعم','💆 سبا','📍 العبدلي','🛎️ خدمة'],'فيزا عند الوصول'),
-H('W Amman','الأردن - عمان','الشرق الأوسط',5,'https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&w=800','فندق W عمان بالعبدلي، تصميم عصري ومسبح.',['🏊 مسبح','🍽️ مطاعم','💆 سبا','🎉 أجواء','📍 العبدلي'],'فيزا عند الوصول'),
-H('St Regis Amman','الأردن - عمان','الشرق الأوسط',5,'https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=80&auto=format&fit=crop','فندق سانت ريجيس عمان، مسبح وسبا.',['🏊 مسبح','💆 سبا','🍽️ مطاعم','📍 عمان','🛎️ خدمة'],'فيزا عند الوصول'),
-H('【entity-Kempinski¦canonical_name=Kempinski】 Hotel Amman','الأردن - عمان','الشرق الأوسط',5,'https://images.pexels.com/photos/262047/pexels-photo-262047.jpeg?auto=compress&cs=tinysrgb&w=800','فندق كمبنسكي عمان، مسبح وسبا.',['🏊 مسبح','💆 سبا','🍽️ مطاعم','📍 عمان','🛎️ خدمة'],'فيزا عند الوصول'),
-H('【entity-InterContinental Amman¦canonical_name=InterContinental】','الأردن - عمان','الشرق الأوسط',5,'https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800&q=80&auto=format&fit=crop','فندق انتركونتيننتال عمان، مسبح وسبا.',['🏊 مسبح','💆 سبا','🍽️ مطاعم','📍 عمان','🛎️ خدمة'],'فيزا عند الوصول'),
-H('【entity-Fairmont¦canonical_name=Fairmont】 Amman','الأردن - عمان','الشرق الأوسط',5,'https://images.pexels.com/photos/261156/pexels-photo-261156.jpeg?auto=compress&cs=tinysrgb&w=800','فندق فيرمونت عمان، مسبح وسبا.',['🏊 مسبح','💆 سبا','🍽️ مطاعم','📍 عمان','🛎️ خدمة'],'فيزا عند الوصول'),
-H('【entity-Marriott Hotel Amman¦canonical_name=Marriott】','الأردن - عمان','الشرق الأوسط',5,'https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=800&q=80&auto=format&fit=crop','فندق ماريوت عمان، مسبح وسبا.',['🏊 مسبح','💆 سبا','🍽️ مطاعم','📍 عمان','🛎️ خدمة'],'فيزا عند الوصول'),
-H('【entity-Hilton Amman¦canonical_name=Hilton】','الأردن - عمان','الشرق الأوسط',5,'https://images.pexels.com/photos/261407/pexels-photo-261407.jpeg?auto=compress&cs=tinysrgb&w=800','فندق هيلتون عمان، مسبح ومطعم.',['🏊 مسبح','🍽️ مطعم','💆 سبا','📍 عمان','🛎️ خدمة'],'فيزا عند الوصول'),
-H('Landmark Amman Hotel','الأردن - عمان','الشرق الأوسط',5,'https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800&q=80&auto=format&fit=crop','فندق لاندمارك عمان، مسبح وسبا.',['🏊 مسبح','💆 سبا','🍽️ مطاعم','📍 عمان','🛎️ خدمة'],'فيزا عند الوصول'),
-H('【entity-Kempinski¦canonical_name=Kempinski】 Hotel Aqaba','الأردن - العقبة','الشرق الأوسط',5,'https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=800&q=80&auto=format&fit=crop','فندق على البحر الأحمر بالعقبة، شاطئ وغوص.',['🏖️ شاطئ','🤿 غوص','🏊 مسبح','🍽️ مطاعم','💆 سبا'],'فيزا عند الوصول'),
-H('【entity-InterContinental¦canonical_name=InterContinental】 Aqaba','الأردن - العقبة','الشرق الأوسط',5,'https://images.pexels.com/photos/271947/pexels-photo-271947.jpeg?auto=compress&cs=tinysrgb&w=800','فندق انتركونتيننتال العقبة على البحر، شاطئ ومسبح.',['🏖️ شاطئ','🏊 مسبح','🍽️ مطاعم','💆 سبا','👨‍👩‍👧‍👦 عائلي'],'فيزا عند الوصول'),
-H('Movenpick Resort Petra','الأردن - البتراء','الشرق الأوسط',5,'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80&auto=format&fit=crop','فندق عند مدخل البتراء، مسبح وسطح بإطلالة.',['🏛️ مدخل البتراء','🏊 مسبح','🍽️ مطعم','📍 البتراء','💆 سبا'],'فيزا عند الوصول'),
-// --- باقي الشرق الاوسط ---
-H('The St Regis Doha','قطر - الدوحة','الشرق الأوسط',5,'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80&auto=format&fit=crop','منتجع على خليج الدوحة، شاطئ خاص ومطاعم عالمية.',['🏖️ شاطئ خاص','🏊 مسبح','🍽️ مطاعم','💆 سبا','📍 الخليج'],'بدون فيزا'),
-H('【entity-Four Seasons Hotel Doha¦canonical_name=Four Seasons】','قطر - الدوحة','الشرق الأوسط',5,'https://images.pexels.com/photos/271743/pexels-photo-271743.jpeg?auto=compress&cs=tinysrgb&w=800','فندق فور سيزونز على كورنيش الدوحة، شاطئ وسبا.',['🏖️ شاطئ','🏊 مسبح','💆 سبا','🍽️ مطاعم','📍 كورنيش'],'بدون فيزا'),
-H('【entity-Kempinski¦canonical_name=Kempinski】 Hotel Muscat','عمان - مسقط','الشرق الأوسط',5,'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80&auto=format&fit=crop','فندق على شاطئ مسقط، مسبح وسبا.',['🏖️ شاطئ','🏊 مسبح','💆 سبا','🍽️ مطاعم','📍 مسقط'],'بدون فيزا'),
-H('【entity-Four Seasons¦canonical_name=Four Seasons】 Resort Sharm El Sheikh','مصر - شرم الشيخ','الشرق الأوسط',5,'https://images.pexels.com/photos/271701/pexels-photo-271701.jpeg?auto=compress&cs=tinysrgb&w=800','منتجع على البحر الأحمر، شعاب مرجانية وسبا.',['🏖️ شاطئ','🤿 سنوركلينغ','🏊 مسبح','💆 سبا','🍽️ مطاعم'],'بدون فيزا'),
-H('Marriott Mena House Cairo','مصر - القاهرة','الشرق الأوسط',5,'https://images.unsplash.com/photo-1539768942893-daf53e448371?w=800&q=80&auto=format&fit=crop','فندق تاريخي عند الأهرامات، حدائق ومسبح.',['🏛️ إطلالة أهرامات','🌿 حدائق','🏊 مسبح','🍽️ مطاعم','💆 سبا'],'بدون فيزا'),
-// --- اوروبا ---
-H('The Ritz Paris','فرنسا - باريس','أوروبا',5,'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=800&q=80&auto=format&fit=crop','فندق تاريخي بساحة فاندوم، حديقة وسبا.',['🛏️ غرف فاخرة','🌿 حديقة','💆 سبا','🍽️ ميشلان','📍 قلب باريس'],'بدون فيزا'),
-H('Four Seasons George V Paris','فرنسا - باريس','أوروبا',5,'https://images.pexels.com/photos/271663/pexels-photo-271663.jpeg?auto=compress&cs=tinysrgb&w=800','فندق جورج الخامس، مطاعم ميشلان وسبا.',['🍽️ ميشلان','💆 سبا','🏊 مسبح','📍 شانزليزيه','🛎️ خدمة'],'بدون فيزا'),
-H('【entity-Hilton Paris Opera¦canonical_name=Hilton】','فرنسا - باريس','أوروبا',4,'https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800&q=80&auto=format&fit=crop','فندق هيلتون أوبرا، قريب من أوبرا ومحلات.',['🎭 أوبرا','🏊 مسبح','🍽️ مطعم','📍 وسط باريس','💆 سبا'],'بدون فيزا'),
-H('W Paris - Opera','فرنسا - باريس','أوروبا',5,'https://images.pexels.com/photos/271644/pexels-photo-271644.jpeg?auto=compress&cs=tinysrgb&w=800','فندق W باريس أوبرا، تصميم عصري.',['🎭 أوبرا','🍽️ مطعم','💆 سبا','🎉 أجواء','📍 باريس'],'بدون فيزا'),
-H('Hotel de Russie','إيطاليا - روما','أوروبا',5,'https://images.unsplash.com/photo-1552832230-0197e9a48d4f?w=800&q=80&auto=format&fit=crop','فندق راقي بروما، حديقة سرية ومطعم إيطالي.',['🌿 حديقة سرية','🍝 مطعم إيطالي','🏊 مسبح','💆 سبا','📍 روما'],'بدون فيزا'),
-H('The St Regis Rome','إيطاليا - روما','أوروبا',5,'https://images.pexels.com/photos/271660/pexels-photo-271660.jpeg?auto=compress&cs=tinysrgb&w=800','فندق سانت ريجيس روما، غرف فاخرة وسبا.',['🛏️ غرف فاخرة','💆 سبا','🍽️ مطعم','📍 فيا فينيتو','🛎️ خدمة'],'بدون فيزا'),
-H('The Gritti Palace Venice','إيطاليا - البندقية','أوروبا',5,'https://images.unsplash.com/photo-1514890547357-a9ee288728e0?w=800&q=80&auto=format&fit=crop','قصر على القناة الكبرى بالبندقية، مطعم وجندول.',['🚤 قناة كبرى','🍽️ مطعم','💆 سبا','📍 البندقية','🛎️ خدمة'],'بدون فيزا'),
-H('The Savoy London','بريطانيا - لندن','أوروبا',5,'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=800&q=80&auto=format&fit=crop','فندق سافوي على التايمز، مسرح وشاي بعد الظهر.',['🌉 إطلالة نهر','🎭 مسارح','🍵 شاي','🏊 مسبح','💆 سبا'],'فيزا إلكترونية'),
-H('【entity-Hilton¦canonical_name=Hilton】 London Metropole','بريطانيا - لندن','أوروبا',4,'https://images.pexels.com/photos/271625/pexels-photo-271625.jpeg?auto=compress&cs=tinysrgb&w=800','فندق هيلتون متروبول، قريب من أكسفورد ومسبح.',['🛍️ أكسفورد','🏊 مسبح','🍽️ مطاعم','📍 لندن','💆 سبا'],'فيزا إلكترونية'),
-H('W London','بريطانيا - لندن','أوروبا',5,'https://images.unsplash.com/photo-1533929736458-ca588d08c8be?w=800&q=80&auto=format&fit=crop','فندق W لندن، تصميم عصري.',['🎭 ليستر','🍽️ مطعم','💆 سبا','🎉 أجواء','📍 لندن'],'فيزا إلكترونية'),
-H('Hotel Adlon Kempinski Berlin','ألمانيا - برلين','أوروبا',5,'https://images.unsplash.com/photo-1560969184-10fe8719e047?w=800&q=80&auto=format&fit=crop','فندق أدلون عند بوابة براندنبورغ، سبا ومسبح.',['🏛️ براندنبورغ','🏊 مسبح','💆 سبا','🍽️ مطعم','📍 برلين'],'بدون فيزا'),
-H('【entity-Four Seasons Hotel Madrid¦canonical_name=Four Seasons】','إسبانيا - مدريد','أوروبا',5,'https://images.pexels.com/photos/271634/pexels-photo-271634.jpeg?auto=compress&cs=tinysrgb&w=800','فندق فور سيزونز مدريد، مسبح سطح ومطعم.',['🏊 مسبح سطح','🍽️ مطعم','💆 سبا','📍 بويرتا','🛎️ خدمة'],'بدون فيزا'),
-H('Hotel Arts Barcelona','إسبانيا - برشلونة','أوروبا',5,'https://images.unsplash.com/photo-1583422409516-289a77efdedd?w=800&q=80&auto=format&fit=crop','فندق آرتس برشلونة، إطلالة بحر ومسبح.',['🌊 إطلالة بحر','🏊 مسبح','🍽️ مطعم','💆 سبا','📍 برشلونة'],'بدون فيزا'),
-H('W Barcelona','إسبانيا - برشلونة','أوروبا',5,'https://images.pexels.com/photos/271636/pexels-photo-271636.jpeg?auto=compress&cs=tinysrgb&w=800','فندق W برشلونة على الشاطئ، تصميم عصري.',['🏖️ شاطئ','🏊 مسبح','🍽️ مطاعم','💆 سبا','🎉 أجواء'],'بدون فيزا'),
-H('Hotel Grande Bretagne Athens','اليونان - أثينا','أوروبا',5,'https://images.unsplash.com/photo-1503174971373-b9f74a8a1408?w=800&q=80&auto=format&fit=crop','فندق غراندي أثينا، إطلالة أكروبوليس ومسبح سطح.',['🏛️ أكروبوليس','🏊 مسبح سطح','🍽️ مطعم','💆 سبا','📍 سينتاغما'],'بدون فيزا'),
-H('Hotel Sacher Wien','النمسا - فيينا','أوروبا',5,'https://images.pexels.com/photos/271646/pexels-photo-271646.jpeg?auto=compress&cs=tinysrgb&w=800','فندق ساشر فيينا، كيكة ساشر وقريب من الأوبرا.',['🍰 كافيه ساشر','🎼 أوبرا','🛏️ غرف','💆 سبا','📍 فيينا'],'بدون فيزا'),
-H('Badrutts Palace St Moritz','سويسرا - سانت موريتز','أوروبا',5,'https://images.unsplash.com/photo-1527668752968-14f10aef5b30?w=800&q=80&auto=format&fit=crop','قصر جبلي سانت موريتز، تزلج وسبا.',['⛷️ تزلج','🏔️ جبال','🏊 مسبح','💆 سبا','🍽️ مطاعم'],'بدون فيزا'),
-H('Waldorf Astoria Amsterdam','هولندا - أمستردام','أوروبا',5,'https://images.pexels.com/photos/271653/pexels-photo-271653.jpeg?auto=compress&cs=tinysrgb&w=800','فندق والدورف أمستردام على القناة، سبا ومطعم.',['🚤 قناة','💆 سبا','🍽️ مطعم','📍 أمستردام','🛎️ خدمة'],'بدون فيزا'),
-H('【entity-Four Seasons Hotel Prague¦canonical_name=Four Seasons】','التشيك - براغ','أوروبا',5,'https://images.unsplash.com/photo-1541845157-a6d2a100c931?w=800&q=80&auto=format&fit=crop','فندق فور سيزونز براغ على النهر، سبا ومطعم.',['🌉 نهر','💆 سبا','🍽️ مطعم','📍 براغ','🛎️ خدمة'],'بدون فيزا'),
-H('Hotel Dubrovnik Palace','كرواتيا - دوبروفنيك','أوروبا',5,'https://images.pexels.com/photos/271654/pexels-photo-271654.jpeg?auto=compress&cs=tinysrgb&w=800','فندق دوبروفنيك بالاس، شاطئ ومسبح.',['🏖️ شاطئ','🏊 مسبح','🍽️ مطعم','💆 سبا','📍 دوبروفنيك'],'بدون فيزا'),
-// --- آسيا ---
-H('The 【entity-Ritz-Carlton¦canonical_name=Ritz-Carlton】 Tokyo','اليابان - طوكيو','آسيا',5,'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=800&q=80&auto=format&fit=crop','فندق ريتز طوكيو، إطلالة برج طوكيو وخدمة يابانية.',['🗼 برج طوكيو','🍣 ياباني','🏊 مسبح','💆 سبا','📍 روبونغي'],'بدون فيزا'),
-H('【entity-Hilton Tokyo¦canonical_name=Hilton】','اليابان - طوكيو','آسيا',5,'https://images.pexels.com/photos/271665/pexels-photo-271665.jpeg?auto=compress&cs=tinysrgb&w=800','فندق هيلتون طوكيو، مسبح ومطعم.',['🏊 مسبح','🍽️ مطعم','💆 سبا','📍 شينجوكو','🛎️ خدمة'],'بدون فيزا'),
-H('【entity-Ritz-Carlton Kyoto¦canonical_name=Ritz-Carlton】','اليابان - كيوتو','آسيا',5,'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=800&q=80&auto=format&fit=crop','فندق ريتز كيوتو على النهر، حديقة وسبا.',['🌿 حديقة','🏊 مسبح','💆 سبا','🍽️ مطعم','📍 كيوتو'],'بدون فيزا'),
-H('【entity-Four Seasons¦canonical_name=Four Seasons】 Hotel Seoul','كوريا الجنوبية - سيول','آسيا',5,'https://images.pexels.com/photos/271670/pexels-photo-271670.jpeg?auto=compress&cs=tinysrgb&w=800','فندق فور سيزونز سيول، مسبح وسبا.',['🏊 مسبح','💆 سبا','🍽️ مطعم','📍 سيول','🛎️ خدمة'],'فيزا إلكترونية'),
-H('The Peninsula Hong Kong','هونغ كونغ','آسيا',5,'https://images.unsplash.com/photo-1536599018102-9f803c140fc1?w=800&q=80&auto=format&fit=crop','فندق بينينسولا هونغ كونغ، مسبح سطح ومطعم.',['🏊 مسبح سطح','🍽️ مطعم','💆 سبا','📍 هونغ كونغ','🛎️ خدمة'],'بدون فيزا'),
-H('Marina Bay Sands','سنغافورة','آسيا',5,'https://images.pexels.com/photos/271672/pexels-photo-271672.jpeg?auto=compress&cs=tinysrgb&w=800','فندق مارينا باي، مسبح إنفينيتي ومول.',['🏊 إنفينيتي','🛍️ مول','🍽️ مطاعم','🌃 إطلالة','👨‍👩‍👧‍👦 عائلي'],'بدون فيزا'),
-H('Mandarin Oriental Bangkok','تايلاند - بانكوك','آسيا',5,'https://images.unsplash.com/photo-1563492065599-3520f775eeed?w=800&q=80&auto=format&fit=crop','فندق ماندارين بانكوك على النهر، قوارب وسبا.',['🚤 نهر','🏊 مسبح','💆 سبا','🍽️ مطاعم','📍 بانكوك'],'فيزا عند الوصول'),
-H('W Bangkok','تايلاند - بانكوك','آسيا',5,'https://images.pexels.com/photos/271676/pexels-photo-271676.jpeg?auto=compress&cs=tinysrgb&w=800','فندق W بانكوك، تصميم عصري ومسبح.',['🏊 مسبح','🍽️ مطاعم','💆 سبا','🎉 أجواء','📍 بانكوك'],'فيزا عند الوصول'),
-H('Marriott Resort Phuket','تايلاند - بوكيت','آسيا',5,'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=800&q=80&auto=format&fit=crop','منتجع ماريوت بوكيت، شاطئ ومسبح.',['🏖️ شاطئ','🏊 مسبح','🍽️ مطاعم','💆 سبا','👨‍👩‍👧‍👦 عائلي'],'فيزا عند الوصول'),
-H('【entity-The Taj Mahal Palace Mumbai¦canonical_name=The Taj Mahal Palace Mumbai】','الهند - مومباي','آسيا',5,'https://images.pexels.com/photos/271677/pexels-photo-271677.jpeg?auto=compress&cs=tinysrgb&w=800','قصر تاج مومباي على البحر، مطاعم هندية.',['🌊 بحر','🍛 هندي','🏊 مسبح','💆 سبا','📍 بوابة الهند'],'فيزا إلكترونية'),
-// --- أفريقيا ---
-H('La Mamounia Marrakech','المغرب - مراكش','أفريقيا',5,'https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=800&q=80&auto=format&fit=crop','قصر مامونية مراكش، حدائق وحمام مغربي.',['🌴 حدائق','🏊 مسبح','🛁 حمام','🍽️ مغربي','📍 المدينة'],'بدون فيزا'),
-H('【entity-Four Seasons Hotel Casablanca¦canonical_name=Four Seasons】','المغرب - الدار البيضاء','أفريقيا',5,'https://images.pexels.com/photos/271678/pexels-photo-271678.jpeg?auto=compress&cs=tinysrgb&w=800','فندق فور سيزونز كازابلانكا، شاطئ ومسبح.',['🏖️ شاطئ','🏊 مسبح','🍽️ مطاعم','💆 سبا','📍 كازابلانكا'],'بدون فيزا'),
-H('One and Only Cape Town','جنوب أفريقيا - كيب تاون','أفريقيا',5,'https://images.unsplash.com/photo-1516026672322-bc52d61a9e14?w=800&q=80&auto=format&fit=crop','منتجع ون أند أونلي كيب تاون، جبل الطاولة وسبا.',['🏔️ جبل','🏊 مسبح','💆 سبا','🍽️ مطاعم','📍 ووترفرونت'],'بدون فيزا'),
-H('【entity-Four Seasons Resort Mauritius¦canonical_name=Four Seasons】','موريشيوس','أفريقيا',5,'https://images.pexels.com/photos/271682/pexels-photo-271682.jpeg?auto=compress&cs=tinysrgb&w=800','منتجع فور سيزونز موريشيوس، شاطئ وغولف.',['🏖️ شاطئ','⛳ غولف','🏊 مسبح','🍽️ مطاعم','💆 سبا'],'بدون فيزا'),
-// --- أمريكا ---
-H('The Plaza New York','أمريكا - نيويورك','أمريكا',5,'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=800&q=80&auto=format&fit=crop','فندق بلازا نيويورك على سنترال بارك، مطعم ومسبح.',['🌳 سنترال بارك','🍽️ مطعم','🏊 مسبح','💆 سبا','📍 فيفث'],'فيزا إلكترونية'),
-H('W New York Times Square','أمريكا - نيويورك','أمريكا',5,'https://images.pexels.com/photos/271683/pexels-photo-271683.jpeg?auto=compress&cs=tinysrgb&w=800','فندق W نيويورك تايمز سكوير، تصميم عصري.',['🎭 تايمز','🍽️ مطعم','💆 سبا','🎉 أجواء','📍 نيويورك'],'فيزا إلكترونية'),
-H('The Beverly Hills Hotel','أمريكا - لوس أنجلوس','أمريكا',5,'https://images.unsplash.com/photo-1444723121867-7a241cacace9?w=800&q=80&auto=format&fit=crop','فندق بيفرلي هيلز، مسبح ومطعم.',['🏊 مسبح','🍽️ مطعم','💆 سبا','📍 بيفرلي','👑 فخامة'],'فيزا إلكترونية'),
-H('W Los Angeles','أمريكا - لوس أنجلوس','أمريكا',5,'https://images.pexels.com/photos/271685/pexels-photo-271685.jpeg?auto=compress&cs=tinysrgb&w=800','فندق W لوس أنجلوس، تصميم عصري.',['🏊 مسبح','🍽️ مطعم','💆 سبا','🎉 أجواء','📍 لوس أنجلوس'],'فيزا إلكترونية'),
-H('The Venetian Las Vegas','أمريكا - لاس فيغاس','أمريكا',5,'https://images.unsplash.com/photo-1600011689032-8c628bbca1d1?w=800&q=80&auto=format&fit=crop','فندق فينيشيان لاس فيغاس، قنوات وجندول.',['🚤 جندول','🏊 مسبح','🍽️ مطاعم','🎰 كازينو','📍 ستريب'],'فيزا إلكترونية'),
-H('【entity-Bellagio Las Vegas¦canonical_name=Bellagio Las Vegas】','أمريكا - لاس فيغاس','أمريكا',5,'https://images.pexels.com/photos/271686/pexels-photo-271686.jpeg?auto=compress&cs=tinysrgb&w=800','فندق بيلاجيو، نافورات ومسبح.',['⛲ نافورات','🏊 مسبح','🍽️ مطاعم','🎰 كازينو','📍 ستريب'],'فيزا إلكترونية'),
-H('【entity-Hilton Cancun Mar Caribe¦canonical_name=Hilton】','المكسيك - كانكون','أمريكا',5,'https://images.unsplash.com/photo-1510414842594-a814c000a8e1?w=800&q=80&auto=format&fit=crop','منتجع هيلتون كانكون، شاطئ شامل.',['🏖️ شاطئ','🍽️ شامل','🏊 مسبح','💆 سبا','👨‍👩‍👧‍👦 عائلي'],'بدون فيزا'),
-H('Copacabana Palace Rio','البرازيل - ريو','أمريكا',5,'https://images.pexels.com/photos/271687/pexels-photo-271687.jpeg?auto=compress&cs=tinysrgb&w=800','فندق كوباكابانا ريو على الشاطئ، مسبح ومطعم.',['🏖️ شاطئ','🏊 مسبح','🍽️ مطعم','💆 سبا','🎉 ريو'],'بدون فيزا'),
-H('【entity-Fairmont Banff Springs¦canonical_name=Fairmont】','كندا - بانف','أمريكا',5,'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80&auto=format&fit=crop','فندق قلعة بانف، جبال وسبا.',['🏔️ جبال','🏊 مسبح','💆 سبا','🍽️ مطعم','📍 بانف'],'فيزا إلكترونية'),
-// --- أوقيانوسيا ---
-H('Park Hyatt Sydney','أستراليا - سيدني','أوقيانوسيا',5,'https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?w=800&q=80&auto=format&fit=crop','فندق بارك حياة سيدني على الميناء، إطلالة أوبرا.',['⛵ ميناء','🏊 مسبح','🍽️ مطعم','💆 سبا','📍 ذا روكس'],'فيزا إلكترونية'),
-H('【entity-Hilton¦canonical_name=Hilton】 Sydney','أستراليا - سيدني','أوقيانوسيا',5,'https://images.pexels.com/photos/271689/pexels-photo-271689.jpeg?auto=compress&cs=tinysrgb&w=800','فندق هيلتون سيدني، مسبح وسبا.',['🏊 مسبح','💆 سبا','🍽️ مطعم','📍 سيدني','🛎️ خدمة'],'فيزا إلكترونية'),
-H('【entity-Marriott¦canonical_name=Marriott】 Hotel Melbourne','أستراليا - ملبورن','أوقيانوسيا',5,'https://images.unsplash.com/photo-1523482580672-f109ba6a4c1a?w=800&q=80&auto=format&fit=crop','فندق ماريوت ملبورن، مسبح وسبا.',['🏊 مسبح','💆 سبا','🍽️ مطعم','📍 ملبورن','🛎️ خدمة'],'فيزا إلكترونية')
+// --- صور البلاد بصيغة WEBP - لازم تكون مرفوعة بنفس الاسم جنب index.html ---
+const IMGS={
+'الإمارات - دبي':'dubai.webp',
+'الإمارات - أبوظبي':'abudhabi.webp',
+'الأردن - عمان':'amman.webp',
+'قطر - الدوحة':'doha.webp',
+'فرنسا - باريس':'paris.webp',
+'إيطاليا - روما':'rome.webp',
+'بريطانيا - لندن':'london.webp',
+'اليابان - طوكيو':'tokyo.webp',
+'أمريكا - نيويورك':'newyork.webp',
+'تايلاند - بانكوك':'bangkok.webp',
+'مصر - القاهرة':'cairo.webp',
+'مصر - شرم الشيخ':'sharm.webp',
+'الأردن - العقبة':'aqaba.webp',
+'الأردن - البتراء':'petra.webp',
+'عمان - مسقط':'muscat.webp',
+'المغرب - مراكش':'marrakech.webp',
+'المغرب - الدار البيضاء':'casablanca.webp',
+'جنوب أفريقيا - كيب تاون':'capetown.webp',
+'موريشيوس':'mauritius.webp',
+'أستراليا - سيدني':'sydney.webp',
+'إيطاليا - البندقية':'venice.webp',
+'ألمانيا - برلين':'berlin.webp',
+'إسبانيا - مدريد':'madrid.webp',
+'إسبانيا - برشلونة':'barcelona.webp',
+'اليونان - أثينا':'athens.webp',
+'النمسا - فيينا':'vienna.webp',
+'سويسرا - سانت موريتز':'stmoritz.webp',
+'هولندا - أمستردام':'amsterdam.webp',
+'التشيك - براغ':'prague.webp',
+'كرواتيا - دوبروفنيك':'dubrovnik.webp',
+'اليابان - كيوتو':'kyoto.webp',
+'كوريا الجنوبية - سيول':'seoul.webp',
+'هونغ كونغ':'hongkong.webp',
+'سنغافورة':'singapore.webp',
+'تايلاند - بوكيت':'phuket.webp',
+'الهند - مومباي':'mumbai.webp',
+'أمريكا - لوس أنجلوس':'losangeles.webp',
+'أمريكا - لاس فيغاس':'lasvegas.webp',
+'المكسيك - كانكون':'cancun.webp',
+'البرازيل - ريو':'rio.webp',
+'كندا - بانف':'banff.webp',
+'أستراليا - ملبورن':'melbourne.webp'
+};
+
+const DESTS=[
+{name:'الإمارات - دبي',cat:'arab',desc:'برج خليفة، دبي مول، ونافورة دبي - مدينة المستقبل.',stars:5},
+{name:'الإمارات - أبوظبي',cat:'arab',desc:'جامع الشيخ زايد، كورنيش أبوظبي، وجزيرة ياس.',stars:5},
+{name:'الأردن - عمان',cat:'arab',desc:'القلعة، المدرج الروماني، وأسواق البلد القديمة.',stars:4},
+{name:'قطر - الدوحة',cat:'arab',desc:'الكورنيش، سوق واقف، وجزيرة اللؤلؤة.',stars:5},
+{name:'الأردن - العقبة',cat:'arab',desc:'شواطئ البحر الأحمر، غوص، ورحلات بحرية.',stars:4},
+{name:'الأردن - البتراء',cat:'arab',desc:'المدينة الوردية - واحدة من عجائب الدنيا.',stars:5},
+{name:'عمان - مسقط',cat:'arab',desc:'مساجد بيضاء، أسواق شرقية، وجبال وبحر.',stars:4},
+{name:'مصر - القاهرة',cat:'arab',desc:'الأهرامات، خان الخليلي، ومتحف الحضارة.',stars:5},
+{name:'مصر - شرم الشيخ',cat:'arab',desc:'شعاب مرجانية، شواطئ فيروزية، ورحلات بحرية.',stars:5},
+{name:'المغرب - مراكش',cat:'africa',desc:'ساحة جامع الفنا، الأسواق، وجبال الأطلس.',stars:4},
+{name:'المغرب - الدار البيضاء',cat:'africa',desc:'مسجد الحسن الثاني على المحيط، والمدينة القديمة.',stars:4},
+{name:'جنوب أفريقيا - كيب تاون',cat:'africa',desc:'جبل الطاولة، ورأس الرجاء الصالح.',stars:5},
+{name:'موريشيوس',cat:'africa',desc:'جزيرة استوائية - شواطئ بيضاء ومياه فيروزية.',stars:5},
+{name:'فرنسا - باريس',cat:'europe',desc:'برج إيفل، الشانزليزيه، ومتحف اللوفر.',stars:5},
+{name:'إيطاليا - روما',cat:'europe',desc:'الكولوسيوم، الفاتيكان، ونافورة تريفي.',stars:5},
+{name:'إيطاليا - البندقية',cat:'europe',desc:'قنوات، جندول، وساحة سان ماركو.',stars:5},
+{name:'بريطانيا - لندن',cat:'europe',desc:'بيغ بن، قصر باكنغهام، وأكسفورد ستريت.',stars:5},
+{name:'ألمانيا - برلين',cat:'europe',desc:'بوابة براندنبورغ، وتاريخ وثقافة.',stars:4},
+{name:'إسبانيا - مدريد',cat:'europe',desc:'القصر الملكي، ومتاحف عالمية.',stars:4},
+{name:'إسبانيا - برشلونة',cat:'europe',desc:'ساغرادا فاميليا، وشاطئ بارسلونيتا.',stars:5},
+{name:'اليونان - أثينا',cat:'europe',desc:'الأكروبوليس، والبلدة القديمة بلاكا.',stars:5},
+{name:'النمسا - فيينا',cat:'europe',desc:'قصور، موسيقى، ومقاهي كلاسيكية.',stars:5},
+{name:'سويسرا - سانت موريتز',cat:'europe',desc:'ثلج، بحيرات، ومنتجعات جبال الألب.',stars:5},
+{name:'هولندا - أمستردام',cat:'europe',desc:'قنوات، دراجات، وبيوت ملونة.',stars:4},
+{name:'التشيك - براغ',cat:'europe',desc:'جسر تشارلز، والمدينة القديمة.',stars:5},
+{name:'كرواتيا - دوبروفنيك',cat:'europe',desc:'مدينة قديمة على الأدرياتيكي.',stars:5},
+{name:'اليابان - طوكيو',cat:'asia',desc:'أبراج، أنمي، ومعابد وتقنية.',stars:5},
+{name:'اليابان - كيوتو',cat:'asia',desc:'بوابات حمراء، معابد، وحدائق يابانية.',stars:5},
+{name:'كوريا الجنوبية - سيول',cat:'asia',desc:'قصور، أسواق، وكافيهات عصرية.',stars:4},
+{name:'هونغ كونغ',cat:'asia',desc:'ميناء فيكتوريا، وأفق لا ينام.',stars:5},
+{name:'سنغافورة',cat:'asia',desc:'مارينا باي، وحدائق الخليج.',stars:5},
+{name:'تايلاند - بانكوك',cat:'asia',desc:'قصر ملكي، معابد ذهبية، وأسواق عائمة.',stars:5},
+{name:'تايلاند - بوكيت',cat:'asia',desc:'شواطئ، جزر، ورحلات بحرية.',stars:5},
+{name:'الهند - مومباي',cat:'asia',desc:'بوابة الهند، وبوليوود.',stars:4},
+{name:'أمريكا - نيويورك',cat:'america',desc:'تايمز سكوير، سنترال بارك، وتمثال الحرية.',stars:5},
+{name:'أمريكا - لوس أنجلوس',cat:'america',desc:'هوليوود، وشواطئ كاليفورنيا.',stars:5},
+{name:'أمريكا - لاس فيغاس',cat:'america',desc:'أضواء، عروض، وفنادق عالمية.',stars:5},
+{name:'المكسيك - كانكون',cat:'america',desc:'كاريبي فيروزي، ورمال بيضاء.',stars:5},
+{name:'البرازيل - ريو',cat:'america',desc:'تمثال المسيح، وكوباكابانا.',stars:5},
+{name:'كندا - بانف',cat:'america',desc:'بحيرات فيروزية وجبال روكي.',stars:5},
+{name:'أستراليا - سيدني',cat:'oceania',desc:'دار الأوبرا، وجسر الميناء.',stars:5},
+{name:'أستراليا - ملبورن',cat:'oceania',desc:'مدينة ثقافة، قهوة، وفن.',stars:4}
 ];
-const VISA_DATA={'فرنسا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'ألمانيا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'إيطاليا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'إسبانيا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'هولندا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'النمسا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'سويسرا':{type:'بدون فيزا',days:'90 يوم',note:'شنغن'},'اليونان':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'البرتغال':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'التشيك':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'بولندا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'المجر':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'كرواتيا':{type:'بدون فيزا',days:'90 يوم',note:'دول شنغن'},'بريطانيا':{type:'فيزا إلكترونية',days:'حسب ETA',note:'لازم ETA قبل السفر'},'جورجيا':{type:'بدون فيزا',days:'360 يوم',note:'من أسهل البلاد'},'تركيا':{type:'بدون فيزا',days:'90 يوم',note:'افحص التحديثات'},'الإمارات':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},'الأردن':{type:'فيزا عند الوصول',days:'30 يوم',note:'فيزا عند الوصول'},'مصر':{type:'بدون فيزا',days:'حسب المعبر',note:'اسألنا'},'المغرب':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},'تونس':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},'اليابان':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},'كوريا الجنوبية':{type:'فيزا إلكترونية',days:'حسب K-ETA',note:'K-ETA قبل السفر'},'تايلاند':{type:'فيزا عند الوصول',days:'60 يوم',note:'افحص المدة'},'سنغافورة':{type:'بدون فيزا',days:'30 يوم',note:'بدون فيزا'},'الهند':{type:'فيزا إلكترونية',days:'حسب eVisa',note:'eVisa قبل السفر'},'الصين':{type:'فيزا مسبقة',days:'حسب الفيزا',note:'لازم فيزا من السفارة'},'أمريكا':{type:'فيزا إلكترونية',days:'حسب ESTA',note:'ESTA أو فيزا B1/B2'},'كندا':{type:'فيزا إلكترونية',days:'حسب eTA',note:'eTA قبل السفر'},'المكسيك':{type:'بدون فيزا',days:'180 يوم',note:'بدون فيزا'},'البرازيل':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},'الأرجنتين':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'},'أستراليا':{type:'فيزا إلكترونية',days:'حسب eVisitor',note:'لازم eVisitor'},'نيوزيلندا':{type:'فيزا إلكترونية',days:'حسب NZeTA',note:'NZeTA قبل السفر'},'جنوب أفريقيا':{type:'بدون فيزا',days:'90 يوم',note:'بدون فيزا'}};
-let currentRegion='الكل';let currentHotel=null;let hasSearched=false;
-function visaClass(v){if(v==='بدون فيزا')return 'b-free';if(v==='فيزا عند الوصول')return 'b-voa';if(v==='فيزا إلكترونية')return 'b-evisa';return 'b-visa'}
-function renderHotels(list){
-let grid=document.getElementById('hotelsGrid');let empty=document.getElementById('emptySearch');
-if(!hasSearched){grid.style.display='none';empty.style.display='block';document.getElementById('countLabel').innerText='';return;}
-empty.style.display='none';grid.style.display='grid';
-if(list.length===0){grid.innerHTML='<p style="color:#aaa;grid-column:1/-1;text-align:center;padding:30px">ما لقينا فندق بهاد الاسم - جرب تكتب اسم بلد أو سلسلة فنادق، أو اسألنا على واتساب.</p>';document.getElementById('countLabel').innerText='0 نتيجة';return;}
-document.getElementById('countLabel').innerText='لقينا '+list.length+' فندق';
-grid.innerHTML=list.map(h=>`<div class="card" onclick="openHotel(${HOTELS.indexOf(h)})"><img src="${h.img}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK}'"><div class="card-body"><h3>${h.name}</h3><div class="stars">${'⭐'.repeat(h.stars)} ${h.stars} نجوم</div><p class="loc">📍 ${h.country} • ${h.region}</p><p class="desc">${h.desc}</p><div class="tags">${h.amen.slice(0,3).map(a=>`<span>${a}</span>`).join('')}</div><div class="card-foot"><b>اكتشف الفندق ←</b><span class="badge ${visaClass(h.visa)}">${h.visa}</span></div></div></div>`).join('');
+
+const HOTELS={
+'الإمارات - دبي':['Burj Al Arab Jumeirah - 5 نجوم','【entity-Atlantis The Palm¦canonical_name=Atlantis The Palm】 - 5 نجوم','Address Downtown - 5 نجوم','Rixos Premium Dubai - 5 نجوم','Hilton Dubai Palm - 5 نجوم','Sofitel Dubai Downtown - 5 نجوم','Jumeirah Beach Hotel - 5 نجوم','One&Only Royal Mirage - 5 نجوم','W Dubai - 5 نجوم','Marriott Marquis - 5 نجوم'],
+'فرنسا - باريس':['Four Seasons George V - 5 نجوم','Ritz Paris - 5 نجوم','Hotel Lutetia - 5 نجوم','Le Meurice - 5 نجوم','Pullman Paris Tour Eiffel - 4 نجوم'],
+'إيطاليا - روما':['Hotel de Russie - 5 نجوم','The St. Regis Rome - 5 نجوم','Hotel Eden - 5 نجوم','Baglioni Hotel Regina - 5 نجوم','Hotel Artemide - 4 نجوم'],
+'بريطانيا - لندن':['The Savoy - 5 نجوم','Claridge’s - 5 نجوم','The Ritz London - 5 نجوم','Shangri-La The Shard - 5 نجوم','The Langham - 5 نجوم']
+};
+function hotelListFor(dest){ if(HOTELS[dest]) return HOTELS[dest]; return ['فندق فاخر 5 نجوم - وسط المدينة','منتجع 5 نجوم - على الشاطئ','فندق بوتيك 4 نجوم - المدينة القديمة','فندق 4 نجوم - قريب من المعالم','فندق 3 نجوم - نظيف وممتاز للعائلات']; }
+
+const cats={all:'الكل',arab:'دول عربية',europe:'أوروبا',asia:'آسيا',america:'أمريكا',africa:'أفريقيا',oceania:'أوقيانوسيا'};
+let activeCat='all';
+function renderFilters(){ document.getElementById('filters').innerHTML=Object.keys(cats).map(k=>`<button class="${activeCat===k?'active':''}" onclick="activeCat='${k}';render()">${cats[k]}</button>`).join(''); }
+function render(){
+renderFilters();
+const q=(document.getElementById('searchInput').value||'').trim();
+const cf=document.getElementById('catFilter').value;
+let list=DESTS.filter(d=> (activeCat==='all'||d.cat===activeCat) && (cf==='all'||d.cat===cf) && (!q||d.name.includes(q)));
+if(!list.length) list=DESTS.filter(d=>d.cat===activeCat||activeCat==='all');
+document.getElementById('destGrid').innerHTML=list.map(d=>`
+<div class="card" onclick="openDest('${d.name}')">
+<img src="${IMGS[d.name]||'logo.jpg'}" onerror="this.src='logo.jpg'" alt="${d.name}">
+<div class="body"><h3>${d.name}</h3><div class="stars">${'★'.repeat(d.stars)}</div><p>${d.desc}</p><span class="badge">شوف الفنادق ←</span></div>
+</div>`).join('');
+// فنادق - نعرض أول 12 وجهة حسب البحث
+let hHtml='';
+list.slice(0,12).forEach(d=>{ hotelListFor(d.name).slice(0,3).forEach(h=>{ hHtml+=`<div class="card" onclick="openHotel('${d.name}','${h}')"><img src="${IMGS[d.name]}" onerror="this.src='logo.jpg'"><div class="body"><h3>${h}</h3><p>${d.name} • إفطار • واي فاي • موقع ممتاز</p><span class="badge">تفاصيل</span></div></div>`; }); });
+document.getElementById('hotelGrid').innerHTML=hHtml||'<p>لا توجد فنادق مطابقة - جرّب بحث آخر.</p>';
 }
-function doSearch(){
-let q=document.getElementById('searchInput').value.trim().toLowerCase();
-let country=document.getElementById('countrySelect').value;
-let star=parseInt(document.getElementById('starSelect').value||0);
-let hasFilter=q!==''||country!=='الكل'||star!==0||currentRegion!=='الكل';
-if(!hasFilter){hasSearched=false;renderHotels([]);return;}
-hasSearched=true;
-let filtered=HOTELS.filter(h=>{let mq=!q||h.name.toLowerCase().includes(q)||h.country.toLowerCase().includes(q)||h.desc.toLowerCase().includes(q);let mc=country==='الكل'||h.country===country;let ms=star===0||h.stars>=star;let mr=currentRegion==='الكل'||h.region===currentRegion;return mq&&mc&&ms&&mr;});
-renderHotels(filtered);document.getElementById('hotels').scrollIntoView({behavior:'smooth'});
+function openDest(name){
+const d=DESTS.find(x=>x.name===name);
+document.getElementById('modalContent').innerHTML=`<img src="${IMGS[name]}"><h2>${name}</h2><p>${d.desc}</p><h3 style="margin-top:12px">فنادق مختارة في ${name}:</h3><ul style="padding-right:18px;line-height:2">${hotelListFor(name).map(h=>`<li>${h} - <a href="https://wa.me/972522404775?text=${encodeURIComponent('مرحبا، بدي أحجز: '+h+' في '+name)}">استفسر واتساب</a></li>`).join('')}</ul><button onclick="location.href='https://wa.me/972522404775?text=${encodeURIComponent('مرحبا، بدي رحلة لـ '+name)}'">احجز رحلتك على واتساب</button>`;
+document.getElementById('modal').classList.add('open');
 }
-function quick(q){document.getElementById('searchInput').value=q;doSearch();}
-function setRegion(r,btn){currentRegion=r;document.querySelectorAll('#regionFilters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');if(hasSearched)doSearch();}
-function openHotel(idx){currentHotel=HOTELS[idx];let mImg=document.getElementById('mImg');mImg.onerror=function(){this.onerror=null;this.src=FALLBACK};mImg.src=currentHotel.img;document.getElementById('mName').innerText=currentHotel.name;document.getElementById('mStars').innerHTML='⭐'.repeat(currentHotel.stars)+' '+currentHotel.stars+' نجوم';document.getElementById('mLoc').innerText='📍 '+currentHotel.country+' • '+currentHotel.region+' • وضع الفيزا: '+currentHotel.visa;document.getElementById('mDesc').innerText=currentHotel.desc;document.getElementById('mAmen').innerHTML=currentHotel.amen.map(a=>`<div>${a}</div>`).join('');document.getElementById('hotelModal').classList.add('show');}
-function closeModal(){document.getElementById('hotelModal').classList.remove('show');}
-function bookHotel(){if(!currentHotel)return;window.open('https://wa.me/972522404775?text='+encodeURIComponent('مرحبا، بدي أتحقق من التوفر لفندق '+currentHotel.name+' في '+currentHotel.country),'_blank');}
-function renderDest(){let q=(document.getElementById('destSearch').value||'').trim().toLowerCase();let countries=[...new Set(HOTELS.map(h=>h.country))];let filtered=countries.filter(c=>!q||c.toLowerCase().includes(q));let visaMap={};HOTELS.forEach(h=>visaMap[h.country]=h.visa);document.getElementById('destGrid').innerHTML=filtered.map(c=>{let v=visaMap[c]||'بدون فيزا';let img=CITY_IMG[c]||FALLBACK;return `<div class="dest-card" onclick="quick('${c}')"><img src="${img}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK}'"><div><h3>${c}</h3><p>${HOTELS.filter(x=>x.country===c).length} فندق • <span class="badge ${visaClass(v)}">${v}</span></p></div></div>`}).join('')||'<p style="color:#aaa">ما لقينا هاي البلد - اسألنا على واتساب.</p>';}
-function checkVisa(){let q=document.getElementById('visaSearch').value.trim();let res=document.getElementById('visaResult');if(!q){res.classList.remove('show');return;}let found=null;for(let k in VISA_DATA){if(k.includes(q)||q.includes(k)){found={name:k,...VISA_DATA[k]};break;}}if(found){res.classList.add('show');res.innerHTML=`<h3>🛂 ${found.name}</h3><p style="margin:8px 0"><span class="badge ${visaClass(found.type)}">${found.type}</span> <b>المدة: ${found.days}</b></p><p style="color:#ddd">${found.note}</p><br><button class="btn btn-dark" onclick="window.open('https://wa.me/972522404775?text='+encodeURIComponent('مرحبا، بدي مساعدة بفيزا لـ '+found.name),'_blank')">مساعدة بالفيزا - واتساب</button>`;}else{res.classList.add('show');res.innerHTML=`<p>لم نجد "${q}" - اسألنا على واتساب.</p><br><button class="btn btn-dark" onclick="window.open('https://wa.me/972522404775?text='+encodeURIComponent('مرحبا، بدي افحص فيزا لـ '+q),'_blank')">اسألنا على واتساب</button>`;}}
-function checkVisaSelect(){let v=document.getElementById('visaSelect').value;if(v){document.getElementById('visaSearch').value=v;checkVisa();}}
-function sendCustom(){let n=document.getElementById('fName').value||'عميل';let dest=document.getElementById('fDest').value;let budget=document.getElementById('fBudget').value;let msg=document.getElementById('fMsg').value;window.open('https://wa.me/972522404775?text='+encodeURIComponent(`مرحبا Five Oceans، أنا ${n} - أريد رحلة إلى ${dest} - الميزانية: ${budget} - التفاصيل: ${msg}`),'_blank');}
-function addComment(){let name=document.getElementById('comName').value.trim()||'زائر';let dest=document.getElementById('comDestIn').value.trim()||'رحلة';let rate=document.getElementById('comRate').value;let txt=document.getElementById('comText').value.trim();if(!txt){alert('اكتب رأيك أولاً');return;}let div=document.createElement('div');div.className='comment-card';div.innerHTML=`<b>${name} • ${dest}</b> <span style="color:#d4af6a">${rate}</span><p style="margin-top:8px;color:#ccc"></p><div style="color:#888;font-size:12px">الآن • رأي جديد</div>`;div.querySelector('p').textContent=txt;document.getElementById('commentsList').prepend(div);document.getElementById('comText').value='';document.getElementById('comName').value='';alert('تم نشر رأيك! شكراً');}
-let cs=document.getElementById('countrySelect');[...new Set(HOTELS.map(h=>h.country))].sort().forEach(c=>{let o=document.createElement('option');o.value=c;o.textContent=c;cs.appendChild(o);});
-let vs=document.getElementById('visaSelect');Object.keys(VISA_DATA).sort().forEach(k=>{let o=document.createElement('option');o.value=k;o.textContent=k+' - '+VISA_DATA[k].type;vs.appendChild(o);});
-function setLang(lang,btn){document.querySelectorAll('.lang-btns button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.documentElement.lang=lang;document.documentElement.dir=(lang==='en')?'ltr':'rtl';}
-renderHotels([]);renderDest();
+function openHotel(dest,h){
+document.getElementById('modalContent').innerHTML=`<img src="${IMGS[dest]}"><h2>${h}</h2><p>${dest}</p><p>فندق مختار بعناية - 3 نجوم وما فوق. غرف نظيفة، موقع ممتاز، طاقم محترم، إفطار، واي فاي، وتقييمات عالية من مسافرين حقيقيين.</p><ul style="padding-right:18px;line-height:2"><li>✓ إفطار</li><li>✓ واي فاي مجاني</li><li>✓ موقع ممتاز</li><li>✓ استقبال 24 ساعة</li></ul><button onclick="location.href='https://wa.me/972522404775?text=${encodeURIComponent('مرحبا، بدي أحجز: '+h+' في '+dest)}'">احجز على واتساب</button>`;
+document.getElementById('modal').classList.add('open');
+}
+function closeModal(){ document.getElementById('modal').classList.remove('open'); }
+function sendTrip(){
+const t=`مرحبا Five Oceans، بدي أصمم رحلة:%0Aالاسم: ${document.getElementById('dName').value}%0Aالوجهة: ${document.getElementById('dDest').value}%0Aالمدة: ${document.getElementById('dDays').value}%0Aالأشخاص: ${document.getElementById('dPersons').value}%0Aالميزانية: ${document.getElementById('dBudget').value}%0Aملاحظات: ${document.getElementById('dNote').value}`;
+window.open('https://wa.me/972522404775?text='+encodeURIComponent(t),'_blank');
+}
+function visaCheck(){ const v=document.getElementById('visaInput').value.trim(); document.getElementById('visaOut').innerHTML=v?`للاستفسار عن تأشيرة <b>${v}</b>، ابعتلنا على الواتساب واسم البلد، وبنجهزلك قائمة الأوراق المطلوبة والخطوات.`:'اكتب اسم البلد لعرض الخطوات.'; }
+function setLang(l){ if(l==='he'){document.documentElement.dir='rtl';alert('النسخة العبرية والإنجليزية بتتفعّل من الواتساب - ابعتلنا وبنبعتلك التفاصيل بلغتك.');} if(l==='en'){alert('English version available on WhatsApp - message us and we will send details in English.');} if(l==='ar'){document.documentElement.dir='rtl';} }
+render();
 </script>
 </body>
 </html>
