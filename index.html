@@ -49,12 +49,15 @@ footer{background:#0a0a0a;color:#fff;text-align:center;padding:24px;line-height:
 footer a{color:#d8c7a5;text-decoration:none}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:200;padding:16px}
 .modal.open{display:flex}
-.modal .box{background:#fff;border-radius:18px;max-width:700px;width:100%;max-height:90vh;overflow:auto}
-.modal .box img{width:100%;height:260px;object-fit:cover;background:#1e3a2f}
+.modal .box{background:#fff;border-radius:18px;max-width:750px;width:100%;max-height:92vh;overflow:auto}
+.modal .box img.main{width:100%;height:300px;object-fit:cover;background:#1e3a2f}
 .modal .box .in{padding:18px;line-height:1.8}
-.modal .box button{margin-top:10px;background:#25D366;border:none;padding:12px 18px;border-radius:10px;font-weight:900;cursor:pointer}
+.modal .box button.wab{background:#25D366;border:none;padding:12px 18px;border-radius:10px;font-weight:900;cursor:pointer}
 .close{float:left;background:#eee;border:none;padding:8px 12px;border-radius:50%;cursor:pointer}
-@media(max-width:700px){.design{grid-template-columns:1fr}.hero h1{font-size:28px}}
+.gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}
+.gallery img{width:100%;height:60px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent}
+.gallery img.sel{border-color:#1e3a2f}
+@media(max-width:700px){.design{grid-template-columns:1fr}.hero h1{font-size:28px}.gallery{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -91,7 +94,7 @@ footer a{color:#d8c7a5;text-decoration:none}
 </div>
 
 <div class="section" id="hotels">
-<h2>الفنادق</h2><p class="sub">كل الفنادق هنا 3 نجوم وما فوق. اضغط على أي فندق لتشوف التفاصيل.</p>
+<h2>الفنادق</h2><p class="sub">كل الفنادق هنا 3 نجوم وما فوق. اضغط على أي فندق لتشوف 6 صور: البحر / المنظر، البركة، الغرف، منظر الفندق، الرسبشن، المطعم.</p>
 <div class="grid" id="hotelGrid"></div>
 </div>
 
@@ -199,6 +202,26 @@ const IMGS={
 'أستراليا - ملبورن':'melbourne.WEBP'
 };
 
+// صور الفنادق - الترتيب: بحر/منظر، بركة، غرفة، منظر الفندق، رسبشن، مطعم
+const HOTEL_PICS={
+'Burj Al Arab Jumeirah':['a.WEBP','b.WEBP','c.WEBP','d.WEBP','e.WEBP','f.WEBP'],
+'Atlantis The Palm':['g.WEBP','h.WEBP','i.WEBP','j.WEBP','k.WEBP','l.WEBP'],
+'Address Downtown':['m.WEBP','n.WEBP','o.WEBP','p.WEBP','q.WEBP','r.WEBP'],
+'Rixos Premium Dubai':['s.WEBP','t.WEBP','u.WEBP','v.WEBP','w.WEBP','x.WEBP'],
+'Hilton Dubai Palm':['y.WEBP','z.WEBP','aa.WEBP','bb.WEBP','cc.WEBP','dd.WEBP'],
+'Four Seasons George V':['ee.WEBP','ff.WEBP','gg.WEBP','hh.WEBP','ii.WEBP','jj.WEBP'],
+'Hotel de Russie':['kk.WEBP','ll.WEBP','mm.WEBP','nn.WEBP','oo.WEBP','pp.WEBP'],
+'The Savoy':['qq.WEBP','rr.WEBP','ss.WEBP','tt.WEBP','uu.WEBP','vv.WEBP'],
+"Claridge's":['ww.WEBP','xx.WEBP','yy.WEBP','zz.WEBP','aaa.WEBP','bbb.WEBP'],
+'Ritz Paris':['ccc.WEBP','ddd.WEBP','eee.WEBP','fff.WEBP','ggg.WEBP','hhh.WEBP'],
+'Hotel Lutetia':['iii.WEBP','jjj.WEBP','kkk.WEBP','lll.WEBP','mmm.WEBP','nnn.WEBP'],
+'Le Meurice':['ooo.WEBP','ppp.WEBP','qqq.WEBP','rrr.WEBP','sss.WEBP','ttt.WEBP'],
+'The St. Regis Rome':['uuu.WEBP','vvv.WEBP','www.WEBP','xxx.WEBP','yyy.WEBP','zzz.WEBP'],
+'Hotel Eden':['aaaa.WEBP','bbbb.WEBP','cccc.WEBP','dddd.WEBP','eeee.WEBP','ffff.WEBP'],
+'The Ritz London':['gggg.WEBP','hhhh.WEBP','iiii.WEBP','jjjj.WEBP','kkkk.WEBP','llll.WEBP']
+};
+const HOTEL_LABELS=['البحر / المنظر','بركة السباحة','الغرف','منظر الفندق','الرسبشن','المطعم'];
+
 const DESTS=[
 {name:'الإمارات - دبي',cat:'arab',desc:'برج خليفة، دبي مول، ونافورة دبي - مدينة المستقبل.',stars:5},
 {name:'الإمارات - أبوظبي',cat:'arab',desc:'جامع الشيخ زايد، كورنيش أبوظبي، وجزيرة ياس.',stars:5},
@@ -244,13 +267,14 @@ const DESTS=[
 {name:'أستراليا - ملبورن',cat:'oceania',desc:'مدينة ثقافة، قهوة، وفن.',stars:4}
 ];
 
-const HOTELS={
-'الإمارات - دبي':['Burj Al Arab Jumeirah - 5 نجوم','【entity-Atlantis The Palm¦canonical_name=Atlantis The Palm】 - 5 نجوم','Address Downtown - 5 نجوم','Rixos Premium Dubai - 5 نجوم','Hilton Dubai Palm - 5 نجوم'],
-'فرنسا - باريس':['Four Seasons George V - 5 نجوم','Ritz Paris - 5 نجوم','Hotel Lutetia - 5 نجوم','Le Meurice - 5 نجوم'],
-'إيطاليا - روما':['Hotel de Russie - 5 نجوم','The St. Regis Rome - 5 نجوم','Hotel Eden - 5 نجوم'],
-'بريطانيا - لندن':['The Savoy - 5 نجوم','Claridge’s - 5 نجوم','The Ritz London - 5 نجوم']
+const HOTELS_BY_DEST={
+'الإمارات - دبي':['Burj Al Arab Jumeirah','Atlantis The Palm','Address Downtown','Rixos Premium Dubai','Hilton Dubai Palm'],
+'فرنسا - باريس':['Four Seasons George V','Ritz Paris','Hotel Lutetia','Le Meurice'],
+'إيطاليا - روما':['Hotel de Russie','The St. Regis Rome','Hotel Eden'],
+'بريطانيا - لندن':['The Savoy',"Claridge's",'The Ritz London']
 };
-function hotelListFor(dest){ if(HOTELS[dest]) return HOTELS[dest]; return ['فندق فاخر 5 نجوم - وسط المدينة','منتجع 5 نجوم - على الشاطئ','فندق بوتيك 4 نجوم - المدينة القديمة','فندق 4 نجوم - قريب من المعالم','فندق 3 نجوم - نظيف وممتاز للعائلات']; }
+function hotelListFor(dest){ if(HOTELS_BY_DEST[dest]) return HOTELS_BY_DEST[dest]; return ['فندق فاخر 5 نجوم - وسط المدينة','منتجع 5 نجوم - على الشاطئ','فندق بوتيك 4 نجوم - المدينة القديمة']; }
+function picFor(h){ if(HOTEL_PICS[h]) return HOTEL_PICS[h][0]; return 'a.WEBP'; }
 const cats={all:'الكل',arab:'دول عربية',europe:'أوروبا',asia:'آسيا',america:'أمريكا',africa:'أفريقيا',oceania:'أوقيانوسيا'};
 let activeCat='all';
 function renderFilters(){ document.getElementById('filters').innerHTML=Object.keys(cats).map(k=>`<button class="${activeCat===k?'active':''}" onclick="activeCat='${k}';render()">${cats[k]}</button>`).join(''); }
@@ -266,16 +290,18 @@ document.getElementById('destGrid').innerHTML=list.map(d=>`
 <div class="body"><h3>${d.name}</h3><div class="stars">${'★'.repeat(d.stars)}</div><p>${d.desc}</p><span class="badge">شوف الفنادق ←</span></div>
 </div>`).join('');
 let hHtml='';
-list.slice(0,12).forEach(d=>{ hotelListFor(d.name).slice(0,3).forEach(h=>{ hHtml+=`<div class="card" onclick="openHotel('${d.name}','${h}')"><img src="${IMGS[d.name]}"><div class="body"><h3>${h}</h3><p>${d.name} • إفطار • واي فاي • موقع ممتاز</p><span class="badge">تفاصيل</span></div></div>`; }); });
+list.slice(0,12).forEach(d=>{ hotelListFor(d.name).forEach(h=>{ hHtml+=`<div class="card" onclick="openHotel('${d.name}','${h.replace(/'/g,"\\'")}')"><img src="${picFor(h)}"><div class="body"><h3>${h}</h3><p>${d.name} • 6 صور • إفطار • واي فاي</p><span class="badge">شوف 6 صور ←</span></div></div>`; }); });
 document.getElementById('hotelGrid').innerHTML=hHtml||'<p>لا توجد فنادق مطابقة - جرّب بحث آخر.</p>';
 }
 function openDest(name){
 const d=DESTS.find(x=>x.name===name);
-document.getElementById('modalContent').innerHTML=`<img src="${IMGS[name]}"><h2>${name}</h2><p>${d.desc}</p><h3 style="margin-top:12px">فنادق مختارة في ${name}:</h3><ul style="padding-right:18px;line-height:2">${hotelListFor(name).map(h=>`<li>${h} - <a href="https://wa.me/972522404775?text=${encodeURIComponent('مرحبا، بدي أحجز: '+h+' في '+name)}">استفسر واتساب</a></li>`).join('')}</ul><button onclick="location.href='https://wa.me/972522404775?text=${encodeURIComponent('مرحبا، بدي رحلة لـ '+name)}'">احجز رحلتك على واتساب</button>`;
+document.getElementById('modalContent').innerHTML=`<img class="main" id="mainImg" src="${IMGS[name]}"><h2>${name}</h2><p>${d.desc}</p><h3 style="margin-top:12px">فنادق مختارة في ${name}:</h3><div class="grid">${hotelListFor(name).map(h=>`<div class="card" onclick="openHotel('${name}','${h.replace(/'/g,"\\'")}')"><img src="${picFor(h)}"><div class="body"><h3>${h}</h3><span class="badge">6 صور</span></div></div>`).join('')}</div><button class="wab" onclick="location.href='https://wa.me/972522404775?text=${encodeURIComponent('مرحبا، بدي رحلة لـ '+name)}'">احجز رحلتك على واتساب</button>`;
 document.getElementById('modal').classList.add('open');
 }
 function openHotel(dest,h){
-document.getElementById('modalContent').innerHTML=`<img src="${IMGS[dest]}"><h2>${h}</h2><p>${dest}</p><p>فندق مختار بعناية - 3 نجوم وما فوق. غرف نظيفة، موقع ممتاز، طاقم محترم، إفطار، واي فاي، وتقييمات عالية من مسافرين حقيقيين.</p><ul style="padding-right:18px;line-height:2"><li>✓ إفطار</li><li>✓ واي فاي مجاني</li><li>✓ موقع ممتاز</li><li>✓ استقبال 24 ساعة</li></ul><button onclick="location.href='https://wa.me/972522404775?text=${encodeURIComponent('مرحبا، بدي أحجز: '+h+' في '+dest)}'">احجز على واتساب</button>`;
+let pics=HOTEL_PICS[h]||[IMGS[dest]];
+let gal=pics.map((p,i)=>`<img src="${p}" onclick="document.getElementById('mainImg').src='${p}';document.querySelectorAll('.gallery img').forEach(x=>x.classList.remove('sel'));this.classList.add('sel')" class="${i===0?'sel':''}" title="${HOTEL_LABELS[i]||''}">`).join('');
+document.getElementById('modalContent').innerHTML=`<img class="main" id="mainImg" src="${pics[0]}"><div style="text-align:center;font-size:13px;color:#666">${HOTEL_LABELS.join(' • ')}</div><div class="gallery">${gal}</div><h2>${h}</h2><p>${dest}</p><p>فندق مختار بعناية - 3 نجوم وما فوق. اضغط على أي صورة صغيرة لتشوفها كبيرة: البحر / المنظر، البركة، الغرف، منظر الفندق، الرسبشن، المطعم.</p><ul style="padding-right:18px;line-height:2"><li>✓ إفطار</li><li>✓ واي فاي مجاني</li><li>✓ موقع ممتاز</li><li>✓ استقبال 24 ساعة</li></ul><button class="wab" onclick="location.href='https://wa.me/972522404775?text=${encodeURIComponent('مرحبا، بدي أحجز: '+h+' في '+dest)}'">احجز على واتساب</button>`;
 document.getElementById('modal').classList.add('open');
 }
 function closeModal(){ document.getElementById('modal').classList.remove('open'); }
