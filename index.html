@@ -73,7 +73,7 @@ footer a{color:#d8c7a5;text-decoration:none}
 <button onclick="setLang('ar')">عربي</button>
 <button onclick="setLang('he')">עברית</button>
 <button onclick="setLang('en')">English</button>
-<a class="wa" href="https://wa.me/972522404775">واتساب</a>
+<a class="wa" href="https://wa.me/972522404775">【entity-واتساب¦canonical_name=واتساب】</a>
 </nav>
 </header>
 
@@ -94,13 +94,13 @@ footer a{color:#d8c7a5;text-decoration:none}
 </div>
 
 <div class="section" id="hotels">
-<h2>الفنادق</h2><p class="sub">كل الفنادق هنا 3 نجوم وما فوق. اضغط على أي فندق لتشوف 6 صور: البحر / المنظر، البركة، الغرف، منظر الفندق، الرسبشن، المطعم.</p>
+<h2>الفنادق</h2><p class="sub">فقط الفنادق اللي إلها صورها الخاصة - 15 فندق. كل فندق 6 صور حقيقية.</p>
 <div class="grid" id="hotelGrid"></div>
 </div>
 
 <div class="section" id="design">
 <div class="design">
-<div><h2 style="font-size:28px">صمّم رحلتك على ميزانيتك</h2><p style="line-height:1.8;color:#e8e0d0;margin-top:10px">احكيلنا وين حابب تروح، كم يوم، كم شخص، وشو ذوقك - ونحنا منرتبلك خطة كاملة: طيران، فندق، تنقلات، وأماكن تستحق الزيارة.</p><p style="margin-top:14px">📱 واتساب: <a href="https://wa.me/972522404775" style="color:#d8c7a5">+972522404775</a><br>📸 انستغرام: <a href="https://www.instagram.com/five.oceans5" style="color:#d8c7a5">@five.oceans5</a></p></div>
+<div><h2 style="font-size:28px">صمّم رحلتك على ميزانيتك</h2><p style="line-height:1.8;color:#e8e0d0;margin-top:10px">احكيلنا وين حابب تروح، كم يوم، كم شخص، وشو ذوقك - ونحنا منرتبلك خطة كاملة: طيران، فندق، تنقلات، وأماكن تستحق الزيارة.</p><p style="margin-top:14px">📱 【entity-واتساب¦canonical_name=واتساب】: <a href="https://wa.me/972522404775" style="color:#d8c7a5">+972522404775</a><br>📸 【entity-انستغرام¦canonical_name=انستغرام】: <a href="https://www.instagram.com/five.oceans5" style="color:#d8c7a5">@five.oceans5</a></p></div>
 <div>
 <input id="dName" placeholder="الاسم">
 <input id="dDest" placeholder="الوجهة المفضلة">
@@ -108,14 +108,14 @@ footer a{color:#d8c7a5;text-decoration:none}
 <select id="dPersons"><option>شخص واحد</option><option>شخصين</option><option>عائلة</option><option>مجموعة</option></select>
 <select id="dBudget"><option>ميزانية اقتصادية</option><option>ميزانية متوسطة</option><option>ميزانية فاخرة</option></select>
 <textarea id="dNote" placeholder="شو بتحب؟ رومانسي، عائلي، مغامرة، تسوق..."></textarea>
-<button onclick="sendTrip()">أرسل الطلب على واتساب</button>
+<button onclick="sendTrip()">أرسل الطلب على 【entity-واتساب¦canonical_name=واتساب】</button>
 </div>
 </div>
 </div>
 
 <div class="section">
 <div class="ig">
-<h2>تابعنا على انستغرام - @five.oceans5</h2>
+<h2>تابعنا على 【entity-انستغرام¦canonical_name=انستغرام】 - @five.oceans5</h2>
 <p style="margin:10px 0;color:#ccc">فيديوهات حقيقية من رحلاتنا وعروضنا</p>
 <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/Dgr4RyzthYj/" data-instgrm-version="14" style="background:#fff;max-width:540px;margin:10px auto"></blockquote>
 <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DgsPwr8Nz0c/" data-instgrm-version="14" style="background:#fff;max-width:540px;margin:10px auto"></blockquote>
@@ -202,10 +202,9 @@ const IMGS={
 'أستراليا - ملبورن':'melbourne.WEBP'
 };
 
-// صور الفنادق - الترتيب: بحر/منظر، بركة، غرفة، منظر الفندق، رسبشن، مطعم
 const HOTEL_PICS={
 'Burj Al Arab Jumeirah':['a.WEBP','b.WEBP','c.WEBP','d.WEBP','e.WEBP','f.WEBP'],
-'Atlantis The Palm':['g.WEBP','h.WEBP','i.WEBP','j.WEBP','k.WEBP','l.WEBP'],
+'【entity-Atlantis The Palm¦canonical_name=Atlantis The Palm】':['g.WEBP','h.WEBP','i.WEBP','j.WEBP','k.WEBP','l.WEBP'],
 'Address Downtown':['m.WEBP','n.WEBP','o.WEBP','p.WEBP','q.WEBP','r.WEBP'],
 'Rixos Premium Dubai':['s.WEBP','t.WEBP','u.WEBP','v.WEBP','w.WEBP','x.WEBP'],
 'Hilton Dubai Palm':['y.WEBP','z.WEBP','aa.WEBP','bb.WEBP','cc.WEBP','dd.WEBP'],
@@ -273,8 +272,9 @@ const HOTELS_BY_DEST={
 'إيطاليا - روما':['Hotel de Russie','The St. Regis Rome','Hotel Eden'],
 'بريطانيا - لندن':['The Savoy',"Claridge's",'The Ritz London']
 };
-function hotelListFor(dest){ if(HOTELS_BY_DEST[dest]) return HOTELS_BY_DEST[dest]; return ['فندق فاخر 5 نجوم - وسط المدينة','منتجع 5 نجوم - على الشاطئ','فندق بوتيك 4 نجوم - المدينة القديمة']; }
-function picFor(h){ if(HOTEL_PICS[h]) return HOTEL_PICS[h][0]; return 'a.WEBP'; }
+// ما في فنادق وهمية بعد اليوم - بس الفنادق اللي إلها صورها
+function hotelListFor(dest){ return HOTELS_BY_DEST[dest]||[]; }
+function picFor(h){ return HOTEL_PICS[h][0]; }
 const cats={all:'الكل',arab:'دول عربية',europe:'أوروبا',asia:'آسيا',america:'أمريكا',africa:'أفريقيا',oceania:'أوقيانوسيا'};
 let activeCat='all';
 function renderFilters(){ document.getElementById('filters').innerHTML=Object.keys(cats).map(k=>`<button class="${activeCat===k?'active':''}" onclick="activeCat='${k}';render()">${cats[k]}</button>`).join(''); }
@@ -290,16 +290,18 @@ document.getElementById('destGrid').innerHTML=list.map(d=>`
 <div class="body"><h3>${d.name}</h3><div class="stars">${'★'.repeat(d.stars)}</div><p>${d.desc}</p><span class="badge">شوف الفنادق ←</span></div>
 </div>`).join('');
 let hHtml='';
-list.slice(0,12).forEach(d=>{ hotelListFor(d.name).forEach(h=>{ hHtml+=`<div class="card" onclick="openHotel('${d.name}','${h.replace(/'/g,"\\'")}')"><img src="${picFor(h)}"><div class="body"><h3>${h}</h3><p>${d.name} • 6 صور • إفطار • واي فاي</p><span class="badge">شوف 6 صور ←</span></div></div>`; }); });
-document.getElementById('hotelGrid').innerHTML=hHtml||'<p>لا توجد فنادق مطابقة - جرّب بحث آخر.</p>';
+Object.keys(HOTELS_BY_DEST).forEach(dest=>{ HOTELS_BY_DEST[dest].forEach(h=>{ hHtml+=`<div class="card" onclick="openHotel('${dest}','${h.replace(/'/g,"\\'")}')"><img src="${picFor(h)}"><div class="body"><h3>${h}</h3><p>${dest} • 6 صور • إفطار • واي فاي</p><span class="badge">شوف 6 صور ←</span></div></div>`; }); });
+document.getElementById('hotelGrid').innerHTML=hHtml;
 }
 function openDest(name){
 const d=DESTS.find(x=>x.name===name);
-document.getElementById('modalContent').innerHTML=`<img class="main" id="mainImg" src="${IMGS[name]}"><h2>${name}</h2><p>${d.desc}</p><h3 style="margin-top:12px">فنادق مختارة في ${name}:</h3><div class="grid">${hotelListFor(name).map(h=>`<div class="card" onclick="openHotel('${name}','${h.replace(/'/g,"\\'")}')"><img src="${picFor(h)}"><div class="body"><h3>${h}</h3><span class="badge">6 صور</span></div></div>`).join('')}</div><button class="wab" onclick="location.href='https://wa.me/972522404775?text=${encodeURIComponent('مرحبا، بدي رحلة لـ '+name)}'">احجز رحلتك على واتساب</button>`;
+const hotels=hotelListFor(name);
+let hotelsHtml = hotels.length ? `<h3 style="margin-top:12px">فنادق مختارة في ${name}:</h3><div class="grid">${hotels.map(h=>`<div class="card" onclick="openHotel('${name}','${h.replace(/'/g,"\\'")}')"><img src="${picFor(h)}"><div class="body"><h3>${h}</h3><span class="badge">6 صور</span></div></div>`).join('')}</div>` : `<p style="margin-top:12px">فنادق ${name} بنبعتلك ياها على الواتساب مع صورها الخاصة - اضغطي تحت.</p>`;
+document.getElementById('modalContent').innerHTML=`<img class="main" id="mainImg" src="${IMGS[name]}"><h2>${name}</h2><p>${d.desc}</p>${hotelsHtml}<button class="wab" onclick="location.href='https://wa.me/972522404775?text=${encodeURIComponent('مرحبا، بدي رحلة لـ '+name)}'">احجز رحلتك على واتساب</button>`;
 document.getElementById('modal').classList.add('open');
 }
 function openHotel(dest,h){
-let pics=HOTEL_PICS[h]||[IMGS[dest]];
+let pics=HOTEL_PICS[h];
 let gal=pics.map((p,i)=>`<img src="${p}" onclick="document.getElementById('mainImg').src='${p}';document.querySelectorAll('.gallery img').forEach(x=>x.classList.remove('sel'));this.classList.add('sel')" class="${i===0?'sel':''}" title="${HOTEL_LABELS[i]||''}">`).join('');
 document.getElementById('modalContent').innerHTML=`<img class="main" id="mainImg" src="${pics[0]}"><div style="text-align:center;font-size:13px;color:#666">${HOTEL_LABELS.join(' • ')}</div><div class="gallery">${gal}</div><h2>${h}</h2><p>${dest}</p><p>فندق مختار بعناية - 3 نجوم وما فوق. اضغط على أي صورة صغيرة لتشوفها كبيرة: البحر / المنظر، البركة، الغرف، منظر الفندق، الرسبشن، المطعم.</p><ul style="padding-right:18px;line-height:2"><li>✓ إفطار</li><li>✓ واي فاي مجاني</li><li>✓ موقع ممتاز</li><li>✓ استقبال 24 ساعة</li></ul><button class="wab" onclick="location.href='https://wa.me/972522404775?text=${encodeURIComponent('مرحبا، بدي أحجز: '+h+' في '+dest)}'">احجز على واتساب</button>`;
 document.getElementById('modal').classList.add('open');
